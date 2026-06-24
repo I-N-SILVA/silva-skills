@@ -34,6 +34,7 @@ templates here import from it.
 | `webhook-handler.ts` | Inbound Strapi→you handler: verify → parse → dedupe → emit SSE |
 | `strapi-upload-provider.ts` | Custom Strapi provider, routes media to YOUR storage |
 | `../SETUP.md` | Operational checklist: env matrix, token minting, webhooks, preview |
+| `../block-renderer/` | Runnable + tested kit (7/7) to render the CMS block-JSON tree: a generic registry + tree walker, default block renderers, and a React `ContentBlockRenderer` with a custom-block registry |
 
 ## How to drive this skill
 

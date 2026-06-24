@@ -1,0 +1,24 @@
+{
+  "name": "@yourorg/block-renderer",
+  "version": "0.1.0",
+  "description": "Framework-agnostic renderer for CMS block trees (Strapi blocks / portable text). Register standard + custom block kinds, walk the tree to any output type. Ships a React binding (ContentBlockRenderer) with default block renderers. Zero runtime deps in the core.",
+  "type": "module",
+  "keywords": ["cms", "blocks", "renderer", "strapi", "portable-text", "react"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./react": { "types": "./dist/react/ContentBlockRenderer.d.ts", "import": "./dist/react/ContentBlockRenderer.js" }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": { "node": ">=18.0.0" },
+  "files": ["dist"],
+  "license": "MIT",
+  "peerDependencies": { "react": ">=18.0.0" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "devDependencies": { "tsx": "^4.0.0", "typescript": "^5.4.0" }
+}
