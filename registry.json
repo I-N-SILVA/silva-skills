@@ -38,6 +38,22 @@
       "adaptedFrom": "heygen/hyperframes",
       "blurb": "Authors a product/feature as HTML and renders a deterministic MP4 demo (headless Chrome + FFmpeg).",
       "pairsWith": ["studio-ui", "demo-feature-video", "silva-ship"]
+    },
+    {
+      "name": "silva-radar",
+      "category": "research",
+      "adaptedFrom": "mvanhorn/last30days + Panniantong/agent-reach",
+      "blurb": "Researches what people say about a topic now (free-first), turns it into content/trend/competitor/lead signal.",
+      "pairsWith": ["content-studio", "creator-radar", "ai_agency_lead_pipeline"]
     }
-  ]
+  ],
+  "externalDeps": {
+    "note": "Installed system-wide and wired to Claude Code, composed by the skills above. Not duplicated into this repo.",
+    "tools": [
+      { "name": "last30days", "via": "claude plugin (mvanhorn/last30days-skill)", "usedBy": "silva-radar" },
+      { "name": "agent-reach", "via": "uv tool (git+Panniantong/agent-reach), skill auto-installed", "usedBy": "silva-radar" },
+      { "name": "codebase-memory-mcp", "via": "npm -g, registered MCP + skill", "usedBy": "silva-arch", "indexed": ["mission-control"] },
+      { "name": "headroom", "via": "uv tool (headroom-ai)", "status": "installed, proxy NOT wired (reroutes LLM traffic, needs API key + explicit opt-in)" }
+    ]
+  }
 }

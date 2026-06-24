@@ -1,0 +1,7 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  # Heavy third-party apps (e.g. a Strapi CMS) run as isolated sub-projects
+  # with their own Node + deps. Integration is HTTP-only, so exclude them
+  # from the workspace to keep their dependency trees out of yours:
+  # - "!apps/strapi-cms"

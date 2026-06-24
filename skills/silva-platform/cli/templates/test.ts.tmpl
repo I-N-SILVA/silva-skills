@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+import { {{Name}}Service } from '../src/domain/{{kebab}}/{{Name}}Service.js';
+
+test('{{name}}: create validates and persists', async () => {
+  const svc = new {{Name}}Service();
+  const created = await svc.create({ id: '1', name: 'Example', createdAt: new Date().toISOString() });
+  assert.equal(created.name, 'Example');
+  assert.deepEqual(await svc.getById('1'), created);
+});
+
+test('{{name}}: create rejects blank name', async () => {
+  const svc = new {{Name}}Service();
+  await assert.rejects(svc.create({ id: '2', name: '   ', createdAt: new Date().toISOString() }));
+});
+
+test('{{name}}: patch and delete', async () => {
+  const svc = new {{Name}}Service();
+  await svc.create({ id: '3', name: 'Before', createdAt: new Date().toISOString() });
+  const patched = await svc.patch('3', { name: 'After' });
+  assert.equal(patched.name, 'After');
+  await svc.delete('3');
+  await assert.rejects(svc.getById('3'));
+});

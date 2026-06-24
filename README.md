@@ -29,6 +29,13 @@ is self-contained.
 | `silva-ship` | gstack /ship + /canary | Pre-flight, Vercel deploy, canary verify, rollback plan (gated on prod) |
 | `silva-arch` | mattpocock improve-codebase-architecture | One high-leverage, tested structural cut at a time |
 | `silva-demo` | heygen/hyperframes | Authors a product/feature as HTML, renders a deterministic MP4 demo |
+| `silva-radar` | mvanhorn/last30days + Panniantong/agent-reach | Free-first internet research, turned into content/trend/competitor/lead signal |
+
+## Installed integrations (composed, not duplicated)
+These tools are installed system-wide and wired to Claude Code. The skills above call them.
+- **last30days** (Claude plugin) and **agent-reach** (skill) power `silva-radar`. Free-first reach across Reddit/X/YouTube/GitHub/HN/RSS/web.
+- **codebase-memory-mcp** (npm `-g`, registered MCP + skill) powers `silva-arch`. Mission Control is indexed (3k+ nodes). Query the graph instead of reading files.
+- **headroom** (uv tool) is installed but the proxy is NOT wired: turning it on reroutes Claude Code's LLM traffic and needs an API key. Opt-in only.
 
 ## Roadmap
 - Publish a Vercel `/r/<name>.json` endpoint like studio-ui so any project installs over HTTP.
