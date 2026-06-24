@@ -45,6 +45,27 @@
       "adaptedFrom": "mvanhorn/last30days + Panniantong/agent-reach",
       "blurb": "Researches what people say about a topic now (free-first), turns it into content/trend/competitor/lead signal.",
       "pairsWith": ["content-studio", "creator-radar", "ai_agency_lead_pipeline"]
+    },
+    {
+      "name": "silva-platform",
+      "category": "build",
+      "adaptedFrom": "Plyaz monorepo (@plyaz/core SDK architecture)",
+      "blurb": "Scaffolds a thin-app + core-SDK monorepo. Ships a runnable, tested core kit (ServiceRegistry, BaseDomainService, Core facade, errors/config/logger) plus a zero-dep domain generator CLI (forge).",
+      "pairsWith": ["silva-adapter", "silva-cms", "compound-engineering plan"]
+    },
+    {
+      "name": "silva-adapter",
+      "category": "build",
+      "adaptedFrom": "Plyaz monorepo (@plyaz/cms adapter layer)",
+      "blurb": "Integrate any external vendor (CMS, payments, email, storage, AI) behind a swappable adapter + facade. Runnable zero-dep kit: instrumentation proxy, circuit breaker, response versioning, webhook verify, facade resolver.",
+      "pairsWith": ["silva-cms", "silva-platform", "stripe-integration"]
+    },
+    {
+      "name": "silva-cms",
+      "category": "build",
+      "adaptedFrom": "Plyaz monorepo (apps/strapi-cms + @plyaz/cms)",
+      "blurb": "Add a headless CMS (Strapi/Sanity/Contentful) to any app over HTTP, no vendor lock-in. Templates: BaseCmsAdapter, full Strapi adapter, mock, webhook handler, custom upload provider. Built on silva-adapter.",
+      "pairsWith": ["silva-adapter", "silva-platform", "studio-ui"]
     }
   ],
   "externalDeps": {

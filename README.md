@@ -30,6 +30,9 @@ is self-contained.
 | `silva-arch` | mattpocock improve-codebase-architecture | One high-leverage, tested structural cut at a time |
 | `silva-demo` | heygen/hyperframes | Authors a product/feature as HTML, renders a deterministic MP4 demo |
 | `silva-radar` | mvanhorn/last30days + Panniantong/agent-reach | Free-first internet research, turned into content/trend/competitor/lead signal |
+| `silva-platform` | Plyaz monorepo (@plyaz/core) | Scaffolds a thin-app + core-SDK monorepo with a runnable, tested core kit + forge generator |
+| `silva-adapter` | Plyaz monorepo (@plyaz/cms adapter layer) | Any vendor behind a swappable adapter + facade (circuit breaker, webhook verify, versioning) |
+| `silva-cms` | Plyaz monorepo (strapi-cms) | Headless CMS over HTTP, no lock-in. Strapi adapter, mock, webhook, custom upload provider |
 
 ## Installed integrations (composed, not duplicated)
 These tools are installed system-wide and wired to Claude Code. The skills above call them.

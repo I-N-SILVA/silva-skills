@@ -1,13 +1,13 @@
 ---
-name: create-platform
-description: Scaffold the foundation of a new project as a thin-app + core-SDK monorepo, where all business logic lives in one @yourorg/core SDK and apps (Next.js/NestJS) are thin orchestration layers that resolve domain services by key and render UI. Use when the user says "start a new project/platform", "set up a monorepo", "scaffold the architecture", "create the base/foundation", "I'm starting from scratch", "bootstrap a new app the right way", or wants the Plyaz-style SDK-centric structure. Ships a runnable, tested core kit (BaseError hierarchy, env config, structured logger, ServiceRegistry, BaseDomainService with lifecycle hooks, Core facade) plus a pnpm+turbo monorepo skeleton with thin Next.js + NestJS app stubs. Pairs with service-adapter (add swappable vendors behind Core.*) and headless-cms (a CMS behind Core.cms).
+name: silva-platform
+description: Scaffold the foundation of a new project as a thin-app + core-SDK monorepo, where all business logic lives in one @yourorg/core SDK and apps (Next.js/NestJS) are thin orchestration layers that resolve domain services by key and render UI. Use when the user says "start a new project/platform", "set up a monorepo", "scaffold the architecture", "create the base/foundation", "I'm starting from scratch", "bootstrap a new app the right way", or wants the Plyaz-style SDK-centric structure. Ships a runnable, tested core kit (BaseError hierarchy, env config, structured logger, ServiceRegistry, BaseDomainService with lifecycle hooks, Core facade) plus a pnpm+turbo monorepo skeleton with thin Next.js + NestJS app stubs. Pairs with silva-adapter (add swappable vendors behind Core.*) and silva-cms (a CMS behind Core.cms).
 ---
 
 # Create Platform, thin-app + core-SDK foundation
 
 Scaffold a new project the way the Plyaz monorepo is built: **one SDK package holds all
 logic; apps stay thin; everything resolves through a `Core.*` facade + a ServiceRegistry.**
-This is the base layer the `service-adapter` and `headless-cms` skills plug into.
+This is the base layer the `silva-adapter` and `silva-cms` skills plug into.
 
 Ships **runnable, tested code** in `platform-kit/` (8/8 tests pass) plus a monorepo
 `skeleton/` and the architectural rulebook in `ARCHITECTURE.md`.
@@ -21,7 +21,7 @@ Ships **runnable, tested code** in `platform-kit/` (8/8 tests pass) plus a monor
 ## What you get
 
 ```
-create-platform/
+silva-platform/
 ├── SKILL.md                       ← you are here
 ├── ARCHITECTURE.md                ← the layers + hard rules + import map (READ THIS)
 ├── platform-kit/                  ← RUNNABLE + TESTED. Copy into the project.
@@ -52,7 +52,7 @@ identical in shape, the same reason Plyaz mandates `pnpm generate` over hand-rol
 
 ```bash
 node cli/forge.mjs feature campaign            # type + service + validator + test
-node cli/forge.mjs feature payment --with-adapter   # also a Base<Name>Adapter (service-adapter pattern)
+node cli/forge.mjs feature payment --with-adapter   # also a Base<Name>Adapter (silva-adapter pattern)
 node cli/forge.mjs feature campaign --dry      # preview, write nothing
 node cli/forge.mjs undo                        # roll back the last generation
 ```
@@ -74,7 +74,7 @@ editable so the generated code matches the project's conventions. Wire it as
 5. **Add the thin apps** from `skeleton/apps/{web,api}` and install Next/Nest.
 6. **Build the first domain** by copying `examples/user-domain.ts`: type in `@yourorg/types`,
    service extends `BaseDomainService`, register in `Core.initialize`, resolve via `Core.get`.
-7. **Add external services** when needed via the `service-adapter` skill; a CMS via `headless-cms`.
+7. **Add external services** when needed via the `silva-adapter` skill; a CMS via `silva-cms`.
 
 ## The non-negotiables (from ARCHITECTURE.md)
 
@@ -85,5 +85,5 @@ editable so the generated code matches the project's conventions. Wire it as
 
 ## Composes with
 
-- **service-adapter**, add any swappable external vendor behind `Core.*`.
-- **headless-cms**, a Strapi/Sanity CMS behind `Core.cms` (itself built on service-adapter).
+- **silva-adapter**, add any swappable external vendor behind `Core.*`.
+- **silva-cms**, a Strapi/Sanity CMS behind `Core.cms` (itself built on silva-adapter).

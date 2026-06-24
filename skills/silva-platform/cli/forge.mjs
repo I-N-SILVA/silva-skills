@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * forge. A zero-dependency domain generator for the create-platform
+ * forge. A zero-dependency domain generator for the silva-platform
  * architecture. Scaffolds a full feature (type + service + validator + test,
  * optionally a vendor adapter) following the BaseDomainService pattern, so
  * new features look like every other feature. The platform answer to Plyaz's

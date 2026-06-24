@@ -10,7 +10,7 @@
  * Generalized from @plyaz/core. Core services here are minimal built-ins
  * (cache, logger); in a real platform `Core.db`, `Core.storage`,
  * `Core.payments`, `Core.cms`, … are wired the same way from provider
- * packages (see the service-adapter + headless-cms skills).
+ * packages (see the silva-adapter + silva-cms skills).
  */
 import { PackageLogger, type LoggerOptions } from './logger.js';
 import { ServiceRegistry } from './ServiceRegistry.js';

@@ -1,6 +1,6 @@
 ---
-name: service-adapter
-description: Integrate any external/third-party service (CMS, payments, email/SMS, storage, search, analytics, feature flags, AI providers) behind a swappable adapter + facade so changing vendors is a one-env-var change, tests run with the vendor offline, and no app code imports the vendor SDK. Use when the user says "integrate X", "add a payments/email/storage/search provider", "make this vendor swappable", "wrap this API", "abstract the vendor", "build an adapter for Y", or is wiring a third-party API into an app. Ships a runnable zero-dep TypeScript kit (instrumentation proxy, circuit breaker, response versioning, webhook signature verification, facade resolver) plus a worked example. Pairs with the headless-cms skill (which applies this pattern to Strapi/Sanity/Contentful).
+name: silva-adapter
+description: Integrate any external/third-party service (CMS, payments, email/SMS, storage, search, analytics, feature flags, AI providers) behind a swappable adapter + facade so changing vendors is a one-env-var change, tests run with the vendor offline, and no app code imports the vendor SDK. Use when the user says "integrate X", "add a payments/email/storage/search provider", "make this vendor swappable", "wrap this API", "abstract the vendor", "build an adapter for Y", or is wiring a third-party API into an app. Ships a runnable zero-dep TypeScript kit (instrumentation proxy, circuit breaker, response versioning, webhook signature verification, facade resolver) plus a worked example. Pairs with the silva-cms skill (which applies this pattern to Strapi/Sanity/Contentful).
 ---
 
 # Service Adapter, swappable third-party integrations
@@ -57,7 +57,7 @@ Litmus test for a clean integration, all three must be **yes/yes/no**:
 ## Files in this skill
 
 ```
-service-adapter/
+silva-adapter/
 ├── SKILL.md                       ← you are here
 └── adapter-kit/                   ← copy this into the target project
     ├── README.md                  ← kit surface + design rules

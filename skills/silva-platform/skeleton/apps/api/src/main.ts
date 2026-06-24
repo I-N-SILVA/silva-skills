@@ -1,7 +1,7 @@
 /**
  * TEMPLATE, NestJS bootstrap. Global prefix + URI versioning so routes are
  * `/api/v1/*` (matches the CMS webhook + upload-provider paths in the
- * headless-cms skill). Init Core before the app starts serving.
+ * silva-cms skill). Init Core before the app starts serving.
  */
 // import { NestFactory } from '@nestjs/core';
 // import { VersioningType } from '@nestjs/common';

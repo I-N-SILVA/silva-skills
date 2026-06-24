@@ -1,6 +1,6 @@
 ---
-name: headless-cms
-description: Add a headless CMS (Strapi by default; Sanity/Contentful/Storyblok pluggable) to any web app so editors manage content while the app consumes it over HTTP, without coupling the app to the vendor. Use when the user says "add a CMS", "set up Strapi", "let editors manage content/blog/landing pages", "integrate a headless CMS", "I need a CMS for this page", "wire up content management", or "make the marketing pages editable". Ships copy-paste templates: a domain-shaped BaseCmsAdapter, a full Strapi adapter (client + mappers + webhook), a mock adapter, boot wiring, an inbound webhook handler with idempotency, and a custom Strapi upload provider that routes media to YOUR storage. Builds on the service-adapter skill (the swappable-vendor kit). Includes a step-by-step operational SETUP.md (env matrix, token minting, webhooks, preview, media).
+name: silva-cms
+description: Add a headless CMS (Strapi by default; Sanity/Contentful/Storyblok pluggable) to any web app so editors manage content while the app consumes it over HTTP, without coupling the app to the vendor. Use when the user says "add a CMS", "set up Strapi", "let editors manage content/blog/landing pages", "integrate a headless CMS", "I need a CMS for this page", "wire up content management", or "make the marketing pages editable". Ships copy-paste templates: a domain-shaped BaseCmsAdapter, a full Strapi adapter (client + mappers + webhook), a mock adapter, boot wiring, an inbound webhook handler with idempotency, and a custom Strapi upload provider that routes media to YOUR storage. Builds on the silva-adapter skill (the swappable-vendor kit). Includes a step-by-step operational SETUP.md (env matrix, token minting, webhooks, preview, media).
 ---
 
 # Headless CMS integration
@@ -10,7 +10,7 @@ consumes content over **REST + webhooks**, and the app never imports a CMS SDK. 
 vendors is a one-env-var change. This is the productized form of how `@plyaz/cms` +
 `apps/strapi-cms` work.
 
-This skill **builds on `service-adapter`**, the CMS is one concrete application of that
+This skill **builds on `silva-adapter`**, the CMS is one concrete application of that
 swappable-vendor pattern. Read/copy the `adapter-kit` from that skill first; the CMS
 templates here import from it.
 
@@ -38,7 +38,7 @@ templates here import from it.
 ## How to drive this skill
 
 1. **Read `SETUP.md` end-to-end**, it's the ordered operational runbook.
-2. **Pull in the `service-adapter` skill's `adapter-kit`** (the CMS templates import
+2. **Pull in the `silva-adapter` skill's `adapter-kit`** (the CMS templates import
    `@yourorg/adapter-kit`). Copy its `src/` into the project or publish it.
 3. **Define CMS types** (`Article`, `ContentPage`, `CmsContext`, `CmsCapabilities`,
    `CmsWebhookPayload`, `Paginated<T>`, `PreviewToken`, `CMS_PROVIDER_ID`) in the project's

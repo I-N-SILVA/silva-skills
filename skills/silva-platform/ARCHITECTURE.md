@@ -65,6 +65,6 @@ See `platform-kit/examples/user-domain.ts` for the whole thing in ~60 lines.
 
 ## How the three skills compose
 
-- **create-platform** (this) → the foundation: thin apps + core SDK + ServiceRegistry.
-- **service-adapter** → add any swappable external vendor behind `Core.*`.
-- **headless-cms** → a concrete service-adapter application: Strapi/Sanity behind `Core.cms`.
+- **silva-platform** (this) → the foundation: thin apps + core SDK + ServiceRegistry.
+- **silva-adapter** → add any swappable external vendor behind `Core.*`.
+- **silva-cms** → a concrete silva-adapter application: Strapi/Sanity behind `Core.cms`.

@@ -22,7 +22,7 @@ order. Every step maps to a template in `templates/`.
 
 - Copy `templates/strapi/` (`index.ts` + `client.ts` + `mappers.ts` + `webhook.ts`).
 - Copy `templates/MockCmsAdapter.ts`. Export it from a `./testing` subpath of your CMS package.
-- Adapter package depends on `@yourorg/adapter-kit` (the `service-adapter` skill).
+- Adapter package depends on `@yourorg/adapter-kit` (the `silva-adapter` skill).
 
 ## 3. Boot wiring
 

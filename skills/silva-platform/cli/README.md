@@ -1,6 +1,6 @@
 # forge
 
-A zero-dependency domain generator for the create-platform architecture. Scaffolds a full
+A zero-dependency domain generator for the silva-platform architecture. Scaffolds a full
 feature following the `BaseDomainService` pattern so every feature looks like every other
 feature. This is the platform answer to Plyaz's `pnpm generate`.
 
@@ -35,7 +35,7 @@ forge feature campaign
 | Flag | Effect |
 |---|---|
 | `--dir <root>` | target project root (default `.`) |
-| `--with-adapter` | also scaffold a `Base<Name>Adapter` (ties into the service-adapter skill) |
+| `--with-adapter` | also scaffold a `Base<Name>Adapter` (ties into the silva-adapter skill) |
 | `--dry` | print what would be created, write nothing |
 | `--force` | overwrite existing files (default skips them) |
 

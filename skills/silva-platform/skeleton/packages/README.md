@@ -16,7 +16,7 @@ packages/
 └── devtools/ ← shared tsconfig.base.json, eslint, vitest configs
 ```
 
-Provider packages (added by the **service-adapter** + **headless-cms** skills) sit alongside:
+Provider packages (added by the **silva-adapter** + **silva-cms** skills) sit alongside:
 
 ```
 packages/
