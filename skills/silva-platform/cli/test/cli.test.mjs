@@ -34,16 +34,21 @@ test('planFor returns the right file set per command', () => {
   const n = names('order');
   assert.equal(planFor('type', n).length, 1);
   assert.equal(planFor('service', n).length, 3);
-  assert.equal(planFor('feature', n).length, 4);
+  assert.equal(planFor('feature', n).length, 7); // type, service, validator, controller, module, hook, test
+  assert.equal(planFor('feature', n, { backendOnly: true }).length, 6); // drops the hook
+  assert.equal(planFor('feature', n, { frontendOnly: true }).length, 5); // drops controller + module
 });
 
-test('feature generation writes expected files with rendered content', () => {
+test('feature generation writes the full stack with rendered content', () => {
   const dir = mkdtempSync(join(tmpdir(), 'forge-'));
   try {
     const written = generate('feature', 'campaign', { dir });
     assert.deepEqual(written.sort(), [
+      'packages/core/src/backend/campaign/CampaignController.ts',
+      'packages/core/src/backend/campaign/CampaignModule.ts',
       'packages/core/src/domain/campaign/CampaignService.ts',
       'packages/core/src/domain/campaign/CampaignValidator.ts',
+      'packages/core/src/frontend/campaign/useCampaigns.ts',
       'packages/core/tests/campaign.test.ts',
       'packages/types/src/campaign.ts',
     ].sort());
@@ -53,6 +58,13 @@ test('feature generation writes expected files with rendered content', () => {
     assert.match(service, /CAMPAIGN_SERVICE_KEY = 'campaigns'/);
     assert.match(service, /eventPrefix = 'campaign'/);
 
+    const controller = readFileSync(join(dir, 'packages/core/src/backend/campaign/CampaignController.ts'), 'utf8');
+    assert.match(controller, /@Controller\(\{ path: 'campaigns', version: '1' \}\)/);
+    assert.match(controller, /export class CampaignController/);
+
+    const hook = readFileSync(join(dir, 'packages/core/src/frontend/campaign/useCampaigns.ts'), 'utf8');
+    assert.match(hook, /export function useCampaigns\(\): UseCampaignsResult/);
+
     const type = readFileSync(join(dir, 'packages/types/src/campaign.ts'), 'utf8');
     assert.match(type, /export interface Campaign \{/);
 
@@ -61,8 +73,23 @@ test('feature generation writes expected files with rendered content', () => {
       assert.doesNotMatch(readFileSync(join(dir, f), 'utf8'), /\{\{\w+\}\}/);
     }
 
-    // Manifest written.
     assert.ok(existsSync(join(dir, '.forge-manifest.json')));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('layer flags trim the stack', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'forge-'));
+  try {
+    const be = generate('feature', 'order', { dir, backendOnly: true });
+    assert.ok(be.some((f) => f.endsWith('OrderController.ts')));
+    assert.ok(!be.some((f) => f.includes('/frontend/')));
+    undo({ dir });
+
+    const fe = generate('feature', 'order', { dir, frontendOnly: true });
+    assert.ok(fe.some((f) => f.endsWith('useOrders.ts')));
+    assert.ok(!fe.some((f) => f.includes('/backend/')));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

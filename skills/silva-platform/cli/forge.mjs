@@ -78,17 +78,26 @@ function render(templateFile, vars) {
 }
 
 // ── file plan ────────────────────────────────────────────────────────────
-function planFor(command, n) {
+// Each item carries a `layer`: shared (always), backend (NestJS controller +
+// module), frontend (React hook). `feature` emits the full stack; flags trim it.
+function planFor(command, n, flags = {}) {
   const all = {
-    type: { tpl: 'type.ts.tmpl', out: `packages/types/src/${n.kebab}.ts` },
-    service: { tpl: 'service.ts.tmpl', out: `packages/core/src/domain/${n.kebab}/${n.Name}Service.ts` },
-    validator: { tpl: 'validator.ts.tmpl', out: `packages/core/src/domain/${n.kebab}/${n.Name}Validator.ts` },
-    test: { tpl: 'test.ts.tmpl', out: `packages/core/tests/${n.kebab}.test.ts` },
-    adapter: { tpl: 'adapter.ts.tmpl', out: `packages/${n.kebab}/src/Base${n.Name}Adapter.ts` },
+    type: { tpl: 'type.ts.tmpl', out: `packages/types/src/${n.kebab}.ts`, layer: 'shared' },
+    service: { tpl: 'service.ts.tmpl', out: `packages/core/src/domain/${n.kebab}/${n.Name}Service.ts`, layer: 'shared' },
+    validator: { tpl: 'validator.ts.tmpl', out: `packages/core/src/domain/${n.kebab}/${n.Name}Validator.ts`, layer: 'shared' },
+    controller: { tpl: 'controller.ts.tmpl', out: `packages/core/src/backend/${n.kebab}/${n.Name}Controller.ts`, layer: 'backend' },
+    module: { tpl: 'module.ts.tmpl', out: `packages/core/src/backend/${n.kebab}/${n.Name}Module.ts`, layer: 'backend' },
+    hook: { tpl: 'hook.ts.tmpl', out: `packages/core/src/frontend/${n.kebab}/use${n.Names}.ts`, layer: 'frontend' },
+    test: { tpl: 'test.ts.tmpl', out: `packages/core/tests/${n.kebab}.test.ts`, layer: 'shared' },
   };
   if (command === 'type') return [all.type];
   if (command === 'service') return [all.type, all.service, all.validator];
-  if (command === 'feature') return [all.type, all.service, all.validator, all.test];
+  if (command === 'feature') {
+    let plan = [all.type, all.service, all.validator, all.controller, all.module, all.hook, all.test];
+    if (flags.backendOnly) plan = plan.filter((p) => p.layer !== 'frontend');
+    if (flags.frontendOnly) plan = plan.filter((p) => p.layer !== 'backend');
+    return plan;
+  }
   throw new Error(`unknown command: ${command}`);
 }
 
@@ -96,7 +105,7 @@ function planFor(command, n) {
 function generate(command, rawName, flags) {
   const n = names(rawName);
   const root = flags.dir ?? '.';
-  const plan = planFor(command, n);
+  const plan = planFor(command, n, flags);
   if (flags.withAdapter && command !== 'type') {
     plan.push({ tpl: 'adapter.ts.tmpl', out: `packages/${n.kebab}/src/Base${n.Name}Adapter.ts` });
   }
@@ -121,11 +130,23 @@ function generate(command, rawName, flags) {
 
   if (!flags.dry && written.length > 0) {
     writeFileSync(join(root, MANIFEST), JSON.stringify({ command, name: rawName, files: written, at: new Date().toISOString() }, null, 2));
+    const has = (suffix) => written.some((f) => f.endsWith(suffix));
+
     console.log(`\nNext: register the service in Core.initialize():\n`);
     console.log(`  import { ${n.Name}Service, ${n.CONST}_SERVICE_KEY } from '@yourorg/core/domain/${n.kebab}/${n.Name}Service';`);
     console.log(`  Core.initialize({ services: [`);
     console.log(`    { key: ${n.CONST}_SERVICE_KEY, factory: () => new ${n.Name}Service() },`);
     console.log(`  ] });`);
+
+    if (has(`${n.Name}Module.ts`)) {
+      console.log(`\nBackend: import the module in your Nest AppModule:`);
+      console.log(`  import { ${n.Name}Module } from '@yourorg/core/backend/${n.kebab}/${n.Name}Module';`);
+      console.log(`  @Module({ imports: [${n.Name}Module] }) // routes: /api/v1/${n.key}`);
+    }
+    if (has(`use${n.Names}.ts`)) {
+      console.log(`\nFrontend: consume in a page (component stays presentational):`);
+      console.log(`  const { ${n.names}, isLoading } = use${n.Names}();`);
+    }
     console.log(`\nAdd the @yourorg/types/${n.kebab} subpath export, then run the generated test.`);
   }
   return written;
@@ -173,6 +194,8 @@ function parse(argv) {
     if (a === '--dry') flags.dry = true;
     else if (a === '--force') flags.force = true;
     else if (a === '--with-adapter') flags.withAdapter = true;
+    else if (a === '--backend-only') flags.backendOnly = true;
+    else if (a === '--frontend-only') flags.frontendOnly = true;
     else if (a === '--dir') flags.dir = argv[++i];
     else positional.push(a);
   }

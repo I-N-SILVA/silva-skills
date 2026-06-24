@@ -51,13 +51,17 @@ After the foundation is down, new features scaffold themselves. `forge` keeps ev
 identical in shape, the same reason Plyaz mandates `pnpm generate` over hand-rolling.
 
 ```bash
-node cli/forge.mjs feature campaign            # type + service + validator + test
+node cli/forge.mjs feature campaign            # full stack: type + service + validator + NestJS controller + module + frontend hook + test
+node cli/forge.mjs feature order --backend-only     # skip the frontend hook
+node cli/forge.mjs feature banner --frontend-only   # skip the NestJS layer
 node cli/forge.mjs feature payment --with-adapter   # also a Base<Name>Adapter (silva-adapter pattern)
 node cli/forge.mjs feature campaign --dry      # preview, write nothing
 node cli/forge.mjs undo                        # roll back the last generation
 ```
 
-It normalizes any casing, prints the `Core.initialize({ services })` registration snippet,
+It normalizes any casing, prints the three-layer wiring (`Core.initialize({ services })`
+snippet, the `@Module({ imports })` line with the `/api/v1/<key>` route, the `use<Names>()`
+call site),
 and refuses to emit a file with an unreplaced placeholder. Templates in `cli/templates/` are
 editable so the generated code matches the project's conventions. Wire it as
 `"generate": "node cli/forge.mjs"` in the root `package.json` to get `pnpm generate feature <name>`.

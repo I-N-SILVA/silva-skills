@@ -24,7 +24,7 @@ forge feature campaign
 
 | Command | Emits |
 |---|---|
-| `forge feature <name>` | type + service + validator + test |
+| `forge feature <name>` | full stack: type + service + validator + NestJS controller + module + frontend hook + test |
 | `forge service <name>` | type + service + validator |
 | `forge type <name>` | type only |
 | `forge undo` | removes the files from the last generation |
@@ -35,6 +35,8 @@ forge feature campaign
 | Flag | Effect |
 |---|---|
 | `--dir <root>` | target project root (default `.`) |
+| `--backend-only` | feature without the frontend hook (type + service + validator + controller + module + test) |
+| `--frontend-only` | feature without the NestJS layer (type + service + validator + hook + test) |
 | `--with-adapter` | also scaffold a `Base<Name>Adapter` (ties into the silva-adapter skill) |
 | `--dry` | print what would be created, write nothing |
 | `--force` | overwrite existing files (default skips them) |
@@ -54,13 +56,22 @@ Any casing works. `campaign`, `campaigns`, `user-profile`, `userProfile` all nor
 ## What a feature generates
 
 ```
-packages/types/src/<kebab>.ts                       # the entity + DTOs
-packages/core/src/domain/<kebab>/<Name>Service.ts    # extends BaseDomainService
-packages/core/src/domain/<kebab>/<Name>Validator.ts  # pure validation (swap for Zod)
-packages/core/tests/<kebab>.test.ts                  # create/patch/delete + validation
+packages/types/src/<kebab>.ts                          # the entity + DTOs              (shared)
+packages/core/src/domain/<kebab>/<Name>Service.ts       # extends BaseDomainService      (shared)
+packages/core/src/domain/<kebab>/<Name>Validator.ts     # pure validation (swap for Zod) (shared)
+packages/core/src/backend/<kebab>/<Name>Controller.ts   # thin NestJS controller         (backend)
+packages/core/src/backend/<kebab>/<Name>Module.ts       # NestJS module                  (backend)
+packages/core/src/frontend/<kebab>/use<Names>.ts        # React hook (data + loading)    (frontend)
+packages/core/tests/<kebab>.test.ts                     # create/patch/delete + validation (shared)
 ```
 
-Then it prints the `Core.initialize({ services: [...] })` snippet to register the service.
+Then it prints the wiring for all three layers: the `Core.initialize({ services })` snippet,
+the `@Module({ imports: [<Name>Module] })` line (routes land at `/api/v1/<key>`), and the
+`use<Names>()` call site. Use `--backend-only` / `--frontend-only` to trim a layer.
+
+The controller and hook import `@nestjs/*` and `react`, so they compile only inside an app
+that has those deps (exactly like Plyaz controllers live in `core/backend`). The generated
+test covers the domain service, which runs against platform-kit with no extra deps.
 
 ## Editing templates
 
