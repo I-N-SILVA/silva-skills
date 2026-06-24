@@ -28,8 +28,9 @@ is self-contained.
 | `silva-qa` | gstack /qa | Drives a real browser through every flow, finds bugs, auto-writes regression tests |
 | `silva-ship` | gstack /ship + /canary | Pre-flight, Vercel deploy, canary verify, rollback plan (gated on prod) |
 | `silva-arch` | mattpocock improve-codebase-architecture | One high-leverage, tested structural cut at a time |
+| `silva-demo` | heygen/hyperframes | Authors a product/feature as HTML, renders a deterministic MP4 demo |
 
 ## Roadmap
 - Publish a Vercel `/r/<name>.json` endpoint like studio-ui so any project installs over HTTP.
-- Port more: a hyperframes-backed `silva-demo` (HTML to MP4 product demos), security audit, office-hours planning.
-- Auto-sync rule: any new reusable skill built in a project also lands here and gets pushed.
+- Port more: a security-audit skill (gstack /cso), office-hours planning, a codebase-memory skill.
+- Auto-sync rule (now live in ~/.claude/CLAUDE.md): any new reusable skill built in a project also lands here and gets pushed.

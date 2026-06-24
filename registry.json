@@ -31,6 +31,13 @@
       "adaptedFrom": "mattpocock/skills (improve-codebase-architecture)",
       "blurb": "One high-leverage, tested structural cut at a time. No big-bang rewrites.",
       "pairsWith": ["silva-qa", "code-review"]
+    },
+    {
+      "name": "silva-demo",
+      "category": "demo",
+      "adaptedFrom": "heygen/hyperframes",
+      "blurb": "Authors a product/feature as HTML and renders a deterministic MP4 demo (headless Chrome + FFmpeg).",
+      "pairsWith": ["studio-ui", "demo-feature-video", "silva-ship"]
     }
   ]
 }
