@@ -1,0 +1,35 @@
+# silva-skills
+
+Ian's own Claude Code skill registry. The best ideas from the open-source skill repos
+(mattpocock/skills, garrytan/gstack, heygen/hyperframes and more), reskinned in the Rex voice,
+defaulted to Ian's stack, and wired into the workflows already running here. The skills version of
+[studio-ui](https://github.com/I-N-SILVA/studio-ui): one source of truth, installable anywhere.
+
+## What makes a skill "silva"
+Every skill bundles [`CONVENTIONS.md`](CONVENTIONS.md) (the spice): Rex voice, no em dashes, PT-BR,
+two-worlds wall, default stack (Next 14 + studio-ui + Vercel + Apify/Scrapling + One CLI + Mission
+Control), and cross-links to existing skills instead of reinventing them. That file is why a generic
+skill becomes one of Ian's.
+
+## Install
+```bash
+node install.mjs list                 # see what's here
+node install.mjs add silva-grill      # into ~/.claude/skills (global)
+node install.mjs add all              # install everything
+node install.mjs add silva-qa --project   # into ./.claude/skills for one repo
+```
+Restart Claude Code to pick them up. CONVENTIONS.md travels into each installed skill, so the spice
+is self-contained.
+
+## v1 skills
+| Skill | Adapted from | Does |
+|---|---|---|
+| `silva-grill` | mattpocock grill-me + to-prd | Grills a sprawling brief sharp, then writes a PRD in your voice |
+| `silva-qa` | gstack /qa | Drives a real browser through every flow, finds bugs, auto-writes regression tests |
+| `silva-ship` | gstack /ship + /canary | Pre-flight, Vercel deploy, canary verify, rollback plan (gated on prod) |
+| `silva-arch` | mattpocock improve-codebase-architecture | One high-leverage, tested structural cut at a time |
+
+## Roadmap
+- Publish a Vercel `/r/<name>.json` endpoint like studio-ui so any project installs over HTTP.
+- Port more: a hyperframes-backed `silva-demo` (HTML to MP4 product demos), security audit, office-hours planning.
+- Auto-sync rule: any new reusable skill built in a project also lands here and gets pushed.

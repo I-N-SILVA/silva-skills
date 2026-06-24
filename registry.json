@@ -1,0 +1,36 @@
+{
+  "name": "silva-skills",
+  "owner": "Ian Silva (Rex)",
+  "version": "0.1.0",
+  "conventions": "CONVENTIONS.md",
+  "skills": [
+    {
+      "name": "silva-grill",
+      "category": "plan",
+      "adaptedFrom": "mattpocock/skills (grill-me, to-prd)",
+      "blurb": "Rex interrogates a sprawling brief until sharp, then writes a tight PRD in your voice.",
+      "pairsWith": ["silva-arch", "compound-engineering plan"]
+    },
+    {
+      "name": "silva-qa",
+      "category": "test",
+      "adaptedFrom": "garrytan/gstack (/qa)",
+      "blurb": "Drives a real browser through every flow, finds bugs, auto-writes regression tests.",
+      "pairsWith": ["silva-ship", "webapp-testing", "browser-qa"]
+    },
+    {
+      "name": "silva-ship",
+      "category": "ship",
+      "adaptedFrom": "garrytan/gstack (/ship, /land-and-deploy, /canary)",
+      "blurb": "Pre-flight checks, Vercel deploy, canary verify, rollback plan. Gated on prod.",
+      "pairsWith": ["silva-qa", "deploy-to-vercel"]
+    },
+    {
+      "name": "silva-arch",
+      "category": "build",
+      "adaptedFrom": "mattpocock/skills (improve-codebase-architecture)",
+      "blurb": "One high-leverage, tested structural cut at a time. No big-bang rewrites.",
+      "pairsWith": ["silva-qa", "code-review"]
+    }
+  ]
+}
