@@ -5,6 +5,10 @@ Ian's own Claude Code skill registry. The best ideas from the open-source skill 
 defaulted to Ian's stack, and wired into the workflows already running here. The skills version of
 [studio-ui](https://github.com/I-N-SILVA/studio-ui): one source of truth, installable anywhere.
 
+> New here or want the plain-English version? Read **[GUIDE-FOR-HUMANS.md](GUIDE-FOR-HUMANS.md)**:
+> the whole Plyaz-stack (silva-platform/adapter/cms/storage/payments/notify + forge) explained
+> with analogies, use cases, and examples. No jargon without a translation.
+
 ## What makes a skill "silva"
 Every skill bundles [`CONVENTIONS.md`](CONVENTIONS.md) (the spice): Rex voice, no em dashes, PT-BR,
 two-worlds wall, default stack (Next 14 + studio-ui + Vercel + Apify/Scrapling + One CLI + Mission
