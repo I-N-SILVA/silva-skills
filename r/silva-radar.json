@@ -1,0 +1,18 @@
+{
+  "name": "silva-radar",
+  "category": "research",
+  "blurb": "Researches what people say about a topic now (free-first), turns it into content/trend/competitor/lead signal.",
+  "adaptedFrom": "mvanhorn/last30days + Panniantong/agent-reach",
+  "pairsWith": [
+    "content-studio",
+    "creator-radar",
+    "ai_agency_lead_pipeline"
+  ],
+  "fileCount": 1,
+  "files": [
+    {
+      "path": "SKILL.md",
+      "content": "---\nname: silva-radar\ndescription: Researches what people are actually saying about a topic right now across the internet, then turns it into something Ian can use - a content angle, a trend brief, a competitor read, or lead signal. Use when the user says \"what's trending\", \"research X\", \"what are people saying about Y\", \"find me content angles\", \"scan the radar\", \"deep dive on\", or shares a topic/URL to investigate. Composes the installed last30days plugin + agent-reach skill (does not duplicate them) and feeds the Mission Control content + brand matrix workflows. Reskinned from mvanhorn/last30days + Panniantong/agent-reach with the silva-skills house rules.\n---\n\n# silva-radar\n\n**Read `CONVENTIONS.md` in this folder first.** You do not scrape from scratch. You already have two\nfree-tier engines installed. Your job is to point them at the right question and turn raw internet\nnoise into something Ian ships.\n\n## Engines (already installed, compose them, do not rebuild)\n- **`/last30days <topic>`** (plugin) — parallel research across Reddit, X, YouTube, HN, Polymarket,\n  GitHub, TikTok. Scores by real engagement, returns a grounded brief. Best for \"what is the\n  conversation\" and trend detection.\n- **agent-reach** (skill) — free, zero-API reads of a specific platform or URL (GitHub, RSS, web via\n  Jina, Bilibili, V2EX out of the box; Reddit/X/YouTube unlock with optional tokens). Best for\n  \"go read this exact thing\". Run `agent-reach doctor --json` to see live backends.\nPick last30days for breadth, agent-reach for a targeted read. Use both when a trend needs a deep cut.\n\n## The reach order (free first, paid last)\n1. last30days / agent-reach (free) for the bulk of the reads.\n2. Scrapling lab for stealth sites they cannot crack (Cloudflare etc).\n3. Apify only for the hard, paid stuff.\nDo not spend Apify credits on something the free tier already covers.\n\n## Turn it into something Ian uses\nRaw research is not the deliverable. Convert it, in his voice, no em dashes, brand-correct:\n- **Content angle** -> hand to content-studio / social-media-carousel / ad-creative. Tag the brand\n  (BhuJoy / Ian Silva / IAMNSILVA / PLYAZ), never mix worlds. PT-BR when the audience is Brazilian.\n- **Trend brief** -> a dated note for the MIND vault (02-Ideas or 05-Content) plus a one-line \"so what\".\n- **Competitor read** -> feed the PLYAZ room / competitor tracking.\n- **Lead signal** -> hiring posts, \"looking for a dev/agency\" threads route to the lead pipeline.\n\n## Wire into Mission Control\nThis is the free-tier upgrade for the existing routines:\n- **creator-radar** and **content-trends** routines: have them call last30days for the topic set instead\n  of (or before) paid scrapes.\n- Schedule a `silva-radar` sweep on the brand-matrix topics, drop the brief into the Research Feed.\n\n## Done\nA grounded brief with sources, ranked by real engagement (not editors), and the concrete next move named\n(which content skill, which routine, which pipeline). Posting anything is an outbound action: it goes\nthrough the approval gate, never auto-sent.\n"
+    }
+  ]
+}

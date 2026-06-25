@@ -4,6 +4,8 @@ import { test } from 'node:test';
 import {
   ADAPTER_ERROR_CODES,
   AdapterError,
+  adapterNotImplemented,
+  checkAdapterContract,
   createCircuitBreaker,
   createInstrumentedAdapter,
   createServiceFacade,
@@ -81,4 +83,35 @@ test('facade throws until resolver registered, then proxies', () => {
   setResolver(() => ({ ping: () => 'pong' }));
   assert.equal(isConfigured(), true);
   assert.equal(facade.ping(), 'pong');
+});
+
+test('checkAdapterContract passes a compliant adapter and flags a broken one', () => {
+  const spec = {
+    name: 'good',
+    required: ['fetchById', 'list'],
+    optional: ['create'],
+    capabilities: ['realtime'],
+  };
+
+  class GoodAdapter {
+    readonly name = 'good';
+    readonly capabilities = { realtime: true };
+    async fetchById(): Promise<null> { return null; }
+    async list(): Promise<unknown[]> { return []; }
+    async create(): Promise<never> { throw adapterNotImplemented(this.name, 'create'); } // optional stub is fine
+  }
+  const good = checkAdapterContract(new GoodAdapter(), spec);
+  assert.deepEqual(good, { ok: true, issues: [] });
+
+  class BrokenAdapter {
+    readonly name = 'wrong';
+    readonly capabilities = {};
+    // required `list` missing entirely; wrong name; missing capability key
+    async fetchById(): Promise<null> { return null; }
+  }
+  const broken = checkAdapterContract(new BrokenAdapter(), spec);
+  assert.equal(broken.ok, false);
+  assert.ok(broken.issues.some((i) => i.includes('name mismatch')));
+  assert.ok(broken.issues.some((i) => i.includes("missing capability flag: 'realtime'")));
+  assert.ok(broken.issues.some((i) => i.includes("required method missing: 'list'")));
 });

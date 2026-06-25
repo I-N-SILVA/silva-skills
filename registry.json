@@ -64,8 +64,29 @@
       "name": "silva-cms",
       "category": "build",
       "adaptedFrom": "Plyaz monorepo (apps/strapi-cms + @plyaz/cms)",
-      "blurb": "Add a headless CMS (Strapi/Sanity/Contentful) to any app over HTTP, no vendor lock-in. Templates: BaseCmsAdapter, full Strapi adapter, mock, webhook handler, custom upload provider. Built on silva-adapter.",
+      "blurb": "Add a headless CMS (Strapi/Sanity/Contentful) to any app over HTTP, no vendor lock-in. Templates: BaseCmsAdapter, full Strapi adapter, mock, webhook handler, custom upload provider, plus a block-renderer kit. Built on silva-adapter.",
       "pairsWith": ["silva-adapter", "silva-platform", "studio-ui"]
+    },
+    {
+      "name": "silva-storage",
+      "category": "build",
+      "adaptedFrom": "Plyaz monorepo (@plyaz/storage / Core.storage)",
+      "blurb": "Swappable file storage (Supabase/R2/S3) behind Core.storage. Runnable kit: BaseStorageAdapter + InMemory adapter (put/get/delete/signed-urls), Supabase + R2 templates. Built on silva-adapter.",
+      "pairsWith": ["silva-adapter", "silva-cms", "silva-platform"]
+    },
+    {
+      "name": "silva-payments",
+      "category": "build",
+      "adaptedFrom": "Plyaz monorepo (@plyaz/payments / Core.payments)",
+      "blurb": "Swappable payments (Stripe) behind Core.payments with idempotency + webhook verify done right. Runnable kit: BasePaymentAdapter + idempotent, refund-safe mock, Stripe template. Built on silva-adapter.",
+      "pairsWith": ["silva-adapter", "silva-platform", "stripe-integration"]
+    },
+    {
+      "name": "silva-notify",
+      "category": "build",
+      "adaptedFrom": "Plyaz monorepo (@plyaz/notifications / Core.notifications)",
+      "blurb": "Swappable email/SMS/push behind Core.notifications. Runnable kit: BaseNotificationAdapter + mock with an inspectable outbox, SendGrid template. Built on silva-adapter.",
+      "pairsWith": ["silva-adapter", "silva-platform", "email-design"]
     }
   ],
   "externalDeps": {

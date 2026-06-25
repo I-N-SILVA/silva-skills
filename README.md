@@ -32,7 +32,20 @@ is self-contained.
 | `silva-radar` | mvanhorn/last30days + Panniantong/agent-reach | Free-first internet research, turned into content/trend/competitor/lead signal |
 | `silva-platform` | Plyaz monorepo (@plyaz/core) | Scaffolds a thin-app + core-SDK monorepo with a runnable, tested core kit + forge generator |
 | `silva-adapter` | Plyaz monorepo (@plyaz/cms adapter layer) | Any vendor behind a swappable adapter + facade (circuit breaker, webhook verify, versioning) |
-| `silva-cms` | Plyaz monorepo (strapi-cms) | Headless CMS over HTTP, no lock-in. Strapi adapter, mock, webhook, custom upload provider |
+| `silva-cms` | Plyaz monorepo (strapi-cms) | Headless CMS over HTTP, no lock-in. Strapi adapter, mock, webhook, custom upload provider, block-renderer |
+| `silva-storage` | Plyaz monorepo (Core.storage) | Swappable file storage (Supabase/R2/S3) behind Core.storage. Tested kit + signed URLs |
+| `silva-payments` | Plyaz monorepo (Core.payments) | Swappable payments (Stripe) with idempotency + webhook verify done right. Tested kit |
+| `silva-notify` | Plyaz monorepo (Core.notifications) | Swappable email/SMS/push behind Core.notifications. Mock with inspectable outbox |
+
+The Plyaz-stack build skills compose: **silva-platform** (foundation + forge generator) feeds **silva-adapter** (swappable vendors), which feeds **silva-cms / silva-storage / silva-payments / silva-notify** (concrete Core.* providers). forge can scaffold a full-stack feature (`forge feature x`) and a vendor adapter (`forge adapter sanity --for cms`). The CMS block-renderer also ships as `content-block-renderer` in studio-ui.
+
+## Install over HTTP (no clone)
+The registry publishes a static `r/` endpoint (`node scripts/build-registry-json.mjs`). Host it on Vercel, then:
+```bash
+node install.mjs add silva-platform --from https://<your-host>/r
+node install.mjs add all --from https://<your-host>/r
+```
+`r/index.json` carries the catalogue + CONVENTIONS, and each `r/<name>.json` carries the skill's files, so a remote install stays self-contained.
 
 ## Installed integrations (composed, not duplicated)
 These tools are installed system-wide and wired to Claude Code. The skills above call them.

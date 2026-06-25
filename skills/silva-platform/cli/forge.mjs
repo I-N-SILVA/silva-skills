@@ -34,15 +34,18 @@ function toWords(input) {
     .map((w) => w.toLowerCase());
 }
 function singularize(word) {
-  if (/ies$/.test(word)) return word.replace(/ies$/, 'y');
+  if (/ies$/.test(word) && word.length > 4) return word.replace(/ies$/, 'y');
   if (/(ses|xes|zes|ches|shes)$/.test(word)) return word.replace(/es$/, '');
   if (/ss$/.test(word)) return word;
-  if (/s$/.test(word)) return word.replace(/s$/, '');
+  // Only strip a bare trailing 's' when the stem stays >= 4 chars, so acronyms
+  // and short words survive: cms -> cms, news -> news, users -> user.
+  if (/s$/.test(word) && word.length - 1 >= 4) return word.replace(/s$/, '');
   return word;
 }
 function pluralize(word) {
+  if (/s$/.test(word)) return word; // already plural / acronym ending in s (cms, news)
   if (/[^aeiou]y$/.test(word)) return word.replace(/y$/, 'ies');
-  if (/(s|x|z|ch|sh)$/.test(word)) return `${word}es`;
+  if (/(x|z|ch|sh)$/.test(word)) return `${word}es`;
   return `${word}s`;
 }
 const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
@@ -152,6 +155,53 @@ function generate(command, rawName, flags) {
   return written;
 }
 
+// ── adapter command (vendor adapter for an existing domain) ───────────────
+function adapterVars(vendor, domain) {
+  const v = names(vendor);
+  const d = names(domain);
+  return {
+    Vendor: v.Name, vendor: v.name, kebabVendor: v.kebab,
+    Domain: d.Name, domain: d.name, Domains: d.Names, domains: d.names,
+    kebabDomain: d.kebab, CONST: d.CONST,
+  };
+}
+
+function generateAdapter(vendor, domain, flags) {
+  const vars = adapterVars(vendor, domain);
+  const root = flags.dir ?? '.';
+  const base = `packages/${vars.kebabDomain}`;
+  const plan = [
+    { tpl: 'adapter-vendor/index.ts.tmpl', out: `${base}/src/adapters/${vars.kebabVendor}/index.ts` },
+    { tpl: 'adapter-vendor/client.ts.tmpl', out: `${base}/src/adapters/${vars.kebabVendor}/client.ts` },
+    { tpl: 'adapter-vendor/mappers.ts.tmpl', out: `${base}/src/adapters/${vars.kebabVendor}/mappers.ts` },
+    { tpl: 'adapter-vendor/contract.test.ts.tmpl', out: `${base}/tests/${vars.kebabVendor}.contract.test.ts` },
+  ];
+
+  const written = [];
+  for (const { tpl, out } of plan) {
+    const abs = join(root, out);
+    const content = render(tpl, vars);
+    if (flags.dry) { console.log(`would create  ${out}`); continue; }
+    if (existsSync(abs) && !flags.force) { console.log(`skip (exists) ${out}   [--force to overwrite]`); continue; }
+    mkdirSync(dirname(abs), { recursive: true });
+    writeFileSync(abs, content);
+    written.push(out);
+    console.log(`created       ${out}`);
+  }
+
+  if (!flags.dry && written.length > 0) {
+    writeFileSync(join(root, MANIFEST), JSON.stringify({ command: 'adapter', name: `${vendor} for ${domain}`, files: written, at: new Date().toISOString() }, null, 2));
+    console.log(`\nNext: add a branch to your init${vars.Domain}() resolver so ${vars.CONST}_PROVIDER=${vars.vendor} picks it:`);
+    console.log(`  case '${vars.vendor}': {`);
+    console.log(`    const { ${vars.Vendor}${vars.Domain}Adapter } = await import('./adapters/${vars.kebabVendor}/index.js');`);
+    console.log(`    return new ${vars.Vendor}${vars.Domain}Adapter({ baseUrl: requireEnv('${vars.CONST}_BASE_URL'), token: requireEnv('${vars.CONST}_TOKEN') });`);
+    console.log(`  }`);
+    console.log(`\nThe generated contract test runs the shared ${vars.CONST}_CONTRACT spec against this adapter.`);
+    console.log(`Requires a Base${vars.Domain}Adapter (run: forge feature ${vars.kebabDomain} --with-adapter).`);
+  }
+  return written;
+}
+
 function undo(flags) {
   const root = flags.dir ?? '.';
   const path = join(root, MANIFEST);
@@ -173,12 +223,15 @@ function undo(flags) {
 
 function list() {
   console.log(`forge commands:\n`);
-  console.log(`  feature <name>   type + service + validator + test`);
-  console.log(`  service <name>   type + service + validator`);
-  console.log(`  type <name>      type only`);
-  console.log(`  undo             remove files from the last generation`);
-  console.log(`\nflags: --dir <root>  --with-adapter  --dry  --force`);
-  console.log(`\nexample: forge feature campaign --with-adapter`);
+  console.log(`  feature <name>            full stack: type + service + validator + controller + module + hook + test`);
+  console.log(`  service <name>            type + service + validator`);
+  console.log(`  type <name>               type only`);
+  console.log(`  adapter <vendor> --for <domain>   vendor adapter (client + mappers + index + contract test)`);
+  console.log(`  undo                      remove files from the last generation`);
+  console.log(`\nflags: --dir <root>  --backend-only  --frontend-only  --with-adapter  --dry  --force`);
+  console.log(`\nexamples:`);
+  console.log(`  forge feature campaign --with-adapter`);
+  console.log(`  forge adapter sanity --for cms`);
 }
 
 function help() {
@@ -197,6 +250,7 @@ function parse(argv) {
     else if (a === '--backend-only') flags.backendOnly = true;
     else if (a === '--frontend-only') flags.frontendOnly = true;
     else if (a === '--dir') flags.dir = argv[++i];
+    else if (a === '--for') flags.for = argv[++i];
     else positional.push(a);
   }
   return { positional, flags };
@@ -212,6 +266,11 @@ function main() {
       case 'type':
         if (!name) throw new Error(`usage: forge ${command} <name>`);
         generate(command, name, flags);
+        break;
+      case 'adapter':
+        if (!name) throw new Error('usage: forge adapter <vendor> --for <domain>');
+        if (!flags.for) throw new Error('forge adapter needs --for <domain> (e.g. forge adapter sanity --for cms)');
+        generateAdapter(name, flags.for, flags);
         break;
       case 'undo':
         undo(flags);
@@ -233,5 +292,5 @@ function main() {
 }
 
 // Export internals for tests; run main only when invoked directly.
-export { names, render, generate, undo, planFor };
+export { names, render, generate, generateAdapter, undo, planFor };
 if (process.argv[1] && process.argv[1].endsWith('forge.mjs')) main();

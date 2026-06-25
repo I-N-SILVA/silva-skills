@@ -42,3 +42,6 @@ export type { BearerVerifyInput, HmacVerifyInput } from './webhookSignature.js';
 
 export { createServiceFacade } from './facade.js';
 export type { ServiceFacadeHandle } from './facade.js';
+
+export { checkAdapterContract } from './contractTest.js';
+export type { AdapterContractSpec, AdapterContractResult } from './contractTest.js';

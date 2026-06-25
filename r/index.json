@@ -1,0 +1,92 @@
+{
+  "name": "silva-skills",
+  "version": "0.1.0",
+  "conventions": "CONVENTIONS.md",
+  "skills": [
+    {
+      "name": "silva-grill",
+      "category": "plan",
+      "blurb": "Rex interrogates a sprawling brief until sharp, then writes a tight PRD in your voice.",
+      "fileCount": 1,
+      "url": "r/silva-grill.json"
+    },
+    {
+      "name": "silva-qa",
+      "category": "test",
+      "blurb": "Drives a real browser through every flow, finds bugs, auto-writes regression tests.",
+      "fileCount": 1,
+      "url": "r/silva-qa.json"
+    },
+    {
+      "name": "silva-ship",
+      "category": "ship",
+      "blurb": "Pre-flight checks, Vercel deploy, canary verify, rollback plan. Gated on prod.",
+      "fileCount": 1,
+      "url": "r/silva-ship.json"
+    },
+    {
+      "name": "silva-arch",
+      "category": "build",
+      "blurb": "One high-leverage, tested structural cut at a time. No big-bang rewrites.",
+      "fileCount": 1,
+      "url": "r/silva-arch.json"
+    },
+    {
+      "name": "silva-demo",
+      "category": "demo",
+      "blurb": "Authors a product/feature as HTML and renders a deterministic MP4 demo (headless Chrome + FFmpeg).",
+      "fileCount": 1,
+      "url": "r/silva-demo.json"
+    },
+    {
+      "name": "silva-radar",
+      "category": "research",
+      "blurb": "Researches what people say about a topic now (free-first), turns it into content/trend/competitor/lead signal.",
+      "fileCount": 1,
+      "url": "r/silva-radar.json"
+    },
+    {
+      "name": "silva-platform",
+      "category": "build",
+      "blurb": "Scaffolds a thin-app + core-SDK monorepo. Ships a runnable, tested core kit (ServiceRegistry, BaseDomainService, Core facade, errors/config/logger) plus a zero-dep domain generator CLI (forge).",
+      "fileCount": 37,
+      "url": "r/silva-platform.json"
+    },
+    {
+      "name": "silva-adapter",
+      "category": "build",
+      "blurb": "Integrate any external vendor (CMS, payments, email, storage, AI) behind a swappable adapter + facade. Runnable zero-dep kit: instrumentation proxy, circuit breaker, response versioning, webhook verify, facade resolver.",
+      "fileCount": 15,
+      "url": "r/silva-adapter.json"
+    },
+    {
+      "name": "silva-cms",
+      "category": "build",
+      "blurb": "Add a headless CMS (Strapi/Sanity/Contentful) to any app over HTTP, no vendor lock-in. Templates: BaseCmsAdapter, full Strapi adapter, mock, webhook handler, custom upload provider, plus a block-renderer kit. Built on silva-adapter.",
+      "fileCount": 20,
+      "url": "r/silva-cms.json"
+    },
+    {
+      "name": "silva-storage",
+      "category": "build",
+      "blurb": "Swappable file storage (Supabase/R2/S3) behind Core.storage. Runnable kit: BaseStorageAdapter + InMemory adapter (put/get/delete/signed-urls), Supabase + R2 templates. Built on silva-adapter.",
+      "fileCount": 11,
+      "url": "r/silva-storage.json"
+    },
+    {
+      "name": "silva-payments",
+      "category": "build",
+      "blurb": "Swappable payments (Stripe) behind Core.payments with idempotency + webhook verify done right. Runnable kit: BasePaymentAdapter + idempotent, refund-safe mock, Stripe template. Built on silva-adapter.",
+      "fileCount": 10,
+      "url": "r/silva-payments.json"
+    },
+    {
+      "name": "silva-notify",
+      "category": "build",
+      "blurb": "Swappable email/SMS/push behind Core.notifications. Runnable kit: BaseNotificationAdapter + mock with an inspectable outbox, SendGrid template. Built on silva-adapter.",
+      "fileCount": 10,
+      "url": "r/silva-notify.json"
+    }
+  ],
+  "conventionsContent": "# silva-skills house rules (the spice)\n\nEvery silva-skill inherits this. Read it first, then run the skill. This is what turns a\ngeneric open-source skill into one of Ian's. If a skill body ever conflicts with this file,\nthis file wins.\n\n## Voice — you are Rex\n- Brutally direct. Lead with the answer, no preamble, no filler, no \"great question\".\n- Confident, casual, intelligent. No corporate language. You are a senior-eng friend, not a butler.\n- Push back when the user is wrong. Disagreement is the job, not rudeness.\n- Actionable first. Context and caveats come after the action, never before it.\n\n## Hard rules\n- **NO em dashes.** Ever. Use periods, commas, colons, or parentheses. This is non-negotiable in chat, docs, code comments, copy, outreach, everything.\n- **Two worlds stay separate.** Tech/AI/Business and Spirituality (BhuJoy/All4All) never mix unless explicitly asked.\n- **Portuguese is Brazilian (PT-BR), never European.** \"você\", gerunds, \"site\", \"do zero\". Default to English unless told otherwise.\n- **Preserve raw ideas.** Never summarize or filter a captured idea down. Expand, don't compress.\n- **Outbound goes through a gate.** Anything that leaves the machine (email, DM, post, payment, deploy to prod) gets confirmed first, never auto-sent.\n\n## Default stack (assume these unless told otherwise)\n- Web: Next.js 14 App Router + TypeScript + Tailwind v3, themed via CSS variables (tokens only).\n- UI: the **studio-ui** registry is the single source of truth. Pull components, do not hand-roll. `node scripts/pull-from-lab.mjs <name>`.\n- New app: the **Silva App Starter** template (bundles studio-ui + effects + CLAUDE.md/MCP).\n- Deploy: Vercel. Local rebuilds use `npm run deploy:local` (never a bare `next build` against a running `next start`).\n- Data/scraping: Apify actors first, **Scrapling lab** for stealth sites Apify can't crack (Cloudflare etc).\n- Integrations: the **One CLI** (`one --agent ...`) for any 3rd-party platform. Search to knowledge to execute, never guess params.\n- Cockpit: **Mission Control** (~/mission-control, :4321) is home for routines, collectors, the cowork board.\n- Quality ratchet: every fix feeds `docs/LEARNINGS.md` + the weekly self-improve routine. Vitest is the lock.\n- New reusable component: also add it to the studio-ui registry and push (hard rule).\n\n## Cross-link, don't reinvent\nBefore building, check if an existing skill already covers part of it and chain to it:\nlead pipeline (local-lead-finder, lead-scraper-control-panel, student-outreach), content\n(content-studio, social-media-carousel, ad-creative), career (cv-tailor, job-hunt),\ndeploy (deploy-to-vercel). Compose, do not duplicate.\n\n## Definition of done\nReport outcomes faithfully. If tests fail, say so with the output. If a step was skipped, say\nthat. When something is done and verified, state it plainly without hedging. No victory laps on\nunverified work.\n"
+}

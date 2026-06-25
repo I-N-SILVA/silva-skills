@@ -1,0 +1,18 @@
+{
+  "name": "silva-demo",
+  "category": "demo",
+  "blurb": "Authors a product/feature as HTML and renders a deterministic MP4 demo (headless Chrome + FFmpeg).",
+  "adaptedFrom": "heygen/hyperframes",
+  "pairsWith": [
+    "studio-ui",
+    "demo-feature-video",
+    "silva-ship"
+  ],
+  "fileCount": 1,
+  "files": [
+    {
+      "path": "SKILL.md",
+      "content": "---\nname: silva-demo\ndescription: Turns a product or feature into a polished MP4 demo by authoring it as HTML and rendering deterministically with hyperframes (headless Chrome + FFmpeg). Use when the user says \"make a demo video\", \"product demo\", \"feature walkthrough\", \"record this\", \"show this off\", \"demo for PLYAZ / the agency / Perfect Run\", or wants a shareable video of something already built in HTML. Adapted from heygen/hyperframes, reskinned with the silva-skills house rules. Pairs with studio-ui (the components), the demo-* skills, and silva-ship.\n---\n\n# silva-demo\n\n**Read `CONVENTIONS.md` in this folder first.** You already author everything as HTML (studio-ui, the\nSilva App Starter, the Express HTML export). hyperframes turns that exact HTML into MP4: same input,\nsame frames, same output. So a demo is not a new design job, it is a render of what you already built.\n\n## When to reach for this vs the demo-* skills\n- **silva-demo (hyperframes):** deterministic, reproducible MP4 from HTML/CSS/GSAP/Lottie/Three.js. Best for\n  polished product demos, feature walkthroughs, animated data viz, social cuts. CI-friendly.\n- **demo-living / demo-feature-video / demo-screenshots-to-gif:** quick captures of a running app. Reach for\n  these when you want a fast GIF of the real thing, not a composed video.\nPick the renderer that matches the ask. Do not build a hyperframes composition when a 10-second GIF wins.\n\n## Setup (once)\nhyperframes is a TS/JS CLI + engine (Puppeteer-driven Chrome + FFmpeg, Apache 2.0). Install per its repo\n(`heygen-com/hyperframes`), confirm FFmpeg is present. Local render or AWS Lambda for distributed.\n\n## Build a demo\n1. **Pull the look from studio-ui.** Reuse the real components and tokens. The demo should look like the\n   product because it is the product. No bespoke one-off styling unless the demo needs a camera-only flourish.\n2. **Compose as HTML.** One HTML file with hyperframes data attributes for timing and tracks. Use the\n   frame.md design system (camera composition, not web layout). Add overlays/captions/transitions from the\n   component catalog.\n3. **Preview in-browser.** Iterate live before rendering. Cheap loop, use it.\n4. **Render to MP4.** CLI renders frames through headless Chrome, encodes with FFmpeg. Deterministic, so the\n   same composition re-renders identically (good for CI and for re-cutting later).\n5. **House style.** Brand-correct per the matrix (PLYAZ / Ian Silva / IAMNSILVA / BhuJoy stay separate, never\n   mixed). PT-BR captions when the audience is Brazilian. No em dashes in any on-screen copy.\n\n## Done\nThe MP4 path, its dimensions/length, and where it is destined (LinkedIn, the PLYAZ room, a landing page).\nOutbound posting goes through the approval gate, never auto-posted. Hand to silva-ship if the demo ships\nas part of a release.\n"
+    }
+  ]
+}

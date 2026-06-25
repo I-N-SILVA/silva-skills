@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+import { checkAdapterContract, type AdapterContractSpec } from '@yourorg/adapter-kit';
+
+import { {{Vendor}}{{Domain}}Adapter } from '../src/adapters/{{kebabVendor}}/index.js';
+
+// The ONE spec every {{domain}} vendor adapter (and the mock) must satisfy.
+// Keep it next to the Base{{Domain}}Adapter and reuse it across vendors.
+export const {{CONST}}_CONTRACT: AdapterContractSpec = {
+  required: ['fetchById', 'list'],
+  optional: ['create'],
+  capabilities: ['realtime'],
+};
+
+test('{{vendor}} {{domain}} adapter satisfies the contract', () => {
+  const adapter = new {{Vendor}}{{Domain}}Adapter({ baseUrl: 'http://localhost', token: 'test' });
+  const { ok, issues } = checkAdapterContract(adapter, {{CONST}}_CONTRACT);
+  assert.ok(ok, issues.join('\n'));
+});

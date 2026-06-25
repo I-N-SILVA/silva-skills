@@ -1,0 +1,14 @@
+{
+  "name": "@yourorg/storage-kit",
+  "version": "0.1.0",
+  "description": "Swappable file storage behind Core.storage. BaseStorageAdapter + InMemory adapter (tests/local), R2/Supabase vendor templates. Zero runtime deps in the core.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "scripts": { "build": "tsc -p tsconfig.json", "test": "tsx --test test/*.test.ts", "typecheck": "tsc --noEmit" },
+  "engines": { "node": ">=18.0.0" },
+  "files": ["dist"],
+  "license": "MIT",
+  "devDependencies": { "tsx": "^4.0.0", "typescript": "^5.4.0" }
+}

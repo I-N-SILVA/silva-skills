@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
-import { names, generate, undo, planFor } from '../forge.mjs';
+import { names, generate, generateAdapter, undo, planFor } from '../forge.mjs';
 
 test('names normalizes any casing', () => {
   for (const input of ['campaign', 'campaigns', 'Campaign']) {
@@ -102,6 +102,36 @@ test('--with-adapter adds the adapter file', () => {
     assert.ok(written.includes('packages/payment/src/BasePaymentAdapter.ts'));
     const adapter = readFileSync(join(dir, 'packages/payment/src/BasePaymentAdapter.ts'), 'utf8');
     assert.match(adapter, /export abstract class BasePaymentAdapter/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('adapter command scaffolds a vendor adapter + contract test', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'forge-'));
+  try {
+    const written = generateAdapter('sanity', 'cms', { dir });
+    assert.deepEqual(written.sort(), [
+      'packages/cms/src/adapters/sanity/client.ts',
+      'packages/cms/src/adapters/sanity/index.ts',
+      'packages/cms/src/adapters/sanity/mappers.ts',
+      'packages/cms/tests/sanity.contract.test.ts',
+    ].sort());
+
+    const index = readFileSync(join(dir, 'packages/cms/src/adapters/sanity/index.ts'), 'utf8');
+    assert.match(index, /export class SanityCmsAdapter extends BaseCmsAdapter/);
+    assert.match(index, /readonly name = 'sanity'/);
+
+    const mappers = readFileSync(join(dir, 'packages/cms/src/adapters/sanity/mappers.ts'), 'utf8');
+    assert.match(mappers, /export function mapSanityCms\(raw: unknown\): Cms/);
+
+    const ctest = readFileSync(join(dir, 'packages/cms/tests/sanity.contract.test.ts'), 'utf8');
+    assert.match(ctest, /CMS_CONTRACT: AdapterContractSpec/);
+    assert.match(ctest, /checkAdapterContract\(adapter, CMS_CONTRACT\)/);
+
+    for (const f of written) {
+      assert.doesNotMatch(readFileSync(join(dir, f), 'utf8'), /\{\{\w+\}\}/);
+    }
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
