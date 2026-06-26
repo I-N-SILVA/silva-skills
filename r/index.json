@@ -4,6 +4,13 @@
   "conventions": "CONVENTIONS.md",
   "skills": [
     {
+      "name": "silva-post",
+      "category": "ship",
+      "blurb": "Posts to a channel via the best path (One CLI / Zapier / native MCP) and falls back to browser automation when the API is blocked (X credits depleted, no API tier, quota). Knows the channel playbook. Confirms every public post.",
+      "fileCount": 1,
+      "url": "r/silva-post.json"
+    },
+    {
       "name": "silva-grill",
       "category": "plan",
       "blurb": "Rex interrogates a sprawling brief until sharp, then writes a tight PRD in your voice.",

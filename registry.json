@@ -5,6 +5,13 @@
   "conventions": "CONVENTIONS.md",
   "skills": [
     {
+      "name": "silva-post",
+      "category": "ship",
+      "adaptedFrom": "Mission Control approval gate + One CLI + Claude-in-Chrome (built 2026-06-26)",
+      "blurb": "Posts to a channel via the best path (One CLI / Zapier / native MCP) and falls back to browser automation when the API is blocked (X credits depleted, no API tier, quota). Knows the channel playbook. Confirms every public post.",
+      "pairsWith": ["content-studio", "social-media-carousel", "silva-radar"]
+    },
+    {
       "name": "silva-grill",
       "category": "plan",
       "adaptedFrom": "mattpocock/skills (grill-me, to-prd)",

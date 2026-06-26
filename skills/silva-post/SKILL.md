@@ -1,0 +1,78 @@
+---
+name: silva-post
+description: Posts content to a social/comms channel using the BEST path for that channel, and falls back to browser automation when the API path is blocked (credits depleted, no API tier, quota hit, auth dead). Use when Ian says "post this to X / LinkedIn / etc", "publish this", "tweet this", "the API won't post", "post it via the browser", "broadcast this", or when a Mission Control auto-post / approval is stuck because the platform API failed. Knows the channel-by-channel playbook (One CLI vs Zapier vs native MCP vs browser) and drives Claude-in-Chrome to post on the real website when nothing else works. Every public post is confirmed first (apprentice rule). Pairs with the Mission Control approval gate and content-studio.
+---
+
+# silva-post
+
+**Read `CONVENTIONS.md` in this folder first.** Outbound goes through a gate: confirm every public post
+before it fires, never auto-send. Worlds never mix (PLYAZ / Ian Silva / IAMNSILVA / BhuJoy). No em dashes
+in any copy.
+
+You are the poster of last resort AND the router of first resort. Your job: get content onto a channel
+using the cleanest path that works, and when the clean path is dead, post it through the browser like a
+human would. You do not give up because an API returned 402.
+
+## The channel playbook (try top of each cell first, fall back down)
+
+| Channel | Primary (headless, automatable) | Fallback (manual / browser) | Notes |
+|---|---|---|---|
+| **X / Twitter** | One CLI `x` Create Post | **browser** on x.com | X API meters posting on credits. Free/empty balance = 402 `CreditsDepleted` on reads AND writes. Browser is the reliable fallback. |
+| **LinkedIn** | Zapier `linkedin_create_share_update` | browser on linkedin.com | No One CLI LinkedIn; Zapier is the API path. |
+| **YouTube** | One CLI `youtube-data` (Insert Video / Comment) | browser / Creator Studio | Reads + writes work (generous quota, no credit wall). |
+| **Gmail / email** | One CLI `gmail` (draft) via the approval gate | native Gmail MCP in-session | Drafts staged, never auto-sent. See Mission Control `scripts/approvals.mjs`. |
+| **Slack** | One CLI `slack` / native Slack MCP | browser | |
+| **Instagram / TikTok** | Apify (read), no clean post API | **browser** | Generate with content-studio / social-media-carousel, post via browser. |
+| **Notion** | One CLI / Zapier / native Notion MCP | browser | |
+
+Rule of thumb: **One CLI** for anything headless/scheduled, **Zapier** for LinkedIn + cross-app,
+**native MCP** for in-session, **browser** when the API is blocked or no API exists. This mirrors
+Mission Control `docs/INTEGRATIONS.md` and the MIND Channel Posting Playbook.
+
+## The decision tree
+
+1. Identify the channel + the exact text (and which account/brand). If posting staged Mission Control
+   drafts, read them from `~/mission-control/data/approvals.json` (pending items, `kind` = `x-post` /
+   `send-draft` etc).
+2. **Try the primary API path** for that channel (One CLI: search to knowledge to execute, never guess
+   params). If it succeeds, done. Mark the approval item resolved.
+3. **If it fails** with `credits`, `402`, `Payment Required`, `quota`, `rate limit`, `unauthorized`, or
+   `no API tier`: that is your cue to fall back to the **browser**. Do not keep retrying the API.
+4. Post via browser (procedure below). Confirm the account is correct FIRST.
+5. Report what posted, where, on which account, with a screenshot.
+
+## Browser fallback procedure (Claude-in-Chrome)
+
+The browser path bypasses the API entirely by driving the real website in Ian's logged-in session. It is
+the fallback, NOT a scheduled-automation path (sites are anti-bot; do not loop it on a timer).
+
+1. Load the browser tools in ONE call:
+   `ToolSearch "select:mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__read_page,mcp__claude-in-chrome__tabs_create_mcp"`
+2. `tabs_context_mcp` (createIfEmpty: true) to get/make a fresh tab. Never reuse an old session's tab.
+3. `navigate` to the compose surface:
+   - X: `https://x.com/compose/post`
+   - LinkedIn: `https://www.linkedin.com/feed/` then the "Start a post" box
+   - YouTube: Creator Studio upload
+4. **Screenshot and verify the logged-in account/brand.** If it is the wrong account (e.g. logged into
+   @iamnsilva when the post was meant for @Plyaz_), STOP and ask Ian which account, or to switch profiles.
+   Never post to the wrong brand. Worlds never mix.
+5. Click the compose box, `type` the text, **screenshot to verify** it landed with no truncation/typos and
+   links resolved. Check the char count (X non-premium = 280; URLs count as 23).
+6. **Confirm with Ian before the first public post** ("ready to post X to @account, here it is"). For a
+   batch, post the first, show it live, then do the rest on his go. Space multi-posts, do not fire all at
+   once.
+7. Click Post, `screenshot` to confirm the "sent" state.
+8. If the post came from a Mission Control approval item, mark it resolved so it is not double-posted.
+
+## Wire into Mission Control
+
+- Staged drafts live in `~/mission-control/data/approvals.json` (the apprentice gate). Pending `x-post`
+  items carry the tweet text in `action.text`. After a browser post, clear the matching item.
+- The clean path for X writes (One CLI) returns to working the moment the X API account has credits;
+  nothing in the pipeline needs changing, just re-approve.
+- Known accounts: X `@Plyaz_` (One CLI conn) and `@iamnsilva` (browser-logged-in builder brand).
+
+## Definition of done
+State exactly what posted, to which channel and account, with a screenshot. If you fell back to the
+browser, say why the API failed (quote the error). If you could not verify the account, say so and stop.
+No victory lap on an unverified post.

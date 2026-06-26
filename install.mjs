@@ -19,8 +19,8 @@ const [cmd, ...rest] = process.argv.slice(2);
 
 const fromIdx = rest.indexOf("--from");
 const fromUrl = fromIdx >= 0 ? rest[fromIdx + 1] : undefined;
-// Positional skill names: drop flags and the value that follows --from.
-const names = rest.filter((a, i) => !a.startsWith("--") && i !== fromIdx + 1);
+// Positional skill names: drop flags and (only when --from is present) the value that follows it.
+const names = rest.filter((a, i) => !a.startsWith("--") && !(fromIdx >= 0 && i === fromIdx + 1));
 const project = rest.includes("--project");
 const dest = project ? join(process.cwd(), ".claude", "skills") : join(homedir(), ".claude", "skills");
 
