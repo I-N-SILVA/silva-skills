@@ -1,0 +1,280 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`golden render tree > 1080p live scene 1`] = `
+[
+  {
+    "fill": {
+      "angleDeg": 135,
+      "stops": [
+        {
+          "at": 0,
+          "color": "#2b1d3a",
+        },
+        {
+          "at": 1,
+          "color": "#1a1423",
+        },
+      ],
+      "type": "gradient",
+    },
+    "id": "background",
+    "kind": "background",
+    "rect": {
+      "h": 1080,
+      "w": 1920,
+      "x": 0,
+      "y": 0,
+    },
+  },
+  {
+    "cornerRadius": 18,
+    "id": "screen",
+    "kind": "screen",
+    "rect": {
+      "h": 950.4,
+      "w": 1689.6,
+      "x": 115.2,
+      "y": 64.8,
+    },
+    "shadow": "soft-lg",
+    "zoom": {
+      "scale": 1,
+      "tx": 0,
+      "ty": 0,
+    },
+  },
+  {
+    "border": {
+      "color": "#ff9e7d",
+      "width": 3,
+    },
+    "cornerRadius": 72.58,
+    "id": "webcam",
+    "kind": "webcam",
+    "mirrored": false,
+    "rect": {
+      "h": 259.2,
+      "w": 259.2,
+      "x": 27,
+      "y": 793.8,
+    },
+    "shape": "squircle",
+  },
+  {
+    "id": "chat-main",
+    "kind": "widget",
+    "rect": {
+      "h": 648,
+      "w": 460.8,
+      "x": 1420.8,
+      "y": 86.4,
+    },
+    "style": {
+      "accent": "#ff9e7d",
+      "textColor": "#f4ecd8",
+      "variant": "bubbles",
+    },
+    "widgetType": "chat",
+  },
+  {
+    "id": "alert-follow",
+    "kind": "widget",
+    "rect": {
+      "h": 129.6,
+      "w": 576,
+      "x": 672,
+      "y": 43.2,
+    },
+    "style": {
+      "accent": "#ff9e7d",
+    },
+    "widgetType": "alert",
+  },
+]
+`;
+
+exports[`golden render tree > vertical 9:16 canvas 1`] = `
+[
+  {
+    "fill": {
+      "angleDeg": 135,
+      "stops": [
+        {
+          "at": 0,
+          "color": "#2b1d3a",
+        },
+        {
+          "at": 1,
+          "color": "#1a1423",
+        },
+      ],
+      "type": "gradient",
+    },
+    "id": "background",
+    "kind": "background",
+    "rect": {
+      "h": 1920,
+      "w": 1080,
+      "x": 0,
+      "y": 0,
+    },
+  },
+  {
+    "cornerRadius": 18,
+    "id": "screen",
+    "kind": "screen",
+    "rect": {
+      "h": 534.6,
+      "w": 950.4,
+      "x": 64.8,
+      "y": 692.7,
+    },
+    "shadow": "soft-lg",
+    "zoom": {
+      "scale": 1,
+      "tx": 0,
+      "ty": 0,
+    },
+  },
+  {
+    "border": {
+      "color": "#ff9e7d",
+      "width": 3,
+    },
+    "cornerRadius": 72.58,
+    "id": "webcam",
+    "kind": "webcam",
+    "mirrored": false,
+    "rect": {
+      "h": 259.2,
+      "w": 259.2,
+      "x": 27,
+      "y": 1633.8,
+    },
+    "shape": "squircle",
+  },
+  {
+    "id": "chat-main",
+    "kind": "widget",
+    "rect": {
+      "h": 1152,
+      "w": 259.2,
+      "x": 799.2,
+      "y": 153.6,
+    },
+    "style": {
+      "accent": "#ff9e7d",
+      "textColor": "#f4ecd8",
+      "variant": "bubbles",
+    },
+    "widgetType": "chat",
+  },
+  {
+    "id": "alert-follow",
+    "kind": "widget",
+    "rect": {
+      "h": 230.4,
+      "w": 324,
+      "x": 378,
+      "y": 76.8,
+    },
+    "style": {
+      "accent": "#ff9e7d",
+    },
+    "widgetType": "alert",
+  },
+]
+`;
+
+exports[`golden render tree > zoomed to a corner (containment path) 1`] = `
+[
+  {
+    "fill": {
+      "angleDeg": 135,
+      "stops": [
+        {
+          "at": 0,
+          "color": "#2b1d3a",
+        },
+        {
+          "at": 1,
+          "color": "#1a1423",
+        },
+      ],
+      "type": "gradient",
+    },
+    "id": "background",
+    "kind": "background",
+    "rect": {
+      "h": 1080,
+      "w": 1920,
+      "x": 0,
+      "y": 0,
+    },
+  },
+  {
+    "cornerRadius": 18,
+    "id": "screen",
+    "kind": "screen",
+    "rect": {
+      "h": 950.4,
+      "w": 1689.6,
+      "x": 115.2,
+      "y": 64.8,
+    },
+    "shadow": "soft-lg",
+    "zoom": {
+      "scale": 2.4,
+      "tx": -236.54,
+      "ty": -1197.5,
+    },
+  },
+  {
+    "border": {
+      "color": "#ff9e7d",
+      "width": 3,
+    },
+    "cornerRadius": 62.42,
+    "id": "webcam",
+    "kind": "webcam",
+    "mirrored": false,
+    "rect": {
+      "h": 222.91,
+      "w": 222.91,
+      "x": 27,
+      "y": 830.09,
+    },
+    "shape": "squircle",
+  },
+  {
+    "id": "chat-main",
+    "kind": "widget",
+    "rect": {
+      "h": 648,
+      "w": 460.8,
+      "x": 1420.8,
+      "y": 86.4,
+    },
+    "style": {
+      "accent": "#ff9e7d",
+      "textColor": "#f4ecd8",
+      "variant": "bubbles",
+    },
+    "widgetType": "chat",
+  },
+  {
+    "id": "alert-follow",
+    "kind": "widget",
+    "rect": {
+      "h": 129.6,
+      "w": 576,
+      "x": 672,
+      "y": 43.2,
+    },
+    "style": {
+      "accent": "#ff9e7d",
+    },
+    "widgetType": "alert",
+  },
+]
+`;

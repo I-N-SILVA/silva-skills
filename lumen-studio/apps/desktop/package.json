@@ -10,6 +10,7 @@
 		"test": "vitest --run --passWithNoTests"
 	},
 	"dependencies": {
+		"@lumen/director": "workspace:*",
 		"@lumen/look-schema": "workspace:*",
 		"@lumen/scene-engine": "workspace:*",
 		"@lumen/widgets": "workspace:*",

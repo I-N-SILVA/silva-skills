@@ -324,3 +324,67 @@ both collide.)
 - StreamElements overlay share/import flow: https://support.streamelements.com/hc/en-us/articles/10474479981074-Adding-Overlays-to-OBS-Studio , https://nerdordie.zendesk.com/hc/en-us/articles/360043183912-StreamElements-Overlays-Quick-Import
 - OBS scene-collection sharing pain: https://obsproject.com/forum/threads/sharing-obs-setup.136389/
 - WHIP (RFC 9725) status & RTMP reality for Twitch/YouTube in 2026: https://www.rfc-editor.org/rfc/rfc9725.html , https://www.forasoft.com/blog/article/whip-whep-replace-rtmp-live-streaming-2026
+
+---
+
+## 10. vNext — prioritized improvement backlog
+
+Ranked by leverage (moat > wow-demo > reliability > everything else). Status
+reflects what already exists in the `lumen-studio/` scaffold.
+
+### Tier 1 — the moat and the money
+1. **Browser-native remix** — *scaffolded.* Every shared Look is a live,
+   forkable editor page (not a screenshot): swap the palette, fork with
+   lineage, publish. This is the Figma-Community / VS-Code-Marketplace network
+   effect competitors can't copy by adding a feature. Implemented in
+   `packages/look-schema/src/remix.ts` (`forkLook`/`patchTokens`/`diffLooks`/
+   `lineageOf`) and the `apps/web` live editor.
+2. **AI-native Director** — *pipeline scaffolded.* Turn recorded cursor/click/
+   key/focus telemetry into an auto-edit (intent-aware zooms, dead-air cuts,
+   scene switches) — and drive live auto-direction from the same stream.
+   `packages/director` ships a deterministic `HeuristicDirector` + incremental
+   `LiveDirector` behind a `Director` interface; an `AIDirector` implements the
+   same contract later with zero downstream change.
+3. **Team / brand Looks** — one org Look (logo, palette, lower-thirds) inherited
+   by everyone; update once, restyle every recording and stream. The paid wedge
+   (teams pay, individuals stay free) without paywalling the app. The token
+   cascade + CRDT doc (#9) make this cheap.
+
+### Tier 2 — product differentiators
+4. **Instant-share recordings** (Loom/Cap's real killer feature): stop → hosted
+   player link with transcript, timestamped comments, viewer analytics.
+   Self-hostable so it stays open.
+5. **Reactive Looks / widget SDK**: sandboxed widgets bound to live state
+   (now-playing, polls, keycap display, focus-dim). Community writes these.
+6. **Multi-cam / guest** via WebRTC (Riverside/StreamYard territory) — absent
+   from OBS-without-plugins.
+7. **One record → every aspect ratio**: auto-reframe 16:9 into 9:16 for
+   Shorts/TikTok using cursor telemetry to keep the action in frame. A second
+   canvas rendered from the same scene graph.
+
+### Tier 3 — architecture & reliability
+8. **Pull the Rust sidecar forward to phase 1.** Real-time encode in a JS
+   runtime is the top reliability risk (Cap's documented A/V desync + RAM
+   spikes). `crates/pipeline` is the reserved seam; move capture+encode there
+   before the streaming story, not after.
+9. **CRDT-backed Look/project docs** (Yjs/Automerge) from day one → real-time
+   co-edit, offline-first, conflict-free remix. Brutal to retrofit; cheap now.
+10. **Golden-image compositor tests** — *scaffolded.* Snapshot the scene-engine
+    `RenderNode[]` in CI so preview/export/stream can never silently diverge.
+    See `packages/scene-engine/src/golden.test.ts`.
+11. **Deterministic replay format** — *scaffolded.* Persist source video +
+    telemetry separately from the Look (`RecordingSession` in
+    `packages/director/src/telemetry.ts`) so any past recording can be
+    re-rendered under a *different* Look — a magic moment competitors can't match.
+
+### Tier 4 — growth & distribution
+12. **Git-native Look format + `npx create-lumen-look`**: Looks are JSON+assets,
+    so they diff and PR beautifully — version-control your brand. Developers
+    (your first evangelists) love this.
+13. **Import everything**: OBS scene collections, StreamElements overlays,
+    Screen Studio projects → a Look. Meld proved zero switching cost is the
+    top-of-funnel move.
+
+**Next three to build:** finish the AI swap behind `Director` (#2), wire real
+capture telemetry into `LiveDirector` (#2/#11), and stand up the Rust capture/
+encode sidecar (#8).

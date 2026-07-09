@@ -3,29 +3,57 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Lumen Looks — live preview</title>
+		<title>Lumen Looks — remix</title>
 		<style>
+			:root { color-scheme: dark; }
+			* { box-sizing: border-box; }
 			body {
 				margin: 0;
 				min-height: 100vh;
-				display: grid;
-				place-items: center;
 				background: #0b0b0f;
 				color: #e8e8ec;
 				font-family: ui-sans-serif, system-ui, sans-serif;
+				display: grid;
+				grid-template-columns: 1fr 300px;
+				gap: 24px;
+				padding: 24px;
 			}
-			.card { text-align: center; }
-			canvas { width: min(90vw, 960px); border-radius: 14px; }
-			h1 { font-size: 20px; margin: 18px 0 4px; }
-			p { color: #9a9aa6; margin: 0 0 16px; font-size: 14px; }
+			.stage { display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; }
+			canvas { width: 100%; max-width: 900px; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+			aside { display: flex; flex-direction: column; gap: 18px; }
+			h1 { font-size: 18px; margin: 0; }
+			.meta { color: #9a9aa6; font-size: 13px; margin: 0; }
+			.swatches { display: flex; flex-direction: column; gap: 10px; }
+			.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+			.row label { font-size: 13px; color: #c7c7d1; text-transform: capitalize; }
+			input[type="color"] { width: 42px; height: 28px; border: none; background: none; border-radius: 6px; cursor: pointer; }
+			button {
+				background: #ff9e7d; color: #1a1423; border: none; border-radius: 8px;
+				padding: 10px 14px; font-weight: 600; cursor: pointer;
+			}
+			button.ghost { background: #1b1b23; color: #e8e8ec; border: 1px solid #2a2a34; }
+			.lineage { font-size: 12px; color: #9a9aa6; line-height: 1.6; }
+			.lineage code { color: #ff9e7d; }
+			.divider { height: 1px; background: #1c1c24; }
 		</style>
 	</head>
 	<body>
-		<div class="card">
+		<div class="stage">
 			<canvas id="preview" width="1920" height="1080"></canvas>
 			<h1 id="look-name"></h1>
-			<p id="look-meta"></p>
+			<p class="meta" id="look-meta"></p>
 		</div>
+		<aside>
+			<div>
+				<h1>Remix this Look</h1>
+				<p class="meta">Change the palette — the preview restyles live. This is the whole scene engine running in your browser.</p>
+			</div>
+			<div class="swatches" id="swatches"></div>
+			<div class="divider"></div>
+			<button id="fork">Fork this Look →</button>
+			<button class="ghost" id="reset">Reset</button>
+			<div class="lineage" id="lineage"></div>
+		</aside>
 		<script type="module" src="/src/main.ts"></script>
 	</body>
 </html>

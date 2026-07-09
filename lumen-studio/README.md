@@ -30,6 +30,7 @@ One declarative scene graph (a Look), three consumers:
 |---|---|
 | `packages/look-schema` | The Look format: zod schemas, migrations, token resolution, first-party presets |
 | `packages/scene-engine` | Headless layout/animation engine → flat `RenderNode[]`; no DOM deps |
+| `packages/director` | Telemetry-driven auto-director: offline `HeuristicDirector` + incremental `LiveDirector` behind one `Director` interface (AI swaps in later); deterministic replay-session format |
 | `packages/widgets` | Live widget registry (chat, alerts, goals…) as headless view-models |
 | `apps/desktop` | Electron shell: versioned native-bridge IPC, zustand stores, PIXI compositor |
 | `apps/web` | Look registry + in-browser live preview (renders real Looks, not screenshots) |
@@ -58,7 +59,12 @@ pnpm dev:web       # browser Look preview
 
 ## Status
 
-Phase 0 scaffold: Look format v2 with migrations, deterministic scene engine
-(springs, zoom containment, proportional layout), widget registry, Electron
-shell with bridge + stores + PIXI compositor, and the web preview. Capture,
-editing, export, and Go Live land per the roadmap in the design doc.
+Phase 0 scaffold: Look format v2 with migrations + remix/lineage, deterministic
+scene engine (springs, zoom containment, proportional layout, golden snapshots),
+telemetry-driven auto-director (heuristic + live), widget registry, Electron
+shell with bridge + stores + PIXI compositor, and a browser remix editor
+(live palette swap + fork). Capture, editing, export, and Go Live land per the
+roadmap in the design doc. **51 tests** across the packages.
+
+vNext backlog (browser remix, AI director, team Looks, Rust sidecar, …) is
+prioritized in [`../docs/openscreen-alternative/DESIGN.md` §10](../docs/openscreen-alternative/DESIGN.md).
