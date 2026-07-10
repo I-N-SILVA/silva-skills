@@ -1,0 +1,8 @@
+[
+	{ "source": "cap", "url": "https://github.com/CapSoftware/Cap", "category": "editor", "shot": "github-readme", "scrollTo": 700, "note": "Cap README: recorder product frames, instant-share flow (sandbox-reachable fallback)" },
+	{ "source": "openscreen", "url": "https://github.com/siddharthvaddem/openscreen", "category": "editor", "shot": "github-readme", "scrollTo": 900, "note": "OpenScreen README: the editor we are surpassing" },
+	{ "source": "shadcn", "url": "https://github.com/shadcn-ui/ui", "category": "components", "shot": "github-readme", "scrollTo": 500, "note": "shadcn/ui: the base kit" },
+	{ "source": "magicui", "url": "https://github.com/magicuidesign/magicui", "category": "components", "shot": "github-readme", "scrollTo": 600, "note": "Magic UI: animated companions for the web surface" },
+	{ "source": "lucide", "url": "https://github.com/lucide-icons/lucide", "category": "components", "shot": "github-readme", "scrollTo": 500, "note": "Lucide: the icon set" },
+	{ "source": "21st", "url": "https://github.com/serafimcloud/21st", "category": "components", "shot": "github-readme", "scrollTo": 500, "note": "21st.dev registry: pull the best variant of any pattern" }
+]

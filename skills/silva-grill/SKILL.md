@@ -26,6 +26,9 @@ Rules of the grill:
 - Push back when an answer is mush. "That is not a done condition, that is a vibe. Give me the observable."
 - Stop grilling the moment you could build it wrong in only one way. Perfect is not the bar, unambiguous is.
 
+If the thing has a face (any UI), chain **silva-frontendmaster** right after the PRD: it grills
+the vibe, forges tokens, and ships the design-system.html brand board before build starts.
+
 ## Phase 2 — PRD (in Ian's voice)
 
 When it is sharp, write the PRD to `docs/prd/<slug>.md` (or hand it back inline if no repo). Structure:

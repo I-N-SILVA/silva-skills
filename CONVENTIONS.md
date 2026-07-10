@@ -38,3 +38,5 @@ deploy (deploy-to-vercel). Compose, do not duplicate.
 Report outcomes faithfully. If tests fail, say so with the output. If a step was skipped, say
 that. When something is done and verified, state it plainly without hedging. No victory laps on
 unverified work.
+UI work is not done without a screenshot judged against the project's design system brand board
+(`design/design-system.html`, forged by silva-frontendmaster). Typecheck passing is not "done".
