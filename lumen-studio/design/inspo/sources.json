@@ -1,0 +1,19 @@
+[
+	{ "source": "linear", "url": "https://linear.app", "category": "editor", "shot": "homepage", "note": "the restraint model: surface ladder, hairline borders, negative-tracked display type" },
+	{ "source": "linear", "url": "https://linear.app/features", "category": "editor", "shot": "product-ui", "note": "real product frames: density, sidebar rhythm, quiet accent use" },
+	{ "source": "raycast", "url": "https://www.raycast.com", "category": "editor", "shot": "homepage", "note": "command palette as hero, keycap glyphs, 3-step surface ladder" },
+	{ "source": "warp", "url": "https://www.warp.dev", "category": "editor", "shot": "homepage", "note": "dense mono/sans pairing, calm long-session dark palette" },
+	{ "source": "screenstudio", "url": "https://screen.studio", "category": "editor", "shot": "homepage", "note": "the output-polish bar: backgrounds, shadows, zoom feel" },
+	{ "source": "cap", "url": "https://cap.so", "category": "editor", "shot": "homepage", "note": "instant-share recorder flow, clean start UX" },
+	{ "source": "meldstudio", "url": "https://meldstudio.co", "category": "editor", "shot": "homepage", "note": "the prettier-OBS thesis proven; scene/canvas layout" },
+	{ "source": "vercel", "url": "https://vercel.com", "category": "web", "shot": "homepage", "note": "editorial minimalism, one sharp accent, geometric precision" },
+	{ "source": "stripe", "url": "https://stripe.com", "category": "web", "shot": "homepage", "note": "layered gradients + trustworthy density for marketing surfaces" },
+	{ "source": "arc", "url": "https://arc.net", "category": "web", "shot": "homepage", "note": "playful springs and warm gradients, gallery-surface energy" },
+	{ "source": "family", "url": "https://family.co", "category": "web", "shot": "homepage", "note": "delight benchmark: motion with intent, soft depth" },
+	{ "source": "framer", "url": "https://www.framer.com", "category": "web", "shot": "homepage", "note": "hero motion patterns: spotlight, reveals, scroll choreography" },
+	{ "source": "shadcn", "url": "https://ui.shadcn.com", "category": "components", "shot": "homepage", "note": "the base kit: buttons, dialog, command, popover" },
+	{ "source": "magicui", "url": "https://magicui.design", "category": "components", "shot": "homepage", "note": "animated companions: shimmer, beams, marquee, bento" },
+	{ "source": "aceternity", "url": "https://ui.aceternity.com", "category": "components", "shot": "homepage", "note": "motion-rich hero blocks; use sparingly, web surface only" },
+	{ "source": "21st", "url": "https://21st.dev", "category": "components", "shot": "registry", "note": "community registry: search a pattern, pull the best variant" },
+	{ "source": "lucide", "url": "https://lucide.dev/icons/", "category": "components", "shot": "icons", "note": "the icon set: 1.5px stroke, sized to type" }
+]

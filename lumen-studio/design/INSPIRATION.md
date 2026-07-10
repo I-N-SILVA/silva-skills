@@ -4,6 +4,12 @@ Curated references and where to pull components from, annotated with **what to
 steal** (and what to leave). Drop screenshots into [`inspo/`](./inspo/) — the
 folder README explains the naming so this doc can reference them.
 
+> Capture is automated: `inspo/sources.json` lists the references, and
+> `skills/silva-frontendmaster/scripts/capture-inspo.mjs` screenshots them all
+> (dark mode, 1440×900) into the category folders with a `NOTES.md` manifest.
+> Already-captured assets and what this sandbox couldn't reach: see
+> [`inspo/NOTES.md`](./inspo/NOTES.md). Run the script locally for the full set.
+
 Everything below is **copy-in, MIT-ish, self-contained** — which matters because
 the desktop app is Electron with a strict no-external-fetch rule (inline all CSS/
 JS/assets; no CDNs, no runtime component servers).

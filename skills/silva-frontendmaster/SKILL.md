@@ -37,6 +37,7 @@ If an answer has an obvious default, state it and move on. Stop asking the momen
 - Research: pull 4 to 6 product references that match the chosen direction and 2 to 3 component libraries that fit the stack. For the shadcn world that means shadcn/ui + Lucide as base, then 21st.dev to find variants, Magic UI / Aceternity / Cult UI for marketing-surface motion. All copy-in, MIT, self-contained.
 - Write `design/INSPIRATION.md`: every reference gets a "steal this / leave this" line. No mood-board mush, only actionable notes.
 - Scaffold `design/inspo/` with `editor|product/ web/ components/ motion/` subfolders and a README that fixes the naming: `source--what-it-is.png`. Tell the user to drop screenshots there; real usage frames beat marketing shots.
+- **Automate the capture.** Write a `design/inspo/sources.json` (source, url, category, shot, note per reference) and run `scripts/capture-inspo.mjs` from this skill folder: it drives headless Chromium in dark mode, drops named JPEGs into the category folders, and writes a `NOTES.md` manifest with the why per shot. Needs `playwright-core` resolvable from cwd. Sandboxed environments may block marketing domains at the proxy; in that case pull direct assets (raw.githubusercontent.com usually works), record what is blocked in NOTES.md, and tell the user to run the script locally.
 
 ## Phase 3: forge the identity
 
