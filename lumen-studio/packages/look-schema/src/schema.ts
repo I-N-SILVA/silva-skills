@@ -94,6 +94,25 @@ export const layerSchema = z.object({
 	visibleIn: z.array(z.string()).default(["live"]),
 });
 
+/**
+ * Rendering capabilities a Look may depend on. A Look declares what it needs;
+ * a renderer declares what it supports; the engine degrades gracefully when
+ * they don't match (e.g. an animated shader background falls back to a static
+ * gradient). This kills the "shared config looks broken on my machine" failure
+ * mode that plagues OBS scene sharing — declared while zero Looks exist so it's
+ * free to enforce forever.
+ */
+export const CAPABILITIES = [
+	"shader-bg", // animated/GLSL background
+	"image-bg", // raster background
+	"motion-blur", // per-frame motion blur on zoom
+	"3d-rotation", // perspective webcam/screen rotation
+	"lottie-alerts", // vector alert animations
+] as const;
+
+export const capabilitySchema = z.enum(CAPABILITIES);
+export type Capability = z.infer<typeof capabilitySchema>;
+
 export const lookSchema = z.object({
 	schema: z.literal(LOOK_SCHEMA_ID),
 	id: z.string().min(1),
@@ -102,6 +121,8 @@ export const lookSchema = z.object({
 	license: z.string().default("CC-BY-4.0"),
 	/** Remix lineage: id of the Look this one was derived from. */
 	remixedFrom: z.string().nullish(),
+	/** Capabilities this Look depends on; renderers use it to degrade gracefully. */
+	requires: z.array(capabilitySchema).default([]),
 	tokens: tokensSchema,
 	canvas: canvasSchema,
 	webcam: webcamSchema,

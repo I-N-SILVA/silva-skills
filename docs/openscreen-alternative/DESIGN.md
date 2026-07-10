@@ -333,12 +333,14 @@ Ranked by leverage (moat > wow-demo > reliability > everything else). Status
 reflects what already exists in the `lumen-studio/` scaffold.
 
 ### Tier 1 — the moat and the money
-1. **Browser-native remix** — *scaffolded.* Every shared Look is a live,
-   forkable editor page (not a screenshot): swap the palette, fork with
-   lineage, publish. This is the Figma-Community / VS-Code-Marketplace network
-   effect competitors can't copy by adding a feature. Implemented in
-   `packages/look-schema/src/remix.ts` (`forkLook`/`patchTokens`/`diffLooks`/
-   `lineageOf`) and the `apps/web` live editor.
+1. **Browser-native remix** — *scaffolded, + animated gallery.* Every shared Look
+   is a live, forkable editor page (not a screenshot): swap the palette, fork
+   with lineage, publish. The `apps/web` landing page is now an **animated Look
+   gallery** — each card runs its own deterministic spring-zoom demo loop via
+   `evaluateScene` (moving Looks, not thumbnails) and opens into the remix editor.
+   Figma-Community / VS-Code-Marketplace network effect competitors can't copy by
+   adding a feature. Implemented in `packages/look-schema/src/remix.ts`
+   (`forkLook`/`patchTokens`/`diffLooks`/`lineageOf`) + `apps/web`.
 2. **AI-native Director** — *pipeline scaffolded.* Turn recorded cursor/click/
    key/focus telemetry into an auto-edit (intent-aware zooms, dead-air cuts,
    scene switches) — and drive live auto-direction from the same stream.
@@ -363,12 +365,23 @@ reflects what already exists in the `lumen-studio/` scaffold.
    canvas rendered from the same scene graph.
 
 ### Tier 3 — architecture & reliability
+7b. **Event-sourced project model** — *scaffolded.* Every edit is a command in an
+   append-only log; state = `fold(log)`. Infinite undo/redo, crash-recovery
+   replay, and session-replay-in-bug-reports for free — and the collab story
+   below becomes "merge two logs" instead of a rewrite. `packages/project`
+   (`ProjectStore`, `apply` reducer, JSONL serialize/restore).
+7c. **Capability negotiation** — *scaffolded.* Looks declare `requires`; renderers
+   declare support; `degradeLook()` substitutes schema-valid fallbacks
+   (shader → gradient) so a shared Look never renders broken on a weaker machine.
+   Added to `look/2` while zero Looks exist in the wild.
+   `packages/look-schema/src/capabilities.ts`.
 8. **Pull the Rust sidecar forward to phase 1.** Real-time encode in a JS
    runtime is the top reliability risk (Cap's documented A/V desync + RAM
    spikes). `crates/pipeline` is the reserved seam; move capture+encode there
    before the streaming story, not after.
 9. **CRDT-backed Look/project docs** (Yjs/Automerge) from day one → real-time
-   co-edit, offline-first, conflict-free remix. Brutal to retrofit; cheap now.
+   co-edit, offline-first, conflict-free remix. The event-sourced log (7b) is the
+   substrate — swap the array for a CRDT-of-commands. Brutal to retrofit; cheap now.
 10. **Golden-image compositor tests** — *scaffolded.* Snapshot the scene-engine
     `RenderNode[]` in CI so preview/export/stream can never silently diverge.
     See `packages/scene-engine/src/golden.test.ts`.

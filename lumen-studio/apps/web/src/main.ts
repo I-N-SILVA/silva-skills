@@ -1,31 +1,49 @@
 import {
 	diffLooks,
+	FIRST_PARTY_LOOKS,
 	forkLook,
 	type Look,
 	lineageOf,
 	patchTokens,
-	PEACH_TERMINAL,
 } from "@lumen/look-schema";
 import { evaluateScene } from "@lumen/scene-engine";
 import { renderNodes } from "./canvasRenderer";
+import { mountGallery } from "./gallery";
 
 /**
- * Browser remix editor. The registry serves look.json by id (`/l/:id`) in
- * phase 2; here we seed with the bundled preset. Everything — evaluate, fork,
- * diff, lineage — runs client-side against the shared packages, proving a Look
- * page can be a live, forkable editor rather than a static screenshot.
+ * Two-view web app: an animated Look gallery (the "this thing is alive" demo)
+ * that opens into the browser remix editor. Both run the shared packages
+ * client-side; the registry serves look.json by id here in phase 2.
  */
 
-// In-memory "registry" so lineage resolves; a real one is a fetch by id.
-const registry = new Map<string, Look>([[PEACH_TERMINAL.id, PEACH_TERMINAL]]);
-const original = PEACH_TERMINAL;
-let current: Look = original;
+const registry = new Map(FIRST_PARTY_LOOKS.map((l) => [l.id, l] as const));
+const firstLook = FIRST_PARTY_LOOKS[0];
+if (!firstLook) throw new Error("No first-party Looks available");
+let original = firstLook;
+let current = original;
 
+const galleryEl = document.getElementById("gallery") as HTMLElement;
+const editorEl = document.getElementById("editor") as HTMLElement;
 const canvas = document.getElementById("preview") as HTMLCanvasElement;
 const ctx = canvas.getContext("2d");
-if (!ctx) throw new Error("Canvas 2D unavailable");
 
-function render() {
+function showGallery() {
+	editorEl.classList.remove("active");
+	galleryEl.style.display = "block";
+}
+
+function openEditor(look: Look) {
+	original = look;
+	current = look;
+	galleryEl.style.display = "none";
+	editorEl.classList.add("active");
+	renderSwatches();
+	renderPreview();
+	window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderPreview() {
+	if (!ctx) return;
 	const nodes = evaluateScene(current, {
 		canvasWidth: canvas.width,
 		canvasHeight: canvas.height,
@@ -35,9 +53,8 @@ function render() {
 		webcamEnabled: true,
 		scene: "live",
 	});
-	ctx?.clearRect(0, 0, canvas.width, canvas.height);
-	if (ctx) renderNodes(ctx, nodes);
-
+	ctx.clearRect(0, 0, canvas.width, canvas.height);
+	renderNodes(ctx, nodes);
 	setText("look-name", current.name);
 	setText(
 		"look-meta",
@@ -60,7 +77,7 @@ function renderSwatches() {
 		input.value = normalizeHex(value);
 		input.addEventListener("input", () => {
 			current = patchTokens(current, { [key]: input.value });
-			render();
+			renderPreview();
 		});
 		row.append(label, input);
 		host.appendChild(row);
@@ -87,22 +104,21 @@ document.getElementById("fork")?.addEventListener("click", () => {
 	});
 	registry.set(fork.id, fork);
 	current = fork;
-	render();
+	renderPreview();
 	renderSwatches();
 });
-
 document.getElementById("reset")?.addEventListener("click", () => {
 	current = original;
-	render();
+	renderPreview();
 	renderSwatches();
 });
+document.getElementById("back")?.addEventListener("click", showGallery);
 
 function setText(id: string, text: string) {
 	const el = document.getElementById(id);
 	if (el) el.textContent = text;
 }
 
-/** <input type=color> needs #rrggbb; expand #rgb and pass others through. */
 function normalizeHex(value: string): string {
 	if (/^#[0-9a-fA-F]{3}$/.test(value)) {
 		return `#${value
@@ -114,5 +130,4 @@ function normalizeHex(value: string): string {
 	return /^#[0-9a-fA-F]{6}$/.test(value) ? value : "#888888";
 }
 
-renderSwatches();
-render();
+mountGallery(galleryEl, openEditor);

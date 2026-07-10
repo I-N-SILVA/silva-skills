@@ -111,6 +111,19 @@ importers:
         specifier: ^3.1.0
         version: 3.2.7(@types/node@20.19.43)
 
+  packages/project:
+    dependencies:
+      '@lumen/look-schema':
+        specifier: workspace:*
+        version: link:../look-schema
+    devDependencies:
+      typescript:
+        specifier: ^5.8.0
+        version: 5.9.3
+      vitest:
+        specifier: ^3.1.0
+        version: 3.2.7(@types/node@20.19.43)
+
   packages/scene-engine:
     dependencies:
       '@lumen/look-schema':
