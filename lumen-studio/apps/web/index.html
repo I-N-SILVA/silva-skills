@@ -4,64 +4,16 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Lumen Looks</title>
-		<style>
-			:root { color-scheme: dark; }
-			* { box-sizing: border-box; }
-			body {
-				margin: 0;
-				min-height: 100vh;
-				background: #0b0b0f;
-				color: #e8e8ec;
-				font-family: ui-sans-serif, system-ui, sans-serif;
-			}
-			header.top { padding: 28px 32px 8px; }
-			header.top h1 { margin: 0; font-size: 24px; }
-			header.top p { margin: 6px 0 0; color: #9a9aa6; font-size: 14px; }
-
-			/* Gallery */
-			#gallery { padding: 20px 32px 48px; }
-			.gallery-grid {
-				display: grid;
-				grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-				gap: 20px;
-			}
-			.look-card {
-				padding: 0; border: 1px solid #1c1c24; background: #101016;
-				border-radius: 16px; overflow: hidden; cursor: pointer;
-				transition: transform .15s ease, border-color .15s ease;
-				display: flex; flex-direction: column;
-			}
-			.look-card:hover { transform: translateY(-3px); border-color: #ff9e7d; }
-			.look-card canvas { width: 100%; display: block; }
-			.look-card-caption {
-				display: flex; justify-content: space-between; align-items: center;
-				padding: 12px 14px; font-size: 14px;
-			}
-			.look-card-caption span { color: #9a9aa6; font-size: 12px; }
-
-			/* Editor view */
-			#editor { display: none; grid-template-columns: 1fr 300px; gap: 24px; padding: 24px 32px; }
-			#editor.active { display: grid; }
-			.stage { display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; }
-			.stage canvas { width: 100%; max-width: 900px; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
-			aside { display: flex; flex-direction: column; gap: 16px; }
-			aside h2 { font-size: 18px; margin: 0; }
-			.meta { color: #9a9aa6; font-size: 13px; margin: 0; }
-			.swatches { display: flex; flex-direction: column; gap: 10px; }
-			.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-			.row label { font-size: 13px; color: #c7c7d1; text-transform: capitalize; }
-			input[type="color"] { width: 42px; height: 28px; border: none; background: none; border-radius: 6px; cursor: pointer; }
-			button.action { background: #ff9e7d; color: #1a1423; border: none; border-radius: 8px; padding: 10px 14px; font-weight: 600; cursor: pointer; }
-			button.ghost { background: #1b1b23; color: #e8e8ec; border: 1px solid #2a2a34; border-radius: 8px; padding: 10px 14px; cursor: pointer; }
-			.lineage { font-size: 12px; color: #9a9aa6; line-height: 1.6; }
-			.lineage code { color: #ff9e7d; }
-			.divider { height: 1px; background: #1c1c24; }
-		</style>
+		<link rel="stylesheet" href="/src/styles.css" />
 	</head>
 	<body>
 		<header class="top">
-			<h1>Lumen Looks</h1>
-			<p id="subtitle">Every card is the real scene engine running live in your browser. Click one to remix it.</p>
+			<span class="eyebrow"><span class="dot"></span> Lumen Looks</span>
+			<h1>A look for every stream.</h1>
+			<p>
+				Every card is the real scene engine running live in your browser — not a screenshot.
+				Click one to remix its palette, then <kbd>Fork</kbd> to make it yours.
+			</p>
 		</header>
 
 		<section id="gallery"></section>
