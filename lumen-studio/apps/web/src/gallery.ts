@@ -41,6 +41,13 @@ function makeCard(look: Look, onOpen: (look: Look) => void): HTMLElement {
 	card.append(canvas, caption);
 	card.addEventListener("click", () => onOpen(look));
 
+	// Pointer-tracked spotlight sheen (restrained Magic UI-style flourish).
+	card.addEventListener("pointermove", (e) => {
+		const r = card.getBoundingClientRect();
+		card.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+		card.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+	});
+
 	// Animate only while visible; a static frame renders when idle.
 	let raf = 0;
 	let visible = false;

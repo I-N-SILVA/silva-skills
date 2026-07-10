@@ -1,0 +1,267 @@
+@import "./tokens.css";
+
+/* Web surface: expressive but disciplined — tokens drive everything. */
+* {
+	box-sizing: border-box;
+}
+body {
+	margin: 0;
+	min-height: 100vh;
+	background:
+		radial-gradient(1200px 600px at 80% -10%, var(--accent-subtle), transparent 60%),
+		var(--surface-0);
+	color: var(--text-1);
+	font-family: var(--font-sans);
+	font-size: var(--text-md);
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+header.top {
+	padding: var(--space-7) var(--space-6) var(--space-3);
+	max-width: 1200px;
+	margin: 0 auto;
+}
+header.top .eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	font-size: var(--text-sm);
+	color: var(--text-2);
+	letter-spacing: var(--tracking-caps);
+	text-transform: uppercase;
+	margin-bottom: var(--space-3);
+}
+header.top .eyebrow .dot {
+	width: 7px;
+	height: 7px;
+	border-radius: var(--radius-pill);
+	background: var(--live);
+	box-shadow: 0 0 0 4px rgba(255, 77, 77, 0.18);
+}
+header.top h1 {
+	margin: 0;
+	font-size: var(--text-3xl);
+	letter-spacing: var(--tracking-display);
+	font-weight: 600;
+}
+header.top p {
+	margin: var(--space-2) 0 0;
+	color: var(--text-2);
+	font-size: var(--text-md);
+	max-width: 60ch;
+}
+
+/* Gallery */
+#gallery {
+	padding: var(--space-4) var(--space-6) var(--space-8);
+	max-width: 1200px;
+	margin: 0 auto;
+}
+.gallery-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+	gap: var(--space-5);
+}
+.look-card {
+	position: relative;
+	padding: 0;
+	border: 1px solid var(--border-subtle);
+	background: var(--surface-1);
+	border-radius: var(--radius-lg);
+	overflow: hidden;
+	cursor: pointer;
+	text-align: left;
+	display: flex;
+	flex-direction: column;
+	transition:
+		transform var(--dur-2) var(--ease-out),
+		border-color var(--dur-2) var(--ease-out),
+		box-shadow var(--dur-2) var(--ease-out);
+}
+.look-card::after {
+	/* spotlight sheen that follows the pointer (Magic UI-style, restrained) */
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: radial-gradient(
+		240px circle at var(--mx, 50%) var(--my, 0%),
+		var(--accent-subtle),
+		transparent 65%
+	);
+	opacity: 0;
+	transition: opacity var(--dur-2) var(--ease-out);
+	pointer-events: none;
+}
+.look-card:hover {
+	transform: translateY(-4px);
+	border-color: var(--border-strong);
+	box-shadow: var(--shadow-lg);
+}
+.look-card:hover::after {
+	opacity: 1;
+}
+.look-card:focus-visible {
+	outline: none;
+	box-shadow: var(--ring);
+}
+.look-card canvas {
+	width: 100%;
+	display: block;
+	background: var(--surface-0);
+}
+.look-card-caption {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: var(--space-3) var(--space-4);
+	font-size: var(--text-md);
+	font-weight: 500;
+	border-top: 1px solid var(--border-subtle);
+}
+.look-card-caption span {
+	color: var(--text-3);
+	font-size: var(--text-sm);
+	font-family: var(--font-mono);
+}
+
+/* Editor view */
+#editor {
+	display: none;
+	grid-template-columns: 1fr 320px;
+	gap: var(--space-6);
+	padding: var(--space-5) var(--space-6);
+	max-width: 1200px;
+	margin: 0 auto;
+}
+#editor.active {
+	display: grid;
+}
+.stage {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	align-items: center;
+	justify-content: center;
+}
+.stage canvas {
+	width: 100%;
+	max-width: 900px;
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-lg);
+}
+.stage h2 {
+	font-size: var(--text-xl);
+	letter-spacing: var(--tracking-display);
+	margin: 0;
+}
+.meta {
+	color: var(--text-3);
+	font-size: var(--text-sm);
+	font-family: var(--font-mono);
+	margin: 0;
+}
+aside {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
+aside h2 {
+	font-size: var(--text-lg);
+	margin: 0;
+	font-weight: 600;
+}
+.swatches {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+}
+.row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+}
+.row label {
+	font-size: var(--text-md);
+	color: var(--text-2);
+	text-transform: capitalize;
+}
+input[type="color"] {
+	width: 44px;
+	height: 30px;
+	border: 1px solid var(--border-default);
+	background: none;
+	border-radius: var(--radius-sm);
+	cursor: pointer;
+	padding: 2px;
+}
+input[type="color"]:focus-visible {
+	outline: none;
+	box-shadow: var(--ring);
+}
+button {
+	font-family: inherit;
+	font-size: var(--text-md);
+	font-weight: 500;
+	cursor: pointer;
+	transition:
+		background var(--dur-1) var(--ease-out),
+		border-color var(--dur-1) var(--ease-out),
+		transform var(--dur-1) var(--ease-out);
+}
+button:active {
+	transform: translateY(1px);
+}
+button.action {
+	background: var(--accent);
+	color: var(--accent-contrast);
+	border: none;
+	border-radius: var(--radius-sm);
+	padding: var(--space-3) var(--space-4);
+	font-weight: 600;
+}
+button.action:hover {
+	background: var(--accent-hover);
+}
+button.ghost {
+	background: var(--surface-2);
+	color: var(--text-1);
+	border: 1px solid var(--border-default);
+	border-radius: var(--radius-sm);
+	padding: var(--space-3) var(--space-4);
+}
+button.ghost:hover {
+	background: var(--surface-3);
+	border-color: var(--border-strong);
+}
+button:focus-visible {
+	outline: none;
+	box-shadow: var(--ring);
+}
+.divider {
+	height: 1px;
+	background: var(--border-subtle);
+}
+.lineage {
+	font-size: var(--text-sm);
+	color: var(--text-3);
+	line-height: var(--leading-normal);
+}
+.lineage code {
+	color: var(--accent);
+	font-family: var(--font-mono);
+}
+
+/* A subtle keycap, Raycast-style, for hints. */
+kbd {
+	font-family: var(--font-mono);
+	font-size: var(--text-xs);
+	color: var(--text-2);
+	background: var(--surface-3);
+	border: 1px solid var(--border-default);
+	border-bottom-width: 2px;
+	border-radius: var(--radius-xs);
+	padding: 1px 6px;
+}

@@ -1,0 +1,139 @@
+/*
+ * Lumen design tokens — Linear × Raycast direction.
+ * Framework-agnostic CSS custom properties: usable as-is today, and trivially
+ * mapped into a Tailwind theme later (each token becomes a `theme.extend` value).
+ *
+ * Philosophy: dark-first (the designed mode), a shallow surface ladder for
+ * hierarchy, hairline borders instead of heavy dividers, one accent, and fast,
+ * physical motion. See DESIGN-SYSTEM.md for the rules that govern these.
+ *
+ * NOTE: this is the *app chrome* palette. It is deliberately distinct from a
+ * Look's `tokens.color`, which themes the *content on the canvas*. Never leak
+ * chrome tokens into a Look or vice-versa.
+ */
+
+:root,
+:root[data-theme="dark"] {
+	color-scheme: dark;
+
+	/* Surface ladder — each step ~4–6% lighter. Keep it shallow. */
+	--surface-0: #0b0b0f; /* app background / canvas letterbox */
+	--surface-1: #101015; /* panels, cards */
+	--surface-2: #16161d; /* raised card, popover, input */
+	--surface-3: #1e1e27; /* hover, keycap, active row */
+
+	/* Text — a 4-step ramp, never pure white on pure black. */
+	--text-1: #ececf1; /* primary */
+	--text-2: #a1a1ad; /* secondary / labels */
+	--text-3: #6e6e7a; /* tertiary / metadata */
+	--text-disabled: #4a4a54;
+
+	/* Borders — hairlines. Use color, not weight, for hierarchy. */
+	--border-subtle: #1c1c24;
+	--border-default: #26262f;
+	--border-strong: #34343f;
+
+	/* Accent — one hue. Peach carries from the brand's default Look. */
+	--accent: #ff9e7d;
+	--accent-hover: #ffb094;
+	--accent-press: #f0855f;
+	--accent-contrast: #1a1017; /* text on an accent fill */
+	--accent-subtle: rgba(255, 158, 125, 0.12); /* tinted backgrounds */
+	--accent-ring: rgba(255, 158, 125, 0.4); /* focus ring */
+
+	/* Semantic status. */
+	--success: #4ade80;
+	--warning: #fbbf24;
+	--danger: #f87171;
+	--live: #ff4d4d; /* recording / on-air dot */
+
+	/* Elevation — soft, low-spread shadows; dark UIs use light borders + faint shadow. */
+	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+	--shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+	--shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+	--shadow-pop: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme="light"] {
+	color-scheme: light;
+	--surface-0: #f6f6f8;
+	--surface-1: #ffffff;
+	--surface-2: #f1f1f4;
+	--surface-3: #e7e7ec;
+	--text-1: #17171b;
+	--text-2: #55555f;
+	--text-3: #8a8a94;
+	--text-disabled: #b4b4bc;
+	--border-subtle: #e9e9ee;
+	--border-default: #dcdce3;
+	--border-strong: #c8c8d0;
+	--accent-contrast: #ffffff;
+	--accent-subtle: rgba(255, 158, 125, 0.16);
+	--shadow-sm: 0 1px 2px rgba(20, 20, 30, 0.06);
+	--shadow-md: 0 4px 16px rgba(20, 20, 30, 0.08);
+	--shadow-lg: 0 24px 60px rgba(20, 20, 30, 0.12);
+	--shadow-pop: 0 8px 32px rgba(20, 20, 30, 0.1);
+}
+
+:root {
+	/* Radius — 6–16px band; keycaps small, cards medium, sheets large. */
+	--radius-xs: 5px;
+	--radius-sm: 8px;
+	--radius-md: 11px;
+	--radius-lg: 16px;
+	--radius-pill: 999px;
+
+	/* Spacing — 4px base, geometric-ish for rhythm. */
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 24px;
+	--space-6: 32px;
+	--space-7: 48px;
+	--space-8: 64px;
+
+	/* Type — Inter for UI (ss03), a mono for numbers/keys. Sizes in a tight ramp. */
+	--font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Fira Code", monospace;
+	--text-xs: 11px;
+	--text-sm: 12px;
+	--text-base: 13px; /* dense productivity default, not 16 */
+	--text-md: 14px;
+	--text-lg: 16px;
+	--text-xl: 20px;
+	--text-2xl: 26px;
+	--text-3xl: 34px;
+	--leading-tight: 1.2;
+	--leading-normal: 1.5;
+	/* Negative tracking at display sizes = density; positive at tiny sizes = scannability. */
+	--tracking-display: -0.02em;
+	--tracking-body: 0;
+	--tracking-caps: 0.06em;
+
+	/* Motion — fast and physical. Springs for direct manipulation, eases for chrome. */
+	--dur-1: 90ms; /* hover, press */
+	--dur-2: 160ms; /* enter/exit, most transitions */
+	--dur-3: 240ms; /* larger surfaces */
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+	--spring: linear(0, 0.4 8%, 0.9 20%, 1.06 32%, 1 46%, 1); /* subtle overshoot */
+
+	/* Focus ring — always visible, accent-tinted. */
+	--ring: 0 0 0 2px var(--surface-0), 0 0 0 4px var(--accent-ring);
+
+	/* Z-index scale. */
+	--z-base: 0;
+	--z-raised: 10;
+	--z-sticky: 100;
+	--z-overlay: 1000;
+	--z-toast: 2000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--dur-1: 0ms;
+		--dur-2: 0ms;
+		--dur-3: 0ms;
+	}
+}

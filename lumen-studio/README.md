@@ -36,6 +36,8 @@ One declarative scene graph (a Look), three consumers:
 | `apps/desktop` | Electron shell: versioned native-bridge IPC, zustand stores, PIXI compositor |
 | `apps/web` | Look registry + in-browser live preview (renders real Looks, not screenshots) |
 | `crates/pipeline` | Reserved seam for the Rust capture/encode/RTMP/WHIP sidecar (phase 3) |
+| `design/` | Design system (Linear × Raycast tokens + spec), inspiration/component-sourcing catalog, and an `inspo/` folder for reference screenshots |
+| `.claude/agents/lumen-frontend.md` | Specialized front-end design agent that builds to the design system and self-reviews |
 
 Ground rules (hard-won from the OpenScreen post-mortem):
 
