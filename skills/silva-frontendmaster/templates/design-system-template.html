@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PROJECT Design System</title>
+<style>
+	/*
+	 * Brand board template (silva-frontendmaster). Replace the :root block with
+	 * the project's forged tokens, then move them out to design/tokens.css and
+	 * swap this block for: @import "./tokens.css";
+	 * Placeholder values below are neutral on purpose. Do not ship them.
+	 */
+	:root {
+		color-scheme: dark;
+		--surface-0: #0b0b0e; --surface-1: #111114; --surface-2: #17171b; --surface-3: #1f1f24;
+		--text-1: #ececf0; --text-2: #a0a0aa; --text-3: #6d6d78; --text-disabled: #494952;
+		--border-subtle: #1c1c22; --border-default: #26262d; --border-strong: #34343c;
+		--accent: #8b8bff; --accent-hover: #a0a0ff; --accent-contrast: #101018;
+		--accent-subtle: rgba(139, 139, 255, 0.12); --accent-ring: rgba(139, 139, 255, 0.4);
+		--success: #4ade80; --warning: #fbbf24; --danger: #f87171;
+		--radius-xs: 5px; --radius-sm: 8px; --radius-md: 11px; --radius-lg: 16px; --radius-pill: 999px;
+		--space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px;
+		--font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+		--font-mono: ui-monospace, "SF Mono", monospace;
+		--text-xs: 11px; --text-sm: 12px; --text-base: 13px; --text-md: 14px; --text-lg: 16px; --text-xl: 20px; --text-3xl: 34px;
+		--tracking-display: -0.02em; --tracking-caps: 0.06em;
+		--dur-1: 90ms; --dur-2: 160ms; --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+		--shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+		--ring: 0 0 0 2px var(--surface-0), 0 0 0 4px var(--accent-ring);
+	}
+	@media (prefers-reduced-motion: reduce) { :root { --dur-1: 0ms; --dur-2: 0ms; } }
+
+	* { box-sizing: border-box; }
+	body { margin: 0 auto; max-width: 1100px; background: var(--surface-0); color: var(--text-1);
+		font-family: var(--font-sans); font-size: var(--text-md); -webkit-font-smoothing: antialiased;
+		padding: var(--space-7) var(--space-6); }
+	h1 { font-size: var(--text-3xl); letter-spacing: var(--tracking-display); margin: 0 0 var(--space-2); }
+	.sub { color: var(--text-2); margin: 0 0 var(--space-7); max-width: 64ch; }
+	h2 { font-size: var(--text-sm); color: var(--text-3); text-transform: uppercase;
+		letter-spacing: var(--tracking-caps); margin: var(--space-7) 0 var(--space-4);
+		border-top: 1px solid var(--border-subtle); padding-top: var(--space-5); }
+	.grid { display: grid; gap: var(--space-3); }
+	.cols-4 { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+	.cols-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-5); }
+	.swatch { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; }
+	.swatch .chipbox { height: 56px; }
+	.swatch .label { padding: var(--space-2) var(--space-3); display: flex; justify-content: space-between; }
+	.swatch .label code { color: var(--text-3); font-family: var(--font-mono); font-size: var(--text-xs); }
+	.swatch .label span { font-size: var(--text-sm); color: var(--text-2); }
+	.spec { display: flex; flex-direction: column; gap: var(--space-3); }
+	.spec .row { display: flex; align-items: baseline; gap: var(--space-4); }
+	.spec .row code { color: var(--text-3); font-family: var(--font-mono); font-size: var(--text-xs); min-width: 110px; }
+	.card { background: var(--surface-1); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
+		padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); }
+	.card h3 { margin: 0; font-size: var(--text-lg); }
+	.rowflex { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+	button { font-family: inherit; font-size: var(--text-base); font-weight: 500; cursor: pointer;
+		border-radius: var(--radius-sm); padding: var(--space-2) var(--space-4); min-height: 32px;
+		transition: background var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out); }
+	button:active { transform: translateY(1px); }
+	button:focus-visible { outline: none; box-shadow: var(--ring); }
+	.btn-primary { background: var(--accent); color: var(--accent-contrast); border: none; font-weight: 600; }
+	.btn-primary:hover { background: var(--accent-hover); }
+	.btn-ghost { background: var(--surface-2); color: var(--text-1); border: 1px solid var(--border-default); }
+	.btn-ghost:hover { background: var(--surface-3); }
+	.btn-danger { background: var(--danger); color: #fff; border: none; font-weight: 600; }
+	.btn-disabled { background: var(--surface-2); color: var(--text-disabled); border: 1px solid var(--border-subtle); cursor: not-allowed; }
+	input[type="text"] { background: var(--surface-2); border: 1px solid var(--border-default);
+		border-radius: var(--radius-sm); color: var(--text-1); padding: var(--space-2) var(--space-3);
+		font: inherit; min-height: 32px; }
+	input[type="text"]:focus-visible { outline: none; box-shadow: var(--ring); }
+	kbd { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-2);
+		background: var(--surface-3); border: 1px solid var(--border-default); border-bottom-width: 2px;
+		border-radius: var(--radius-xs); padding: 1px 6px; }
+	.hovercard { background: var(--surface-1); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+		padding: var(--space-4); transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out); }
+	.hovercard:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+	.hovercard .meta { color: var(--text-3); font-size: var(--text-sm); font-family: var(--font-mono); }
+</style>
+</head>
+<body>
+	<h1>PROJECT Design System</h1>
+	<p class="sub">Direction: DIRECTION. One accent, surface-ladder hierarchy, fast physical motion.
+		Everything on this page renders from the tokens: change a variable, the board restyles.</p>
+
+	<h2>Surfaces</h2>
+	<div class="grid cols-4">
+		<div class="swatch"><div class="chipbox" style="background:var(--surface-0)"></div><div class="label"><span>Canvas</span><code>--surface-0</code></div></div>
+		<div class="swatch"><div class="chipbox" style="background:var(--surface-1)"></div><div class="label"><span>Panel</span><code>--surface-1</code></div></div>
+		<div class="swatch"><div class="chipbox" style="background:var(--surface-2)"></div><div class="label"><span>Raised</span><code>--surface-2</code></div></div>
+		<div class="swatch"><div class="chipbox" style="background:var(--surface-3)"></div><div class="label"><span>Hover</span><code>--surface-3</code></div></div>
+	</div>
+
+	<h2>Accent + status</h2>
+	<div class="grid cols-4">
+		<div class="swatch"><div class="chipbox" style="background:var(--accent)"></div><div class="label"><span>Accent</span><code>--accent</code></div></div>
+		<div class="swatch"><div class="chipbox" style="background:var(--accent-subtle)"></div><div class="label"><span>Subtle</span><code>--accent-subtle</code></div></div>
+		<div class="swatch"><div class="chipbox" style="background:var(--success)"></div><div class="label"><span>Success</span><code>--success</code></div></div>
+		<div class="swatch"><div class="chipbox" style="background:var(--danger)"></div><div class="label"><span>Danger</span><code>--danger</code></div></div>
+	</div>
+
+	<h2>Type</h2>
+	<div class="spec">
+		<div class="row"><code>--text-3xl 600</code><span style="font-size:var(--text-3xl);font-weight:600;letter-spacing:var(--tracking-display)">HEADLINE GOES HERE.</span></div>
+		<div class="row"><code>--text-xl 600</code><span style="font-size:var(--text-xl);font-weight:600">Section heading</span></div>
+		<div class="row"><code>--text-md 400</code><span style="font-size:var(--text-md)">Body copy carries the interface. Never pure white on pure black.</span></div>
+		<div class="row"><code>--text-sm caps</code><span style="font-size:var(--text-sm);color:var(--text-3);text-transform:uppercase;letter-spacing:var(--tracking-caps)">Tiny metadata tracks wide</span></div>
+		<div class="row"><code>mono</code><span style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--text-2)">v0.1.0 · 128 ms · OK</span></div>
+	</div>
+
+	<h2>Components</h2>
+	<div class="grid cols-2">
+		<div class="card"><h3>Buttons</h3>
+			<div class="rowflex">
+				<button class="btn-primary">Primary</button>
+				<button class="btn-ghost">Secondary</button>
+				<button class="btn-danger">Danger</button>
+				<button class="btn-disabled" disabled>Disabled</button>
+				<kbd>⌘K</kbd>
+			</div>
+		</div>
+		<div class="card"><h3>Inputs</h3><input type="text" placeholder="Placeholder…" /></div>
+	</div>
+
+	<h2>Elevation + motion (hover me)</h2>
+	<div class="grid cols-2">
+		<div class="hovercard"><strong>Card title</strong><div class="meta">metadata · mono</div></div>
+		<div class="hovercard"><strong>Another card</strong><div class="meta">metadata · mono</div></div>
+	</div>
+</body>
+</html>

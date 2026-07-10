@@ -94,6 +94,13 @@
       "adaptedFrom": "Plyaz monorepo (@plyaz/notifications / Core.notifications)",
       "blurb": "Swappable email/SMS/push behind Core.notifications. Runnable kit: BaseNotificationAdapter + mock with an inspectable outbox, SendGrid template. Built on silva-adapter.",
       "pairsWith": ["silva-adapter", "silva-platform", "email-design"]
+    },
+    {
+      "name": "silva-frontendmaster",
+      "category": "build",
+      "adaptedFrom": "Lumen Studio design-system playbook (tokens + brand board + two-surface rule, built 2026-07-10)",
+      "blurb": "Rex as design director: grills the vibe, gathers inspo into a library, forges framework-agnostic design tokens, ships a self-contained design-system.html brand board, then builds and reviews every screen against it. Kills generic default-theme UI.",
+      "pairsWith": ["silva-grill", "silva-arch", "silva-qa", "studio-ui"]
     }
   ],
   "externalDeps": {
