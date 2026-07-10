@@ -51,12 +51,8 @@ export function PixiCompositor() {
 		};
 	}, []);
 
-	return (
-		<div
-			ref={hostRef}
-			style={{ width: "100%", aspectRatio: "16 / 9", borderRadius: 12, overflow: "hidden" }}
-		/>
-	);
+	// Sizing/radius comes from the parent .stage-canvas (token-driven).
+	return <div ref={hostRef} style={{ width: "100%", height: "100%" }} />;
 }
 
 function currentSceneState(): SceneState {

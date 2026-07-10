@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lumen Design System</title>
+<link rel="stylesheet" href="./tokens.css" />
+<style>
+	/* Brand board chrome. Everything visible is driven by tokens.css. */
+	* { box-sizing: border-box; }
+	body {
+		margin: 0; background: var(--surface-0); color: var(--text-1);
+		font-family: var(--font-sans); font-size: var(--text-md);
+		-webkit-font-smoothing: antialiased; padding: var(--space-7) var(--space-6) var(--space-8);
+		max-width: 1100px; margin-inline: auto;
+	}
+	h1 { font-size: var(--text-3xl); letter-spacing: var(--tracking-display); margin: 0 0 var(--space-2); }
+	.sub { color: var(--text-2); margin: 0 0 var(--space-7); max-width: 64ch; }
+	h2 {
+		font-size: var(--text-sm); color: var(--text-3); text-transform: uppercase;
+		letter-spacing: var(--tracking-caps); margin: var(--space-7) 0 var(--space-4);
+		border-top: 1px solid var(--border-subtle); padding-top: var(--space-5);
+	}
+	.grid { display: grid; gap: var(--space-3); }
+	.cols-4 { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+	.cols-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-5); }
+
+	/* Swatches */
+	.swatch { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; }
+	.swatch .chipbox { height: 56px; }
+	.swatch .label { padding: var(--space-2) var(--space-3); display: flex; justify-content: space-between; }
+	.swatch .label code { color: var(--text-3); font-family: var(--font-mono); font-size: var(--text-xs); }
+	.swatch .label span { font-size: var(--text-sm); color: var(--text-2); }
+
+	/* Type specimen */
+	.spec { display: flex; flex-direction: column; gap: var(--space-3); }
+	.spec .row { display: flex; align-items: baseline; gap: var(--space-4); }
+	.spec .row code { color: var(--text-3); font-family: var(--font-mono); font-size: var(--text-xs); min-width: 110px; }
+
+	/* Exhibits */
+	.card {
+		background: var(--surface-1); border: 1px solid var(--border-subtle);
+		border-radius: var(--radius-lg); padding: var(--space-5);
+		display: flex; flex-direction: column; gap: var(--space-4);
+	}
+	.card h3 { margin: 0; font-size: var(--text-lg); }
+	.rowflex { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+
+	button { font-family: inherit; font-size: var(--text-base); font-weight: 500; cursor: pointer;
+		border-radius: var(--radius-sm); padding: var(--space-2) var(--space-4); min-height: 32px;
+		transition: background var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out); }
+	button:active { transform: translateY(1px); }
+	button:focus-visible { outline: none; box-shadow: var(--ring); }
+	.btn-primary { background: var(--accent); color: var(--accent-contrast); border: none; font-weight: 600; }
+	.btn-primary:hover { background: var(--accent-hover); }
+	.btn-ghost { background: var(--surface-2); color: var(--text-1); border: 1px solid var(--border-default); }
+	.btn-ghost:hover { background: var(--surface-3); border-color: var(--border-strong); }
+	.btn-danger { background: var(--live); color: #fff; border: none; font-weight: 600; }
+	.btn-disabled { background: var(--surface-2); color: var(--text-disabled); border: 1px solid var(--border-subtle); cursor: not-allowed; }
+
+	.chip { background: transparent; color: var(--text-2); border: 1px solid var(--border-default);
+		border-radius: var(--radius-pill); padding: 3px var(--space-3); font-size: var(--text-sm); }
+	.chip[data-active="true"] { color: var(--text-1); border-color: var(--accent); background: var(--accent-subtle); }
+
+	input[type="text"] { background: var(--surface-2); border: 1px solid var(--border-default);
+		border-radius: var(--radius-sm); color: var(--text-1); padding: var(--space-2) var(--space-3);
+		font: inherit; min-height: 32px; }
+	input[type="text"]::placeholder { color: var(--text-3); }
+	input[type="text"]:focus-visible { outline: none; box-shadow: var(--ring); }
+	input[type="range"] { accent-color: var(--accent); }
+
+	kbd { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-2);
+		background: var(--surface-3); border: 1px solid var(--border-default); border-bottom-width: 2px;
+		border-radius: var(--radius-xs); padding: 1px 6px; }
+
+	.dot { width: 8px; height: 8px; border-radius: var(--radius-pill); display: inline-block; }
+	.dot.live { background: var(--live); animation: pulse 1.2s ease-in-out infinite; }
+	@keyframes pulse { 50% { opacity: .35; } }
+
+	.hovercard { background: var(--surface-1); border: 1px solid var(--border-subtle);
+		border-radius: var(--radius-md); padding: var(--space-4);
+		transition: transform var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out); }
+	.hovercard:hover { transform: translateY(-3px); border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+	.hovercard .meta { color: var(--text-3); font-size: var(--text-sm); font-family: var(--font-mono); }
+
+	.radius-demo { display: flex; gap: var(--space-3); align-items: flex-end; }
+	.radius-demo div { background: var(--surface-3); border: 1px solid var(--border-default);
+		width: 72px; height: 48px; display: grid; place-items: center;
+		color: var(--text-3); font-family: var(--font-mono); font-size: var(--text-xs); }
+	.space-demo { display: flex; align-items: flex-end; gap: var(--space-2); }
+	.space-demo div { background: var(--accent-subtle); border: 1px solid var(--accent); border-radius: 2px; }
+	.footer { margin-top: var(--space-8); color: var(--text-3); font-size: var(--text-sm);
+		border-top: 1px solid var(--border-subtle); padding-top: var(--space-4); }
+	.footer code { font-family: var(--font-mono); }
+</style>
+</head>
+<body>
+	<h1>Lumen Design System</h1>
+	<p class="sub">
+		Direction: Linear x Raycast. Dark-first, dense, one accent, hairline borders, fast physical
+		motion. Everything on this page is rendered from <code>tokens.css</code>: change a token,
+		the whole board restyles. Two surfaces, one system: the editor stays calm, the web gets the flourish.
+	</p>
+
+	<h2>Surfaces</h2>
+	<div class="grid cols-4">
+		<div class="swatch"><div class="chipbox" style="background:var(--surface-0)"></div><div class="label"><span>Canvas</span><code>--surface-0</code></div></div>
+		<div class="swatch"><div class="chipbox" style="background:var(--surface-1)"></div><div class="label"><span>Panel</span><code>--surface-1</code></div></div>
+		<div class="swatch"><div class="chipbox" style="background:var(--surface-2)"></div><div class="label"><span>Raised</span><code>--surface-2</code></div></div>
+		<div class="swatch"><div class="chipbox" style="background:var(--surface-3)"></div><div class="label"><span>Hover</span><code>--surface-3</code></div></div>
+	</div>
+
+	<h2>Accent + status</h2>
+	<div class="grid cols-4">
+		<div class="swatch"><div class="chipbox" style="background:var(--accent)"></div><div class="label"><span>Accent</span><code>--accent</code></div></div>
+		<div class="swatch"><div class="chipbox" style="background:var(--accent-subtle)"></div><div class="label"><span>Accent subtle</span><code>--accent-subtle</code></div></div>
+		<div class="swatch"><div class="chipbox" style="background:var(--success)"></div><div class="label"><span>Success</span><code>--success</code></div></div>
+		<div class="swatch"><div class="chipbox" style="background:var(--live)"></div><div class="label"><span>Live / rec</span><code>--live</code></div></div>
+	</div>
+
+	<h2>Type</h2>
+	<div class="spec">
+		<div class="row"><code>--text-3xl 600</code><span style="font-size:var(--text-3xl);font-weight:600;letter-spacing:var(--tracking-display)">A look for every stream.</span></div>
+		<div class="row"><code>--text-xl 600</code><span style="font-size:var(--text-xl);font-weight:600;letter-spacing:var(--tracking-display)">Section heading</span></div>
+		<div class="row"><code>--text-md 400</code><span style="font-size:var(--text-md)">Body copy carries the interface. Never pure white on pure black.</span></div>
+		<div class="row"><code>--text-base 400</code><span style="font-size:var(--text-base)">Editor density default is 13px, this is a pro tool.</span></div>
+		<div class="row"><code>--text-sm caps</code><span style="font-size:var(--text-sm);color:var(--text-3);text-transform:uppercase;letter-spacing:var(--tracking-caps)">Tiny metadata tracks wide</span></div>
+		<div class="row"><code>mono</code><span style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--text-2)">00:04:32 · 6.0 Mbps · 60 fps</span></div>
+	</div>
+
+	<h2>Space + radius</h2>
+	<div class="grid cols-2">
+		<div class="card"><h3>Spacing ramp (4px base)</h3>
+			<div class="space-demo">
+				<div style="width:var(--space-1);height:var(--space-1)"></div>
+				<div style="width:var(--space-2);height:var(--space-2)"></div>
+				<div style="width:var(--space-3);height:var(--space-3)"></div>
+				<div style="width:var(--space-4);height:var(--space-4)"></div>
+				<div style="width:var(--space-5);height:var(--space-5)"></div>
+				<div style="width:var(--space-6);height:var(--space-6)"></div>
+				<div style="width:var(--space-7);height:var(--space-7)"></div>
+			</div>
+		</div>
+		<div class="card"><h3>Radius band (5 to 16px)</h3>
+			<div class="radius-demo">
+				<div style="border-radius:var(--radius-xs)">xs</div>
+				<div style="border-radius:var(--radius-sm)">sm</div>
+				<div style="border-radius:var(--radius-md)">md</div>
+				<div style="border-radius:var(--radius-lg)">lg</div>
+				<div style="border-radius:var(--radius-pill);width:88px">pill</div>
+			</div>
+		</div>
+	</div>
+
+	<h2>Components</h2>
+	<div class="grid cols-2">
+		<div class="card">
+			<h3>Buttons</h3>
+			<div class="rowflex">
+				<button class="btn-primary"><span class="dot" style="background:currentColor"></span>&nbsp;Record</button>
+				<button class="btn-ghost">Go Live</button>
+				<button class="btn-danger"><span class="dot live" style="background:#fff"></span>&nbsp;On air</button>
+				<button class="btn-disabled" disabled>Disabled</button>
+			</div>
+			<div class="rowflex">
+				<span class="chip" data-active="true">recording</span>
+				<span class="chip">live</span>
+				<span class="chip">brb</span>
+				<kbd>⌘K</kbd> <kbd>R</kbd>
+			</div>
+		</div>
+		<div class="card">
+			<h3>Inputs</h3>
+			<input type="text" placeholder="Search looks…" />
+			<div class="rowflex" style="color:var(--text-3);font-size:var(--text-sm)">
+				Zoom <input type="range" min="1" max="3" step="0.05" value="1.6" style="flex:1" />
+				<span style="font-family:var(--font-mono);color:var(--text-2)">1.60x</span>
+			</div>
+		</div>
+	</div>
+
+	<h2>Elevation + motion (hover me)</h2>
+	<div class="grid cols-2">
+		<div class="hovercard"><strong>Peach Terminal</strong><div class="meta">@lumen · CC0-1.0</div></div>
+		<div class="hovercard"><strong>Midnight Glass</strong><div class="meta">@lumen · CC0-1.0</div></div>
+	</div>
+
+	<div class="footer">
+		Source of truth: <code>design/tokens.css</code> · Rules: <code>design/DESIGN-SYSTEM.md</code> ·
+		Sourcing: <code>design/INSPIRATION.md</code> · Refs: <code>design/inspo/</code>
+	</div>
+</body>
+</html>

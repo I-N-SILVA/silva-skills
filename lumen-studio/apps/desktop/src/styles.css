@@ -1,0 +1,189 @@
+@import "./tokens.css";
+
+/*
+ * Editor surface: Linear x Raycast. Dense (13px base), calm, hairline borders,
+ * micro-motion only. The canvas is the hero; chrome recedes.
+ */
+* {
+	box-sizing: border-box;
+}
+html,
+body,
+#root {
+	height: 100%;
+}
+body {
+	margin: 0;
+	background: var(--surface-0);
+	color: var(--text-1);
+	font-family: var(--font-sans);
+	font-size: var(--text-base);
+	-webkit-font-smoothing: antialiased;
+	user-select: none;
+}
+
+.shell {
+	display: flex;
+	flex-direction: column;
+	height: 100vh;
+}
+
+/* Header: app identity left, scene variants right. */
+.titlebar {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-2) var(--space-4);
+	border-bottom: 1px solid var(--border-subtle);
+	-webkit-app-region: drag;
+}
+.titlebar > * {
+	-webkit-app-region: no-drag;
+}
+.wordmark {
+	font-weight: 600;
+	letter-spacing: var(--tracking-display);
+}
+.context {
+	color: var(--text-3);
+	font-size: var(--text-sm);
+	font-family: var(--font-mono);
+}
+.spacer {
+	flex: 1;
+}
+
+.chip {
+	background: transparent;
+	color: var(--text-2);
+	border: 1px solid var(--border-default);
+	border-radius: var(--radius-pill);
+	padding: 3px var(--space-3);
+	font-size: var(--text-sm);
+	font-family: inherit;
+	cursor: pointer;
+	transition:
+		color var(--dur-1) var(--ease-out),
+		border-color var(--dur-1) var(--ease-out),
+		background var(--dur-1) var(--ease-out);
+}
+.chip:hover {
+	color: var(--text-1);
+	background: var(--surface-2);
+}
+.chip[data-active="true"] {
+	color: var(--text-1);
+	border-color: var(--accent);
+	background: var(--accent-subtle);
+}
+.chip:focus-visible {
+	outline: none;
+	box-shadow: var(--ring);
+}
+
+/* Stage: the canvas owns the room. */
+.stage {
+	flex: 1;
+	display: grid;
+	place-items: center;
+	padding: var(--space-5) var(--space-6);
+	min-height: 0;
+}
+.stage-canvas {
+	width: 100%;
+	max-width: 1200px;
+	aspect-ratio: 16 / 9;
+	border-radius: var(--radius-md);
+	overflow: hidden;
+	border: 1px solid var(--border-subtle);
+	box-shadow: var(--shadow-md);
+	background: var(--surface-1);
+}
+
+/* Transport: one primary action, everything else recedes. */
+.transport {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-3) var(--space-4);
+	border-top: 1px solid var(--border-subtle);
+	background: var(--surface-1);
+}
+.btn {
+	font-family: inherit;
+	font-size: var(--text-base);
+	font-weight: 500;
+	border-radius: var(--radius-sm);
+	padding: var(--space-2) var(--space-4);
+	cursor: pointer;
+	min-height: 32px;
+	transition:
+		background var(--dur-1) var(--ease-out),
+		border-color var(--dur-1) var(--ease-out),
+		transform var(--dur-1) var(--ease-out);
+}
+.btn:active {
+	transform: translateY(1px);
+}
+.btn:focus-visible {
+	outline: none;
+	box-shadow: var(--ring);
+}
+.btn-record {
+	background: var(--accent);
+	color: var(--accent-contrast);
+	border: none;
+	font-weight: 600;
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+}
+.btn-record:hover {
+	background: var(--accent-hover);
+}
+.btn-record[data-armed="true"] {
+	background: var(--live);
+	color: #fff;
+}
+.btn-ghost {
+	background: var(--surface-2);
+	color: var(--text-1);
+	border: 1px solid var(--border-default);
+}
+.btn-ghost:hover {
+	background: var(--surface-3);
+	border-color: var(--border-strong);
+}
+.rec-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: var(--radius-pill);
+	background: currentColor;
+}
+.btn-record[data-armed="true"] .rec-dot {
+	animation: pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse {
+	50% {
+		opacity: 0.35;
+	}
+}
+
+.zoom-control {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	color: var(--text-3);
+	font-size: var(--text-sm);
+	margin-left: auto;
+}
+.zoom-control input[type="range"] {
+	accent-color: var(--accent);
+	width: 140px;
+}
+.zoom-value {
+	font-family: var(--font-mono);
+	color: var(--text-2);
+	min-width: 4ch;
+	text-align: right;
+}
