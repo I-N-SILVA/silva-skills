@@ -31,6 +31,7 @@ One declarative scene graph (a Look), three consumers:
 | `packages/look-schema` | The Look format: zod schemas, migrations, token resolution, first-party presets |
 | `packages/scene-engine` | Headless layout/animation engine → flat `RenderNode[]`; no DOM deps |
 | `packages/director` | Telemetry-driven auto-director: offline `HeuristicDirector` + incremental `LiveDirector` behind one `Director` interface (AI swaps in later); deterministic replay-session format |
+| `packages/project` | Event-sourced project model: append-only command log, pure reducer, infinite undo/redo, JSONL persistence + crash-recovery replay |
 | `packages/widgets` | Live widget registry (chat, alerts, goals…) as headless view-models |
 | `apps/desktop` | Electron shell: versioned native-bridge IPC, zustand stores, PIXI compositor |
 | `apps/web` | Look registry + in-browser live preview (renders real Looks, not screenshots) |
@@ -42,6 +43,12 @@ Ground rules (hard-won from the OpenScreen post-mortem):
   This is what keeps preview, export, and stream pixel-identical.
 - **Parsing a Look is always `migrateLook()` then `lookSchema.parse()`** — no
   ad-hoc normalizers, no absolute paths, assets are content-addressed.
+- **Looks negotiate capabilities.** A Look declares `requires`; renderers declare
+  support; `degradeLook()` substitutes schema-valid fallbacks (shader → gradient)
+  so a shared Look never renders broken on a weaker machine.
+- **Every edit is a command.** Project state is a pure fold over an append-only
+  log (`@lumen/project`) → infinite undo/redo, crash recovery, and a future
+  CRDT-merge collab story instead of a rewrite.
 - **Secrets never enter a Look.** Stream keys are keychain references, so
   sharing is safe by construction.
 - **One IPC channel** (`native-bridge:invoke`) with versioned envelopes; the
@@ -59,12 +66,14 @@ pnpm dev:web       # browser Look preview
 
 ## Status
 
-Phase 0 scaffold: Look format v2 with migrations + remix/lineage, deterministic
-scene engine (springs, zoom containment, proportional layout, golden snapshots),
-telemetry-driven auto-director (heuristic + live), widget registry, Electron
-shell with bridge + stores + PIXI compositor, and a browser remix editor
-(live palette swap + fork). Capture, editing, export, and Go Live land per the
-roadmap in the design doc. **51 tests** across the packages.
+Phase 0 scaffold: Look format v2 with migrations + remix/lineage + capability
+negotiation, deterministic scene engine (springs, zoom containment, proportional
+layout, golden snapshots), telemetry-driven auto-director (heuristic + live),
+event-sourced project model (undo/redo + crash recovery), widget registry,
+Electron shell with bridge + stores + PIXI compositor, and a web app with an
+animated Look gallery + browser remix editor (live palette swap + fork). Capture,
+editing, export, and Go Live land per the roadmap in the design doc.
+**69 tests** across the packages.
 
 vNext backlog (browser remix, AI director, team Looks, Rust sidecar, …) is
 prioritized in [`../docs/openscreen-alternative/DESIGN.md` §10](../docs/openscreen-alternative/DESIGN.md).
