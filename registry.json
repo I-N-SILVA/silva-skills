@@ -187,6 +187,17 @@
         "silva-gram",
         "silva-adapter"
       ]
+    },
+    {
+      "name": "silva-motion",
+      "category": "build",
+      "adaptedFrom": "Ritual Archive hero + closing gesture (built 2026-07-13)",
+      "blurb": "Turn a static image into a living, web-ready ambient video for website heroes: one-command script chains Higgsfield Seedance 2.0 image-to-video, ffmpeg ping-pong looping (invisible restarts), web compression, and poster extraction. Ships the ambient prompt recipe (locked camera, gentle micro-motions only) and the premium frontend pattern: feathered masked scroll reveals instead of parallax, poster-behind fade-in, pause offscreen, mandatory lite-mode fallback. Includes the one-shot dissolve variant for closing gestures.",
+      "pairsWith": [
+        "higgsfield-generate",
+        "silva-gram",
+        "silva-frontendmaster"
+      ]
     }
   ],
   "externalDeps": {
