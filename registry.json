@@ -177,6 +177,16 @@
         "silva-adapter",
         "local-lead-finder"
       ]
+    },
+    {
+      "name": "silva-spotify",
+      "category": "build",
+      "adaptedFrom": "Ritual Archive Spotify discography import (built 2026-07-13)",
+      "blurb": "Import an artist's Spotify discography into any app as structured releases (real track titles, durations, cover art, links) with zero auth. Zero-dep script hits Spotify's public embed pages, hydrates top tracks, groups same-release tracks into one EP/album entry via releaseDate + cover-art matching (with a CDN-host normalization gotcha documented). Release titles always need filling by hand, Spotify won't expose them unauthenticated. Includes the official Web API escalation path for full back-catalogs.",
+      "pairsWith": [
+        "silva-gram",
+        "silva-adapter"
+      ]
     }
   ],
   "externalDeps": {
