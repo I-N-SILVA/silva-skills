@@ -5,111 +5,206 @@
   "conventions": "CONVENTIONS.md",
   "skills": [
     {
+      "name": "silva-cli",
+      "category": "build",
+      "adaptedFrom": "Mission Control Messenger + multi-CLI provider router (built 2026-06-27)",
+      "blurb": "Route prompts, image-gen, and skill calls to your installed AI CLIs (Claude, GPT via Codex, Gemini, Ollama), each on its own subscription so there's no API billing. Includes the 4s fast-codex config, codex image_gen on the ChatGPT sub (no API key), slash-command skill dispatch, and provider tiering. Ships a runnable kit.",
+      "pairsWith": [
+        "silva-adapter",
+        "silva-radar",
+        "silva-post"
+      ]
+    },
+    {
       "name": "silva-post",
       "category": "ship",
       "adaptedFrom": "Mission Control approval gate + One CLI + Claude-in-Chrome (built 2026-06-26)",
       "blurb": "Posts to a channel via the best path (One CLI / Zapier / native MCP) and falls back to browser automation when the API is blocked (X credits depleted, no API tier, quota). Knows the channel playbook. Confirms every public post.",
-      "pairsWith": ["content-studio", "social-media-carousel", "silva-radar"]
+      "pairsWith": [
+        "content-studio",
+        "social-media-carousel",
+        "silva-radar"
+      ]
     },
     {
       "name": "silva-grill",
       "category": "plan",
       "adaptedFrom": "mattpocock/skills (grill-me, to-prd)",
       "blurb": "Rex interrogates a sprawling brief until sharp, then writes a tight PRD in your voice.",
-      "pairsWith": ["silva-arch", "compound-engineering plan"]
+      "pairsWith": [
+        "silva-arch",
+        "compound-engineering plan"
+      ]
     },
     {
       "name": "silva-qa",
       "category": "test",
       "adaptedFrom": "garrytan/gstack (/qa)",
       "blurb": "Drives a real browser through every flow, finds bugs, auto-writes regression tests.",
-      "pairsWith": ["silva-ship", "webapp-testing", "browser-qa"]
+      "pairsWith": [
+        "silva-ship",
+        "webapp-testing",
+        "browser-qa"
+      ]
     },
     {
       "name": "silva-ship",
       "category": "ship",
       "adaptedFrom": "garrytan/gstack (/ship, /land-and-deploy, /canary)",
       "blurb": "Pre-flight checks, Vercel deploy, canary verify, rollback plan. Gated on prod.",
-      "pairsWith": ["silva-qa", "deploy-to-vercel"]
+      "pairsWith": [
+        "silva-qa",
+        "deploy-to-vercel"
+      ]
     },
     {
       "name": "silva-arch",
       "category": "build",
       "adaptedFrom": "mattpocock/skills (improve-codebase-architecture)",
       "blurb": "One high-leverage, tested structural cut at a time. No big-bang rewrites.",
-      "pairsWith": ["silva-qa", "code-review"]
+      "pairsWith": [
+        "silva-qa",
+        "code-review"
+      ]
     },
     {
       "name": "silva-demo",
       "category": "demo",
       "adaptedFrom": "heygen/hyperframes",
       "blurb": "Authors a product/feature as HTML and renders a deterministic MP4 demo (headless Chrome + FFmpeg).",
-      "pairsWith": ["studio-ui", "demo-feature-video", "silva-ship"]
+      "pairsWith": [
+        "studio-ui",
+        "demo-feature-video",
+        "silva-ship"
+      ]
     },
     {
       "name": "silva-radar",
       "category": "research",
       "adaptedFrom": "mvanhorn/last30days + Panniantong/agent-reach",
       "blurb": "Researches what people say about a topic now (free-first), turns it into content/trend/competitor/lead signal.",
-      "pairsWith": ["content-studio", "creator-radar", "ai_agency_lead_pipeline"]
+      "pairsWith": [
+        "content-studio",
+        "creator-radar",
+        "ai_agency_lead_pipeline"
+      ]
     },
     {
       "name": "silva-platform",
       "category": "build",
       "adaptedFrom": "Plyaz monorepo (@plyaz/core SDK architecture)",
       "blurb": "Scaffolds a thin-app + core-SDK monorepo. Ships a runnable, tested core kit (ServiceRegistry, BaseDomainService, Core facade, errors/config/logger) plus a zero-dep domain generator CLI (forge).",
-      "pairsWith": ["silva-adapter", "silva-cms", "compound-engineering plan"]
+      "pairsWith": [
+        "silva-adapter",
+        "silva-cms",
+        "compound-engineering plan"
+      ]
     },
     {
       "name": "silva-adapter",
       "category": "build",
       "adaptedFrom": "Plyaz monorepo (@plyaz/cms adapter layer)",
       "blurb": "Integrate any external vendor (CMS, payments, email, storage, AI) behind a swappable adapter + facade. Runnable zero-dep kit: instrumentation proxy, circuit breaker, response versioning, webhook verify, facade resolver.",
-      "pairsWith": ["silva-cms", "silva-platform", "stripe-integration"]
+      "pairsWith": [
+        "silva-cms",
+        "silva-platform",
+        "stripe-integration"
+      ]
     },
     {
       "name": "silva-cms",
       "category": "build",
       "adaptedFrom": "Plyaz monorepo (apps/strapi-cms + @plyaz/cms)",
       "blurb": "Add a headless CMS (Strapi/Sanity/Contentful) to any app over HTTP, no vendor lock-in. Templates: BaseCmsAdapter, full Strapi adapter, mock, webhook handler, custom upload provider, plus a block-renderer kit. Built on silva-adapter.",
-      "pairsWith": ["silva-adapter", "silva-platform", "studio-ui"]
+      "pairsWith": [
+        "silva-adapter",
+        "silva-platform",
+        "studio-ui"
+      ]
     },
     {
       "name": "silva-storage",
       "category": "build",
       "adaptedFrom": "Plyaz monorepo (@plyaz/storage / Core.storage)",
       "blurb": "Swappable file storage (Supabase/R2/S3) behind Core.storage. Runnable kit: BaseStorageAdapter + InMemory adapter (put/get/delete/signed-urls), Supabase + R2 templates. Built on silva-adapter.",
-      "pairsWith": ["silva-adapter", "silva-cms", "silva-platform"]
+      "pairsWith": [
+        "silva-adapter",
+        "silva-cms",
+        "silva-platform"
+      ]
     },
     {
       "name": "silva-payments",
       "category": "build",
       "adaptedFrom": "Plyaz monorepo (@plyaz/payments / Core.payments)",
       "blurb": "Swappable payments (Stripe) behind Core.payments with idempotency + webhook verify done right. Runnable kit: BasePaymentAdapter + idempotent, refund-safe mock, Stripe template. Built on silva-adapter.",
-      "pairsWith": ["silva-adapter", "silva-platform", "stripe-integration"]
+      "pairsWith": [
+        "silva-adapter",
+        "silva-platform",
+        "stripe-integration"
+      ]
     },
     {
       "name": "silva-notify",
       "category": "build",
       "adaptedFrom": "Plyaz monorepo (@plyaz/notifications / Core.notifications)",
       "blurb": "Swappable email/SMS/push behind Core.notifications. Runnable kit: BaseNotificationAdapter + mock with an inspectable outbox, SendGrid template. Built on silva-adapter.",
-      "pairsWith": ["silva-adapter", "silva-platform", "email-design"]
+      "pairsWith": [
+        "silva-adapter",
+        "silva-platform",
+        "email-design"
+      ]
     },
     {
       "name": "silva-frontendmaster",
       "category": "build",
       "adaptedFrom": "Lumen Studio design-system playbook (tokens + brand board + two-surface rule, built 2026-07-10)",
       "blurb": "Rex as design director: grills the vibe, gathers inspo into a library, forges framework-agnostic design tokens, ships a self-contained design-system.html brand board, then builds and reviews every screen against it. Kills generic default-theme UI.",
-      "pairsWith": ["silva-grill", "silva-arch", "silva-qa", "studio-ui"]
+      "pairsWith": [
+        "silva-grill",
+        "silva-arch",
+        "silva-qa",
+        "studio-ui"
+      ]
+    },
+    {
+      "name": "silva-gram",
+      "category": "build",
+      "adaptedFrom": "Ritual Archive Instagram import (built 2026-07-13)",
+      "blurb": "Import a client's Instagram photos into any app as local self-hosted assets with captions preserved. Zero-dep script hits IG's public web_profile_info endpoint (no login, no API key, ~12 recent posts), downloads images with the headers the CDN expects, writes a { src, alt, caption } manifest. Includes the escalation ladder (Apify, Scrapling, official IG Platform API) and the client permission checklist.",
+      "pairsWith": [
+        "silva-storage",
+        "silva-adapter",
+        "local-lead-finder"
+      ]
     }
   ],
   "externalDeps": {
     "note": "Installed system-wide and wired to Claude Code, composed by the skills above. Not duplicated into this repo.",
     "tools": [
-      { "name": "last30days", "via": "claude plugin (mvanhorn/last30days-skill)", "usedBy": "silva-radar" },
-      { "name": "agent-reach", "via": "uv tool (git+Panniantong/agent-reach), skill auto-installed", "usedBy": "silva-radar" },
-      { "name": "codebase-memory-mcp", "via": "npm -g, registered MCP + skill", "usedBy": "silva-arch", "indexed": ["mission-control"] },
-      { "name": "headroom", "via": "uv tool (headroom-ai)", "status": "installed, proxy NOT wired (reroutes LLM traffic, needs API key + explicit opt-in)" }
+      {
+        "name": "last30days",
+        "via": "claude plugin (mvanhorn/last30days-skill)",
+        "usedBy": "silva-radar"
+      },
+      {
+        "name": "agent-reach",
+        "via": "uv tool (git+Panniantong/agent-reach), skill auto-installed",
+        "usedBy": "silva-radar"
+      },
+      {
+        "name": "codebase-memory-mcp",
+        "via": "npm -g, registered MCP + skill",
+        "usedBy": "silva-arch",
+        "indexed": [
+          "mission-control"
+        ]
+      },
+      {
+        "name": "headroom",
+        "via": "uv tool (headroom-ai)",
+        "status": "installed, proxy NOT wired (reroutes LLM traffic, needs API key + explicit opt-in)"
+      }
     ]
   }
 }
