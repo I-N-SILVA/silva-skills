@@ -43,7 +43,9 @@ node scripts/spotify-import.mjs --artist 6rTRxs0R8AoTXKA8uEYuzY
 ```
 
 The artist ID is the last path segment of `open.spotify.com/artist/<id>`. Writes
-`spotify-releases.json`:
+`spotify-releases.json`, and — by default — downloads each track's 30-second preview clip
+to `./audio-previews/<slug>.mp3` (pass `--previewDir <path>` to change the folder, or
+`--no-previews` to skip it entirely for a faster cover-art-and-links-only run):
 
 ```json
 {
@@ -56,7 +58,13 @@ The artist ID is the last path segment of `open.spotify.com/artist/<id>`. Writes
       "year": "2025",
       "coverSrc": "https://i.scdn.co/image/ab67616d0000b2738c12afb7a2be98f33def0816",
       "tracks": [
-        { "no": "01", "title": "I AM", "duration": "3:47", "spotifyUrl": "https://open.spotify.com/track/3itleuKWhigeiRXtiXBTc4" }
+        {
+          "no": "01",
+          "title": "I AM",
+          "duration": "3:47",
+          "spotifyUrl": "https://open.spotify.com/track/3itleuKWhigeiRXtiXBTc4",
+          "previewSrc": "audio-previews/i-am.mp3"
+        }
       ]
     }
   ]
@@ -65,11 +73,19 @@ The artist ID is the last path segment of `open.spotify.com/artist/<id>`. Writes
 
 **`title` always comes back `null`.** This is the one thing Spotify will not give an
 unauthenticated client — ask the artist/client what the release is actually called, fill
-it by hand. Everything else (tracks, durations, cover, links) is real.
+it by hand. Everything else (tracks, durations, cover, links, preview audio) is real.
 
 `coverSrc` is normalized to `i.scdn.co`, Spotify's stable canonical image host. Unlike
 Instagram's signed CDN links, these do not expire — hotlink directly, no download/self-host
 step required.
+
+**Preview MP3s are different: self-host them.** Unlike cover art, `p.scdn.co/mp3-preview/...`
+links are not guaranteed stable long-term — the script downloads them for you (same rule as
+`silva-gram`'s Instagram photos: never hotlink a link you didn't confirm is permanent). Move
+the `audio-previews/` folder into your app's `/public` (e.g. `public/audio/previews/`) and
+point `previewSrc` at the public path. A hover-preview player (fade the clip in on
+`onMouseEnter`, fade out on leave) is a strong, cheap "wow" moment for a discography section —
+built on Ritual Archive as `components/Discography.tsx`.
 
 ## Wire it into the app
 

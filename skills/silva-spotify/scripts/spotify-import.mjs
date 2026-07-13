@@ -31,8 +31,16 @@
  * catalogs, back-catalog reissues) use the official Spotify Web API with a
  * free Developer app (client-credentials flow, no user login) instead —
  * see SKILL.md.
+ *
+ * Preview audio: each track embed also carries a 30-second preview MP3
+ * (p.scdn.co/mp3-preview/...). Unlike cover art, these are NOT guaranteed
+ * stable — self-host them, same rule as silva-gram's Instagram images.
+ * By default this script downloads them to --previewDir (default
+ * ./audio-previews) and records a `previewSrc` (local path) on each track.
+ * Pass --no-previews to skip (cover-art-and-links-only, faster).
  */
-import { writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 
 const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
@@ -44,8 +52,16 @@ function arg(name, fallback) {
 
 const artistId = arg("artist");
 if (!artistId) {
-  console.error("Usage: node spotify-import.mjs --artist <spotifyArtistId>");
+  console.error(
+    "Usage: node spotify-import.mjs --artist <spotifyArtistId> [--previewDir ./audio-previews] [--no-previews]"
+  );
   process.exit(1);
+}
+const previewDir = arg("previewDir", "./audio-previews");
+const downloadPreviews = process.argv.indexOf("--no-previews") === -1;
+
+function slugify(title) {
+  return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
 function fmtDuration(ms) {
@@ -71,6 +87,8 @@ async function main() {
   const artist = await fetchEntity("artist", artistId);
   console.log(`Artist: ${artist.name} — ${artist.trackList.length} top tracks`);
 
+  if (downloadPreviews) await mkdir(previewDir, { recursive: true });
+
   const tracks = [];
   for (const t of artist.trackList) {
     const id = t.uri.split(":").pop();
@@ -79,6 +97,20 @@ async function main() {
     const cover =
       full.visualIdentity.image.find((i) => i.maxWidth >= 600)?.url ??
       full.visualIdentity.image[0]?.url;
+
+    let previewSrc = "";
+    const previewUrl = full.audioPreview?.url;
+    if (downloadPreviews && previewUrl) {
+      const fileName = `${slugify(full.name)}.mp3`;
+      const res = await fetch(previewUrl, { headers: { "User-Agent": UA } });
+      if (res.ok) {
+        await writeFile(join(previewDir, fileName), Buffer.from(await res.arrayBuffer()));
+        previewSrc = join(previewDir, fileName);
+      } else {
+        console.warn(`    preview download failed for ${full.name} (HTTP ${res.status})`);
+      }
+    }
+
     tracks.push({
       id,
       title: full.name,
@@ -87,6 +119,7 @@ async function main() {
       releaseDate: full.releaseDate?.isoString?.slice(0, 10) ?? null,
       cover,
       spotifyUrl: `https://open.spotify.com/track/${id}`,
+      previewSrc,
     });
   }
 
@@ -118,6 +151,7 @@ async function main() {
         title: t.title,
         duration: t.duration,
         spotifyUrl: t.spotifyUrl,
+        previewSrc: t.previewSrc,
       })),
     }));
 
@@ -131,6 +165,12 @@ async function main() {
     console.log(`  ${r.year} · ${r.type} · ${r.tracks.length} tracks — TITLE NEEDED`)
   );
   console.log("\nWritten: spotify-releases.json");
+  if (downloadPreviews) {
+    console.log(`Preview clips downloaded to: ${previewDir}/`);
+    console.log(
+      "Copy that folder into your app's /public (e.g. public/audio/previews/) and update each track's previewSrc to the public path."
+    );
+  }
   console.log("Fill in each release's `title` by hand (Spotify hides it from this endpoint), then map into lib/content.ts.");
 }
 
