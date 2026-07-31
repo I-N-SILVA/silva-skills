@@ -219,9 +219,14 @@ request return the same charge instead of a new one.
 ## How to actually use this
 
 ```bash
-# install the skills into Claude Code (global)
+# the standard way, works in any agent that reads SKILL.md, no clone needed
+npx skills add I-N-SILVA/silva-skills --skill silva-platform,silva-adapter,silva-cms
+
+# or from a clone. Project-scoped by default, --global is opt-in on purpose:
+# every global skill costs tokens in EVERY session whether it fires or not.
 node ~/silva-skills/install.mjs add silva-platform silva-adapter silva-cms
-node ~/silva-skills/install.mjs add all          # or just grab everything
+node ~/silva-skills/install.mjs add --profile build   # the whole Plyaz-stack lane
+node ~/silva-skills/install.mjs cost                  # what you are already paying
 
 # then, in a project, scaffold features
 node cli/forge.mjs feature membership            # full feature
