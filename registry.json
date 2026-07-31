@@ -3,6 +3,63 @@
   "owner": "Ian Silva (Rex)",
   "version": "0.1.0",
   "conventions": "CONVENTIONS.md",
+  "profiles": {
+    "core": {
+      "blurb": "The only set worth installing globally. Cross-project, fires on almost any repo.",
+      "skills": [
+        "silva-skillsmith",
+        "silva-grill",
+        "silva-frontendmaster",
+        "silva-lean"
+      ]
+    },
+    "build": {
+      "blurb": "The Plyaz-stack lane: thin app + core SDK, then swappable vendors behind Core.*",
+      "skills": [
+        "silva-platform",
+        "silva-adapter",
+        "silva-cms",
+        "silva-storage",
+        "silva-payments",
+        "silva-notify"
+      ]
+    },
+    "ship": {
+      "blurb": "Verify, secure, deploy, announce.",
+      "skills": [
+        "silva-tdd",
+        "silva-qa",
+        "silva-cso",
+        "silva-ship",
+        "silva-post"
+      ]
+    },
+    "research": {
+      "blurb": "Find out what is true, then scope it.",
+      "skills": [
+        "silva-radar",
+        "silva-grill"
+      ]
+    },
+    "mobile": {
+      "blurb": "Native Android, idea to running APK on an emulator.",
+      "skills": [
+        "silva-android",
+        "silva-android-scaffold",
+        "silva-android-design",
+        "silva-android-run",
+        "silva-mobbin"
+      ]
+    },
+    "context": {
+      "blurb": "Keep long multi-session builds coherent and cheap.",
+      "skills": [
+        "silva-lean",
+        "silva-handoff",
+        "silva-debug"
+      ]
+    }
+  },
   "skills": [
     {
       "name": "silva-cli",
@@ -45,7 +102,9 @@
         "silva-ship",
         "webapp-testing",
         "browser-qa"
-      ]
+      ],
+      "lastVerified": "2026-07-02",
+      "verifiedBy": "fired in a real session per Claude Code skillUsage telemetry (1 use)"
     },
     {
       "name": "silva-ship",
@@ -65,7 +124,9 @@
       "pairsWith": [
         "silva-qa",
         "code-review"
-      ]
+      ],
+      "lastVerified": "2026-06-27",
+      "verifiedBy": "fired in a real session per Claude Code skillUsage telemetry (1 use)"
     },
     {
       "name": "silva-demo",
@@ -109,7 +170,9 @@
         "silva-cms",
         "silva-platform",
         "stripe-integration"
-      ]
+      ],
+      "lastVerified": "2026-07-02",
+      "verifiedBy": "fired in a real session per Claude Code skillUsage telemetry (1 use)"
     },
     {
       "name": "silva-cms",
@@ -198,6 +261,144 @@
         "silva-gram",
         "silva-frontendmaster"
       ]
+    },
+    {
+      "name": "silva-android",
+      "category": "build",
+      "adaptedFrom": "Loo Pigeon native Android build (Kotlin/Compose, built 2026-07-22)",
+      "blurb": "Generate a native Android app end to end (idea or PRD to running APK) the way Loo Pigeon was built. Orchestrates brief, design system, Mobbin inspiration, brand assets, scaffold, build, and emulator screenshots through a shared app-manifest.json. Encodes the pins and gotchas that compile on the first try.",
+      "pairsWith": [
+        "silva-android-scaffold",
+        "silva-android-run",
+        "silva-mobbin",
+        "silva-android-design"
+      ]
+    },
+    {
+      "name": "silva-android-scaffold",
+      "category": "build",
+      "adaptedFrom": "Loo Pigeon skeleton (built 2026-07-22)",
+      "blurb": "Emit a buildable Compose project (MVVM, Hilt, Room, Navigation, MapLibre, WorkManager, Retrofit) from an app-manifest.json. Ships the exact version pins and config (KSP1, Square kotlinx converter, adaptive icon, JUnit5) that build green on the first assembleDebug.",
+      "pairsWith": [
+        "silva-android",
+        "silva-android-run",
+        "silva-android-design"
+      ]
+    },
+    {
+      "name": "silva-android-run",
+      "category": "build",
+      "adaptedFrom": "Loo Pigeon toolchain + emulator harness (built 2026-07-22)",
+      "blurb": "Bootstrap the Android toolchain if missing (local Temurin 21, SDK, emulator), boot an AVD headless, build the APK, install it, and screenshot every screen. Turns 'it compiles' into 'here is the app running'. Knows the JDK, KSP2, and MapLibre gotchas.",
+      "pairsWith": [
+        "silva-android-scaffold",
+        "silva-qa"
+      ],
+      "lastVerified": "2026-07-25",
+      "verifiedBy": "fired in a real session per Claude Code skillUsage telemetry (2 uses)"
+    },
+    {
+      "name": "silva-mobbin",
+      "category": "design",
+      "adaptedFrom": "Mobbin MCP wired into the Loo Pigeon design pass (2026-07-22)",
+      "blurb": "Pull real shipped-app UI references from Mobbin per screen and turn them into an actionable design-notes doc that maps each pattern to a named component. Inspiration becomes reviewable changes, not a mood board.",
+      "pairsWith": [
+        "silva-android-design",
+        "silva-frontendmaster"
+      ]
+    },
+    {
+      "name": "silva-android-design",
+      "category": "design",
+      "adaptedFrom": "Loo Pigeon design system + Higgsfield brand pass (2026-07-22)",
+      "blurb": "Generate a Compose design system (light and dark semantic tokens, a brand CompositionLocal, capped typography, reduced-motion) from a brand direction, plus branded launcher and screen art via Higgsfield (soul-id for a consistent mascot). Colour carries meaning, never colour alone.",
+      "pairsWith": [
+        "silva-mobbin",
+        "higgsfield-generate",
+        "higgsfield-soul-id"
+      ]
+    },
+    {
+      "name": "silva-skillsmith",
+      "category": "ops",
+      "adaptedFrom": "anthropics/skills (skill-creator) + mattpocock writing-great-skills + obra/superpowers (built 2026-07-28)",
+      "blurb": "Turn work you just finished into a registered, installable silva-skill, and keep the registry honest. Interrogates the work for the reusable technique (kills the idea if there is none), writes a trigger-rich SKILL.md, forges the runnable kit, upserts the registry.json entry (--entry-only registers an already-written skill without clobbering it), and lints the whole registry for house-rule and YAML-frontmatter violations that make skills silently uninstallable. The teeth for the skill-sync hard rule.",
+      "pairsWith": [
+        "silva-grill",
+        "silva-arch",
+        "silva-qa"
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "kit script executed end to end on this machine 2026-07-31, output reviewed"
+    },
+    {
+      "name": "silva-lean",
+      "category": "ops",
+      "adaptedFrom": "Caveman narration-stripping + Claude Code skillUsage telemetry (built 2026-07-31)",
+      "blurb": "Audit and cut what your agent setup costs in permanent context. Reads Claude Code's own skillUsage telemetry from ~/.claude.json to rank every installed skill by the tokens it costs EVERY session against the 1 percent skill-listing budget, and flags the ones that never fired, went stale, broke into dangling symlinks, or are installed in both scopes. Measured 4454 tokens (223 percent of budget) with 14 never-fired skills on first run. Carries the narration-stripping and delegation rules that keep a live session lean.",
+      "pairsWith": [
+        "silva-handoff",
+        "silva-skillsmith",
+        "silva-debug"
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "kit script executed end to end on this machine 2026-07-31, output reviewed"
+    },
+    {
+      "name": "silva-handoff",
+      "category": "ops",
+      "adaptedFrom": "the most-installed skill in the ecosystem, reskinned and wired to the LEARNINGS ratchet (built 2026-07-31)",
+      "blurb": "Write a durable handoff so the next session resumes a long build without re-deriving anything. /compact keeps what happened and drops WHY, which is exactly what the next session needs. Generates the mechanical half from live git state (branch, diff stat, untracked, stashes, verify command) and leaves TODO markers for the half only the session knows: why this approach, what was already ruled out, what is load-bearing but untested. --check fails while any TODO survives. Feeds docs/LEARNINGS.md.",
+      "pairsWith": [
+        "silva-lean",
+        "silva-tdd",
+        "silva-grill",
+        "silva-skillsmith"
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "kit script executed end to end on this machine 2026-07-31, output reviewed"
+    },
+    {
+      "name": "silva-cso",
+      "category": "test",
+      "adaptedFrom": "gstack /cso + Trail of Bits semgrep/CodeQL practice (built 2026-07-31)",
+      "blurb": "Security review covering both halves: what scanners find (gitleaks over git history, semgrep via uvx, npm audit, tracked-credential check) and what only reading finds (broken authorization, tenant bleed, IDOR, webhook replay, client-side price). Refuses to report a clean bill of health for a scanner that did not run, so a missing tool degrades the verdict to INCOMPLETE instead of PASS. Gated into silva-ship pre-flight.",
+      "pairsWith": [
+        "silva-ship",
+        "silva-payments",
+        "silva-storage",
+        "silva-tdd"
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "kit script executed end to end on this machine 2026-07-31, output reviewed"
+    },
+    {
+      "name": "silva-tdd",
+      "category": "test",
+      "adaptedFrom": "test-driven-development, the #1 skill on every curated essentials list (built 2026-07-31)",
+      "blurb": "Enforce RED-GREEN-REFACTOR while the code is written, not after. The gate is mechanical: it records the RED run and refuses GREEN unless a genuine failure was captured first, and it distinguishes a FAILING test from a BROKEN one (bad import, TS error, no test files) because an exit code of 1 is not a failing assertion. Catches the four ways a test passes without testing anything. Wires to the Vitest ratchet.",
+      "pairsWith": [
+        "silva-debug",
+        "silva-qa",
+        "silva-cso",
+        "silva-handoff"
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "kit script executed end to end on this machine 2026-07-31, output reviewed"
+    },
+    {
+      "name": "silva-debug",
+      "category": "test",
+      "adaptedFrom": "systematic-debugging, #2 on every curated essentials list (built 2026-07-31)",
+      "blurb": "Four-phase root-cause tracing (reproduce on demand, bisect, explain, fix at the right layer) instead of guessing and patching. The journal forces a --predicts field on every hypothesis so theories are falsifiable before the experiment, refuses a theory you already refuted (the hour-three mistake), rejects hedge words and bare categories as mechanisms, and will not close a session without both a mechanism and a regression test path.",
+      "pairsWith": [
+        "silva-tdd",
+        "silva-arch",
+        "silva-qa",
+        "silva-lean"
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "kit script executed end to end on this machine 2026-07-31, output reviewed"
     }
   ],
   "externalDeps": {

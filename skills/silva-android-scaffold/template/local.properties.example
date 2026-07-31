@@ -1,0 +1,13 @@
+# Copy this file to `local.properties` and fill in real values.
+# `local.properties` is git-ignored and must never be committed.
+
+# Android SDK location (usually written automatically by Android Studio)
+# sdk.dir=/Users/you/Library/Android/sdk
+
+# MapTiler key for MapLibre vector tiles + the custom porcelain style.
+# Get a free key at https://cloud.maptiler.com
+MAPTILER_KEY=
+
+# Supabase project (Postgres + PostGIS backend)
+SUPABASE_URL=https://YOUR-PROJECT.supabase.co
+SUPABASE_ANON_KEY=

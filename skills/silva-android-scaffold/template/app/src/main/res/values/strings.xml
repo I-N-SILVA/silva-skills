@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Loo Pigeon</string>
+
+    <string name="action_submit_spot">Add a spot</string>
+    <string name="empty_saved">No saved spots. Living dangerously.</string>
+</resources>

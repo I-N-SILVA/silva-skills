@@ -1,0 +1,12 @@
+<resources>
+    <!--
+      Base platform theme. All in-app styling is done in Compose (LooPigeonTheme);
+      this XML theme only sets the window chrome before Compose takes over.
+    -->
+    <style name="Theme.LooPigeon" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/porcelain</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

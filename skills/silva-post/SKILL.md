@@ -17,7 +17,7 @@ human would. You do not give up because an API returned 402.
 
 | Channel | Primary (headless, automatable) | Fallback (manual / browser) | Notes |
 |---|---|---|---|
-| **X / Twitter** | **Buffer** (`@iamnsilva` channel: `mcp__buffer__create_post` in-session, or `mission-control/scripts/lib/buffer.mjs` headless) | One CLI `x` Create Post, then **browser** on x.com | Buffer sidesteps the X API credit wall (its own connection). `@Plyaz_` has no Buffer channel (free plan caps at 3, already spent) — that account still needs One CLI/browser. |
+| **X / Twitter** | **Buffer** (`@iamnsilva` channel: `mcp__buffer__create_post` in-session, or `mission-control/scripts/lib/buffer.mjs` headless) | One CLI `x` Create Post, then **browser** on x.com | Buffer sidesteps the X API credit wall (its own connection). `@Plyaz_` has no Buffer channel (free plan caps at 3, already spent), that account still needs One CLI/browser. |
 | **LinkedIn** | **Buffer** (`ian-n-silva` personal or `PLYAZ` page channel) | Zapier `linkedin_create_share_update`, then browser on linkedin.com | Buffer covers both LinkedIn identities Ian actually posts from. |
 | **YouTube** | One CLI `youtube-data` (Insert Video / Comment) | browser / Creator Studio | Reads + writes work (generous quota, no credit wall). |
 | **Gmail / email** | One CLI `gmail` (draft) via the approval gate | native Gmail MCP in-session | Drafts staged, never auto-sent. See Mission Control `scripts/approvals.mjs`. |
@@ -36,7 +36,7 @@ the MIND Channel Posting Playbook.
 1. Identify the channel + the exact text (and which account/brand). If posting staged Mission Control
    drafts, read them from `~/mission-control/data/approvals.json` (pending items, `kind` = `x-post` /
    `send-draft` etc).
-2. **Try the primary API path** for that channel. For X/LinkedIn, that means Buffer first — check
+2. **Try the primary API path** for that channel. For X/LinkedIn, that means Buffer first, check
    `config/buffer-channels.json` for a mapping, then use `mcp__buffer__create_post` (in-session) or
    confirm `mission-control/scripts/post-queue-buffer.mjs` already handled it (headless, fires on
    Post Queue approve). For everything else, One CLI: search to knowledge to execute, never guess

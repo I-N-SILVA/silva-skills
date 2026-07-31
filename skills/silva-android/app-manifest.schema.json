@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "silva-android app manifest",
+  "description": "Shared contract every silva-android skill reads and writes. Lives at the project root as app-manifest.json. Each skill fills in its section, so the pipeline can resume from any point.",
+  "type": "object",
+  "required": ["app", "stack"],
+  "properties": {
+    "app": {
+      "type": "object",
+      "required": ["name", "packageId"],
+      "properties": {
+        "name": { "type": "string", "description": "Display name, e.g. Loo Pigeon" },
+        "packageId": { "type": "string", "description": "e.g. com.loopigeon.app" },
+        "tagline": { "type": "string" },
+        "voice": { "type": "string", "description": "Copy voice, e.g. playful, useful, concise" },
+        "personas": { "type": "array", "items": { "type": "string" } },
+        "screens": {
+          "type": "array",
+          "description": "Screen list. Drives scaffold packages and mobbin research.",
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": { "type": "string", "description": "e.g. map, detail, submit, saved, onboarding" },
+              "purpose": { "type": "string" },
+              "mobbinQuery": { "type": "string", "description": "Search term for silva-mobbin" }
+            }
+          }
+        }
+      }
+    },
+    "stack": {
+      "type": "object",
+      "description": "Locked decisions. Defaults match the Loo Pigeon reference build.",
+      "properties": {
+        "maps": { "type": "string", "enum": ["maplibre", "google"], "default": "maplibre" },
+        "tileProvider": { "type": "string", "default": "maptiler" },
+        "fontsUi": { "type": "string", "default": "Satoshi" },
+        "fontsData": { "type": "string", "default": "IBM Plex Mono" },
+        "backend": { "type": "string", "enum": ["supabase", "firebase", "none"], "default": "supabase" },
+        "moderation": { "type": "string", "enum": ["human-queue", "automated", "hybrid"], "default": "human-queue" },
+        "minSdk": { "type": "integer", "default": 26 },
+        "targetSdk": { "type": "integer", "default": 36 }
+      }
+    },
+    "design": {
+      "type": "object",
+      "description": "Filled by silva-android-design. Semantic tokens, not raw hex only.",
+      "properties": {
+        "palette": { "type": "object" },
+        "typographyCapSp": { "type": "integer", "default": 20 },
+        "notesDoc": { "type": "string", "description": "Path to docs/design-notes.md" }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "description": "Filled by the brand step (higgsfield-generate + soul-id).",
+      "properties": {
+        "logo": { "type": "string" },
+        "launcherForeground": { "type": "string" },
+        "mascotSoulId": { "type": "string", "description": "higgsfield soul id for character consistency" },
+        "illustrations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "build": {
+      "type": "object",
+      "description": "Filled by silva-android-run.",
+      "properties": {
+        "javaHome": { "type": "string" },
+        "androidHome": { "type": "string" },
+        "avdName": { "type": "string" },
+        "lastApk": { "type": "string" },
+        "lastVerifiedAt": { "type": "string" }
+      }
+    }
+  }
+}

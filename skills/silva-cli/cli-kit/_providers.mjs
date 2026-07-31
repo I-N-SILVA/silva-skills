@@ -38,7 +38,7 @@ export function runCodex(prompt, { timeoutSec = 180, cwd } = {}) {
   // Fast path for chat: --ignore-user-config skips loading all the plugins/hooks/marketplaces on every
   // call (auth still comes from CODEX_HOME, so the ChatGPT sub survives), --ephemeral skips session
   // files, low reasoning is plenty for chat. Cuts a reply from ~33s to ~4s. (Image gen keeps full config
-  // because it needs the imagegen skill — see viaCodex in gen-image.mjs.)
+  // because it needs the imagegen skill, see viaCodex in gen-image.mjs.)
   const args = ["exec", "--skip-git-repo-check", "--ephemeral", "--ignore-user-config", "-c", "model_reasoning_effort=low", "--output-last-message", out, prompt];
   try {
     runCli(findBin("codex"), args, { timeoutSec, cwd });

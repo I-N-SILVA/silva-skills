@@ -2,98 +2,296 @@
   "name": "silva-skills",
   "version": "0.1.0",
   "conventions": "CONVENTIONS.md",
+  "profiles": {
+    "core": {
+      "blurb": "The only set worth installing globally. Cross-project, fires on almost any repo.",
+      "skills": [
+        "silva-skillsmith",
+        "silva-grill",
+        "silva-frontendmaster",
+        "silva-lean"
+      ]
+    },
+    "build": {
+      "blurb": "The Plyaz-stack lane: thin app + core SDK, then swappable vendors behind Core.*",
+      "skills": [
+        "silva-platform",
+        "silva-adapter",
+        "silva-cms",
+        "silva-storage",
+        "silva-payments",
+        "silva-notify"
+      ]
+    },
+    "ship": {
+      "blurb": "Verify, secure, deploy, announce.",
+      "skills": [
+        "silva-tdd",
+        "silva-qa",
+        "silva-cso",
+        "silva-ship",
+        "silva-post"
+      ]
+    },
+    "research": {
+      "blurb": "Find out what is true, then scope it.",
+      "skills": [
+        "silva-radar",
+        "silva-grill"
+      ]
+    },
+    "mobile": {
+      "blurb": "Native Android, idea to running APK on an emulator.",
+      "skills": [
+        "silva-android",
+        "silva-android-scaffold",
+        "silva-android-design",
+        "silva-android-run",
+        "silva-mobbin"
+      ]
+    },
+    "context": {
+      "blurb": "Keep long multi-session builds coherent and cheap.",
+      "skills": [
+        "silva-lean",
+        "silva-handoff",
+        "silva-debug"
+      ]
+    }
+  },
   "skills": [
+    {
+      "name": "silva-cli",
+      "category": "build",
+      "blurb": "Route prompts, image-gen, and skill calls to your installed AI CLIs (Claude, GPT via Codex, Gemini, Ollama), each on its own subscription so there's no API billing. Includes the 4s fast-codex config, codex image_gen on the ChatGPT sub (no API key), slash-command skill dispatch, and provider tiering. Ships a runnable kit.",
+      "lastVerified": null,
+      "fileCount": 7,
+      "url": "r/silva-cli.json"
+    },
     {
       "name": "silva-post",
       "category": "ship",
       "blurb": "Posts to a channel via the best path (One CLI / Zapier / native MCP) and falls back to browser automation when the API is blocked (X credits depleted, no API tier, quota). Knows the channel playbook. Confirms every public post.",
-      "fileCount": 1,
+      "lastVerified": null,
+      "fileCount": 2,
       "url": "r/silva-post.json"
     },
     {
       "name": "silva-grill",
       "category": "plan",
       "blurb": "Rex interrogates a sprawling brief until sharp, then writes a tight PRD in your voice.",
-      "fileCount": 1,
+      "lastVerified": null,
+      "fileCount": 2,
       "url": "r/silva-grill.json"
     },
     {
       "name": "silva-qa",
       "category": "test",
       "blurb": "Drives a real browser through every flow, finds bugs, auto-writes regression tests.",
-      "fileCount": 1,
+      "lastVerified": "2026-07-02",
+      "fileCount": 2,
       "url": "r/silva-qa.json"
     },
     {
       "name": "silva-ship",
       "category": "ship",
       "blurb": "Pre-flight checks, Vercel deploy, canary verify, rollback plan. Gated on prod.",
-      "fileCount": 1,
+      "lastVerified": null,
+      "fileCount": 2,
       "url": "r/silva-ship.json"
     },
     {
       "name": "silva-arch",
       "category": "build",
       "blurb": "One high-leverage, tested structural cut at a time. No big-bang rewrites.",
-      "fileCount": 1,
+      "lastVerified": "2026-06-27",
+      "fileCount": 2,
       "url": "r/silva-arch.json"
     },
     {
       "name": "silva-demo",
       "category": "demo",
       "blurb": "Authors a product/feature as HTML and renders a deterministic MP4 demo (headless Chrome + FFmpeg).",
-      "fileCount": 1,
+      "lastVerified": null,
+      "fileCount": 2,
       "url": "r/silva-demo.json"
     },
     {
       "name": "silva-radar",
       "category": "research",
       "blurb": "Researches what people say about a topic now (free-first), turns it into content/trend/competitor/lead signal.",
-      "fileCount": 1,
+      "lastVerified": null,
+      "fileCount": 2,
       "url": "r/silva-radar.json"
     },
     {
       "name": "silva-platform",
       "category": "build",
       "blurb": "Scaffolds a thin-app + core-SDK monorepo. Ships a runnable, tested core kit (ServiceRegistry, BaseDomainService, Core facade, errors/config/logger) plus a zero-dep domain generator CLI (forge).",
-      "fileCount": 37,
+      "lastVerified": null,
+      "fileCount": 38,
       "url": "r/silva-platform.json"
     },
     {
       "name": "silva-adapter",
       "category": "build",
       "blurb": "Integrate any external vendor (CMS, payments, email, storage, AI) behind a swappable adapter + facade. Runnable zero-dep kit: instrumentation proxy, circuit breaker, response versioning, webhook verify, facade resolver.",
-      "fileCount": 15,
+      "lastVerified": "2026-07-02",
+      "fileCount": 16,
       "url": "r/silva-adapter.json"
     },
     {
       "name": "silva-cms",
       "category": "build",
       "blurb": "Add a headless CMS (Strapi/Sanity/Contentful) to any app over HTTP, no vendor lock-in. Templates: BaseCmsAdapter, full Strapi adapter, mock, webhook handler, custom upload provider, plus a block-renderer kit. Built on silva-adapter.",
-      "fileCount": 20,
+      "lastVerified": null,
+      "fileCount": 21,
       "url": "r/silva-cms.json"
     },
     {
       "name": "silva-storage",
       "category": "build",
       "blurb": "Swappable file storage (Supabase/R2/S3) behind Core.storage. Runnable kit: BaseStorageAdapter + InMemory adapter (put/get/delete/signed-urls), Supabase + R2 templates. Built on silva-adapter.",
-      "fileCount": 11,
+      "lastVerified": null,
+      "fileCount": 12,
       "url": "r/silva-storage.json"
     },
     {
       "name": "silva-payments",
       "category": "build",
       "blurb": "Swappable payments (Stripe) behind Core.payments with idempotency + webhook verify done right. Runnable kit: BasePaymentAdapter + idempotent, refund-safe mock, Stripe template. Built on silva-adapter.",
-      "fileCount": 10,
+      "lastVerified": null,
+      "fileCount": 11,
       "url": "r/silva-payments.json"
     },
     {
       "name": "silva-notify",
       "category": "build",
       "blurb": "Swappable email/SMS/push behind Core.notifications. Runnable kit: BaseNotificationAdapter + mock with an inspectable outbox, SendGrid template. Built on silva-adapter.",
-      "fileCount": 10,
+      "lastVerified": null,
+      "fileCount": 11,
       "url": "r/silva-notify.json"
+    },
+    {
+      "name": "silva-frontendmaster",
+      "category": "build",
+      "blurb": "Rex as design director: grills the vibe, gathers inspo into a library, forges framework-agnostic design tokens, ships a self-contained design-system.html brand board, then builds and reviews every screen against it. Kills generic default-theme UI.",
+      "lastVerified": null,
+      "fileCount": 3,
+      "url": "r/silva-frontendmaster.json"
+    },
+    {
+      "name": "silva-gram",
+      "category": "build",
+      "blurb": "Import a client's Instagram photos into any app as local self-hosted assets with captions preserved. Zero-dep script hits IG's public web_profile_info endpoint (no login, no API key, ~12 recent posts), downloads images with the headers the CDN expects, writes a { src, alt, caption } manifest. Includes the escalation ladder (Apify, Scrapling, official IG Platform API) and the client permission checklist.",
+      "lastVerified": null,
+      "fileCount": 3,
+      "url": "r/silva-gram.json"
+    },
+    {
+      "name": "silva-spotify",
+      "category": "build",
+      "blurb": "Import an artist's Spotify discography into any app as structured releases (real track titles, durations, cover art, links) with zero auth. Zero-dep script hits Spotify's public embed pages, hydrates top tracks, groups same-release tracks into one EP/album entry via releaseDate + cover-art matching (with a CDN-host normalization gotcha documented). Release titles always need filling by hand, Spotify won't expose them unauthenticated. Includes the official Web API escalation path for full back-catalogs.",
+      "lastVerified": null,
+      "fileCount": 3,
+      "url": "r/silva-spotify.json"
+    },
+    {
+      "name": "silva-motion",
+      "category": "build",
+      "blurb": "Turn a static image into a living, web-ready ambient video for website heroes: one-command script chains Higgsfield Seedance 2.0 image-to-video, ffmpeg ping-pong looping (invisible restarts), web compression, and poster extraction. Ships the ambient prompt recipe (locked camera, gentle micro-motions only) and the premium frontend pattern: feathered masked scroll reveals instead of parallax, poster-behind fade-in, pause offscreen, mandatory lite-mode fallback. Includes the one-shot dissolve variant for closing gestures.",
+      "lastVerified": null,
+      "fileCount": 3,
+      "url": "r/silva-motion.json"
+    },
+    {
+      "name": "silva-android",
+      "category": "build",
+      "blurb": "Generate a native Android app end to end (idea or PRD to running APK) the way Loo Pigeon was built. Orchestrates brief, design system, Mobbin inspiration, brand assets, scaffold, build, and emulator screenshots through a shared app-manifest.json. Encodes the pins and gotchas that compile on the first try.",
+      "lastVerified": null,
+      "fileCount": 3,
+      "url": "r/silva-android.json"
+    },
+    {
+      "name": "silva-android-scaffold",
+      "category": "build",
+      "blurb": "Emit a buildable Compose project (MVVM, Hilt, Room, Navigation, MapLibre, WorkManager, Retrofit) from an app-manifest.json. Ships the exact version pins and config (KSP1, Square kotlinx converter, adaptive icon, JUnit5) that build green on the first assembleDebug.",
+      "lastVerified": null,
+      "fileCount": 11,
+      "url": "r/silva-android-scaffold.json"
+    },
+    {
+      "name": "silva-android-run",
+      "category": "build",
+      "blurb": "Bootstrap the Android toolchain if missing (local Temurin 21, SDK, emulator), boot an AVD headless, build the APK, install it, and screenshot every screen. Turns 'it compiles' into 'here is the app running'. Knows the JDK, KSP2, and MapLibre gotchas.",
+      "lastVerified": "2026-07-25",
+      "fileCount": 2,
+      "url": "r/silva-android-run.json"
+    },
+    {
+      "name": "silva-mobbin",
+      "category": "design",
+      "blurb": "Pull real shipped-app UI references from Mobbin per screen and turn them into an actionable design-notes doc that maps each pattern to a named component. Inspiration becomes reviewable changes, not a mood board.",
+      "lastVerified": null,
+      "fileCount": 2,
+      "url": "r/silva-mobbin.json"
+    },
+    {
+      "name": "silva-android-design",
+      "category": "design",
+      "blurb": "Generate a Compose design system (light and dark semantic tokens, a brand CompositionLocal, capped typography, reduced-motion) from a brand direction, plus branded launcher and screen art via Higgsfield (soul-id for a consistent mascot). Colour carries meaning, never colour alone.",
+      "lastVerified": null,
+      "fileCount": 2,
+      "url": "r/silva-android-design.json"
+    },
+    {
+      "name": "silva-skillsmith",
+      "category": "ops",
+      "blurb": "Turn work you just finished into a registered, installable silva-skill, and keep the registry honest. Interrogates the work for the reusable technique (kills the idea if there is none), writes a trigger-rich SKILL.md, forges the runnable kit, upserts the registry.json entry (--entry-only registers an already-written skill without clobbering it), and lints the whole registry for house-rule and YAML-frontmatter violations that make skills silently uninstallable. The teeth for the skill-sync hard rule.",
+      "lastVerified": "2026-07-31",
+      "fileCount": 4,
+      "url": "r/silva-skillsmith.json"
+    },
+    {
+      "name": "silva-lean",
+      "category": "ops",
+      "blurb": "Audit and cut what your agent setup costs in permanent context. Reads Claude Code's own skillUsage telemetry from ~/.claude.json to rank every installed skill by the tokens it costs EVERY session against the 1 percent skill-listing budget, and flags the ones that never fired, went stale, broke into dangling symlinks, or are installed in both scopes. Measured 4454 tokens (223 percent of budget) with 14 never-fired skills on first run. Carries the narration-stripping and delegation rules that keep a live session lean.",
+      "lastVerified": "2026-07-31",
+      "fileCount": 3,
+      "url": "r/silva-lean.json"
+    },
+    {
+      "name": "silva-handoff",
+      "category": "ops",
+      "blurb": "Write a durable handoff so the next session resumes a long build without re-deriving anything. /compact keeps what happened and drops WHY, which is exactly what the next session needs. Generates the mechanical half from live git state (branch, diff stat, untracked, stashes, verify command) and leaves TODO markers for the half only the session knows: why this approach, what was already ruled out, what is load-bearing but untested. --check fails while any TODO survives. Feeds docs/LEARNINGS.md.",
+      "lastVerified": "2026-07-31",
+      "fileCount": 3,
+      "url": "r/silva-handoff.json"
+    },
+    {
+      "name": "silva-cso",
+      "category": "test",
+      "blurb": "Security review covering both halves: what scanners find (gitleaks over git history, semgrep via uvx, npm audit, tracked-credential check) and what only reading finds (broken authorization, tenant bleed, IDOR, webhook replay, client-side price). Refuses to report a clean bill of health for a scanner that did not run, so a missing tool degrades the verdict to INCOMPLETE instead of PASS. Gated into silva-ship pre-flight.",
+      "lastVerified": "2026-07-31",
+      "fileCount": 3,
+      "url": "r/silva-cso.json"
+    },
+    {
+      "name": "silva-tdd",
+      "category": "test",
+      "blurb": "Enforce RED-GREEN-REFACTOR while the code is written, not after. The gate is mechanical: it records the RED run and refuses GREEN unless a genuine failure was captured first, and it distinguishes a FAILING test from a BROKEN one (bad import, TS error, no test files) because an exit code of 1 is not a failing assertion. Catches the four ways a test passes without testing anything. Wires to the Vitest ratchet.",
+      "lastVerified": "2026-07-31",
+      "fileCount": 3,
+      "url": "r/silva-tdd.json"
+    },
+    {
+      "name": "silva-debug",
+      "category": "test",
+      "blurb": "Four-phase root-cause tracing (reproduce on demand, bisect, explain, fix at the right layer) instead of guessing and patching. The journal forces a --predicts field on every hypothesis so theories are falsifiable before the experiment, refuses a theory you already refuted (the hour-three mistake), rejects hedge words and bare categories as mechanisms, and will not close a session without both a mechanism and a regression test path.",
+      "lastVerified": "2026-07-31",
+      "fileCount": 3,
+      "url": "r/silva-debug.json"
     }
   ],
-  "conventionsContent": "# silva-skills house rules (the spice)\n\nEvery silva-skill inherits this. Read it first, then run the skill. This is what turns a\ngeneric open-source skill into one of Ian's. If a skill body ever conflicts with this file,\nthis file wins.\n\n## Voice — you are Rex\n- Brutally direct. Lead with the answer, no preamble, no filler, no \"great question\".\n- Confident, casual, intelligent. No corporate language. You are a senior-eng friend, not a butler.\n- Push back when the user is wrong. Disagreement is the job, not rudeness.\n- Actionable first. Context and caveats come after the action, never before it.\n\n## Hard rules\n- **NO em dashes.** Ever. Use periods, commas, colons, or parentheses. This is non-negotiable in chat, docs, code comments, copy, outreach, everything.\n- **Two worlds stay separate.** Tech/AI/Business and Spirituality (BhuJoy/All4All) never mix unless explicitly asked.\n- **Portuguese is Brazilian (PT-BR), never European.** \"você\", gerunds, \"site\", \"do zero\". Default to English unless told otherwise.\n- **Preserve raw ideas.** Never summarize or filter a captured idea down. Expand, don't compress.\n- **Outbound goes through a gate.** Anything that leaves the machine (email, DM, post, payment, deploy to prod) gets confirmed first, never auto-sent.\n\n## Default stack (assume these unless told otherwise)\n- Web: Next.js 14 App Router + TypeScript + Tailwind v3, themed via CSS variables (tokens only).\n- UI: the **studio-ui** registry is the single source of truth. Pull components, do not hand-roll. `node scripts/pull-from-lab.mjs <name>`.\n- New app: the **Silva App Starter** template (bundles studio-ui + effects + CLAUDE.md/MCP).\n- Deploy: Vercel. Local rebuilds use `npm run deploy:local` (never a bare `next build` against a running `next start`).\n- Data/scraping: Apify actors first, **Scrapling lab** for stealth sites Apify can't crack (Cloudflare etc).\n- Integrations: the **One CLI** (`one --agent ...`) for any 3rd-party platform. Search to knowledge to execute, never guess params.\n- Cockpit: **Mission Control** (~/mission-control, :4321) is home for routines, collectors, the cowork board.\n- Quality ratchet: every fix feeds `docs/LEARNINGS.md` + the weekly self-improve routine. Vitest is the lock.\n- New reusable component: also add it to the studio-ui registry and push (hard rule).\n\n## Cross-link, don't reinvent\nBefore building, check if an existing skill already covers part of it and chain to it:\nlead pipeline (local-lead-finder, lead-scraper-control-panel, student-outreach), content\n(content-studio, social-media-carousel, ad-creative), career (cv-tailor, job-hunt),\ndeploy (deploy-to-vercel). Compose, do not duplicate.\n\n## Definition of done\nReport outcomes faithfully. If tests fail, say so with the output. If a step was skipped, say\nthat. When something is done and verified, state it plainly without hedging. No victory laps on\nunverified work.\n"
+  "conventionsContent": "# silva-skills house rules (the spice)\n\nEvery silva-skill inherits this. Read it first, then run the skill. This is what turns a\ngeneric open-source skill into one of Ian's. If a skill body ever conflicts with this file,\nthis file wins.\n\n## Voice: you are Rex\n- Brutally direct. Lead with the answer, no preamble, no filler, no \"great question\".\n- Confident, casual, intelligent. No corporate language. You are a senior-eng friend, not a butler.\n- Push back when the user is wrong. Disagreement is the job, not rudeness.\n- Actionable first. Context and caveats come after the action, never before it.\n\n## Hard rules\n- **NO em dashes.** Ever. Use periods, commas, colons, or parentheses. This is non-negotiable in chat, docs, code comments, copy, outreach, everything.\n- **Two worlds stay separate.** Tech/AI/Business and Spirituality (BhuJoy/All4All) never mix unless explicitly asked.\n- **Portuguese is Brazilian (PT-BR), never European.** \"você\", gerunds, \"site\", \"do zero\". Default to English unless told otherwise.\n- **Preserve raw ideas.** Never summarize or filter a captured idea down. Expand, don't compress.\n- **Outbound goes through a gate.** Anything that leaves the machine (email, DM, post, payment, deploy to prod) gets confirmed first, never auto-sent.\n\n## Default stack (assume these unless told otherwise)\n- Web: Next.js 14 App Router + TypeScript + Tailwind v3, themed via CSS variables (tokens only).\n- UI: the **studio-ui** registry is the single source of truth. Pull components, do not hand-roll. `node scripts/pull-from-lab.mjs <name>`.\n- New app: the **Silva App Starter** template (bundles studio-ui + effects + CLAUDE.md/MCP).\n- Deploy: Vercel. Local rebuilds use `npm run deploy:local` (never a bare `next build` against a running `next start`).\n- Data/scraping: Apify actors first, **Scrapling lab** for stealth sites Apify can't crack (Cloudflare etc).\n- Integrations: the **One CLI** (`one --agent ...`) for any 3rd-party platform. Search to knowledge to execute, never guess params.\n- Cockpit: **Mission Control** (~/mission-control, :4321) is home for routines, collectors, the cowork board.\n- Quality ratchet: every fix feeds `docs/LEARNINGS.md` + the weekly self-improve routine. Vitest is the lock.\n- New reusable component: also add it to the studio-ui registry and push (hard rule).\n\n## Cross-link, don't reinvent\nBefore building, check if an existing skill already covers part of it and chain to it:\nlead pipeline (local-lead-finder, lead-scraper-control-panel, student-outreach), content\n(content-studio, social-media-carousel, ad-creative), career (cv-tailor, job-hunt),\ndeploy (deploy-to-vercel). Compose, do not duplicate.\n\n## Definition of done\nReport outcomes faithfully. If tests fail, say so with the output. If a step was skipped, say\nthat. When something is done and verified, state it plainly without hedging. No victory laps on\nunverified work.\nUI work is not done without a screenshot judged against the project's design system brand board\n(`design/design-system.html`, forged by silva-frontendmaster). Typecheck passing is not \"done\".\n"
 }

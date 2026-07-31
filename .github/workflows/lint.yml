@@ -1,0 +1,43 @@
+name: lint
+
+# The skill-sync hard rule says every skill on disk is registered in registry.json. A rule with
+# no test is a preference, so this is the test. lint-skill.mjs exits non-zero on registry drift
+# (either direction), invalid YAML frontmatter, em dashes used as punctuation, a description with
+# no trigger phrases, and any kit script that does not parse.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Lint every skill against the house rules
+        run: node skills/silva-skillsmith/scripts/lint-skill.mjs --all
+
+      # Independent of the hand-rolled frontmatter reader above: parse every SKILL.md with the
+      # same real YAML parser the `skills` CLI uses. This is the check that would have caught
+      # silva-cms and silva-motion being silently skipped by `npx skills add`.
+      - name: Verify frontmatter parses under a real YAML parser
+        run: |
+          npm install --no-save --silent yaml
+          node scripts/check-frontmatter.mjs
+
+      # Without these copies, `npx skills add` ships a skill whose first line points at a
+      # CONVENTIONS.md that is not there, silently dropping the house rules.
+      - name: Verify CONVENTIONS.md travels with every skill
+        run: node scripts/sync-conventions.mjs --check
+
+      - name: Verify the hosted r/ endpoint is in sync
+        run: |
+          node scripts/build-registry-json.mjs
+          git diff --exit-code -- r/ || {
+            echo "::error::r/ is stale. Run: node scripts/build-registry-json.mjs"
+            exit 1
+          }

@@ -3,7 +3,7 @@
  * silva-spotify: import an artist's discography for a portfolio/app.
  *
  * Zero dependencies. Fetches Spotify's public embed pages (the same JSON
- * that powers the embeddable player iframe) — no login, no API key, no
+ * that powers the embeddable player iframe), no login, no API key, no
  * Spotify Developer app needed. Pulls the artist's top-tracks list, hydrates
  * each track for exact title/duration/release-date/cover art, and groups
  * tracks that share a release date + cover image into one "release" (an
@@ -17,24 +17,24 @@
  *   https://open.spotify.com/artist/6rTRxs0R8AoTXKA8uEYuzY
  *                                     ^^^^^^^^^^^^^^^^^^^^ this
  *
- * Output: spotify-releases.json — cover art URLs point at i.scdn.co, which
+ * Output: spotify-releases.json, cover art URLs point at i.scdn.co, which
  * is Spotify's stable canonical image host (safe to hotlink directly, unlike
- * signed/expiring CDN links from some other platforms — no download step
+ * signed/expiring CDN links from some other platforms, no download step
  * needed).
  *
  * Spotify does not expose an unauthenticated release/album TITLE to this
  * endpoint (only the artist name). Every release comes back with
- * `title: null` — fill it by hand before shipping.
+ * `title: null`, fill it by hand before shipping.
  *
  * Caveat: "top tracks" is Spotify's own ranking, capped at 10, and may not
  * be literally every release. For a full discography (all albums, deep
  * catalogs, back-catalog reissues) use the official Spotify Web API with a
- * free Developer app (client-credentials flow, no user login) instead —
+ * free Developer app (client-credentials flow, no user login) instead,
  * see SKILL.md.
  *
  * Preview audio: each track embed also carries a 30-second preview MP3
  * (p.scdn.co/mp3-preview/...). Unlike cover art, these are NOT guaranteed
- * stable — self-host them, same rule as silva-gram's Instagram images.
+ * stable, self-host them, same rule as silva-gram's Instagram images.
  * By default this script downloads them to --previewDir (default
  * ./audio-previews) and records a `previewSrc` (local path) on each track.
  * Pass --no-previews to skip (cover-art-and-links-only, faster).
@@ -85,7 +85,7 @@ async function fetchEntity(kind, id) {
 async function main() {
   console.log(`Fetching artist ${artistId} ...`);
   const artist = await fetchEntity("artist", artistId);
-  console.log(`Artist: ${artist.name} — ${artist.trackList.length} top tracks`);
+  console.log(`Artist: ${artist.name}, ${artist.trackList.length} top tracks`);
 
   if (downloadPreviews) await mkdir(previewDir, { recursive: true });
 
@@ -138,10 +138,10 @@ async function main() {
     .sort((a, b) => (b[0].releaseDate ?? "").localeCompare(a[0].releaseDate ?? ""))
     .map((group, i) => ({
       id: `release-${i + 1}`,
-      title: null, // Spotify doesn't expose this to unauthenticated clients — fill by hand
+      title: null, // Spotify doesn't expose this to unauthenticated clients, fill by hand
       type: group.length > 1 ? "EP or Album" : "Single",
       year: group[0].releaseDate?.slice(0, 4) ?? "",
-      // Normalize to i.scdn.co — Spotify's canonical stable image host.
+      // Normalize to i.scdn.co, Spotify's canonical stable image host.
       coverSrc: group[0].cover.replace(
         /^https?:\/\/[^/]+/,
         "https://i.scdn.co"
@@ -162,7 +162,7 @@ async function main() {
 
   console.log(`\nFound ${releases.length} release(s):`);
   releases.forEach((r) =>
-    console.log(`  ${r.year} · ${r.type} · ${r.tracks.length} tracks — TITLE NEEDED`)
+    console.log(`  ${r.year} · ${r.type} · ${r.tracks.length} tracks, TITLE NEEDED`)
   );
   console.log("\nWritten: spotify-releases.json");
   if (downloadPreviews) {

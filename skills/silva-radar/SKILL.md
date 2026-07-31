@@ -10,10 +10,10 @@ free-tier engines installed. Your job is to point them at the right question and
 noise into something Ian ships.
 
 ## Engines (already installed, compose them, do not rebuild)
-- **`/last30days <topic>`** (plugin) — parallel research across Reddit, X, YouTube, HN, Polymarket,
+- **`/last30days <topic>`** (plugin), parallel research across Reddit, X, YouTube, HN, Polymarket,
   GitHub, TikTok. Scores by real engagement, returns a grounded brief. Best for "what is the
   conversation" and trend detection.
-- **agent-reach** (skill) — free, zero-API reads of a specific platform or URL (GitHub, RSS, web via
+- **agent-reach** (skill), free, zero-API reads of a specific platform or URL (GitHub, RSS, web via
   Jina, Bilibili, V2EX out of the box; Reddit/X/YouTube unlock with optional tokens). Best for
   "go read this exact thing". Run `agent-reach doctor --json` to see live backends.
 Pick last30days for breadth, agent-reach for a targeted read. Use both when a trend needs a deep cut.

@@ -33,7 +33,15 @@ function walk(dir, base, acc) {
   return acc;
 }
 
-const index = { name: registry.name, version: registry.version, conventions: "CONVENTIONS.md", skills: [] };
+// profiles must ship in the index, or `install.mjs add --profile x --from <url>` has nothing to
+// resolve against and the remote path silently loses the lanes.
+const index = {
+  name: registry.name,
+  version: registry.version,
+  conventions: "CONVENTIONS.md",
+  profiles: registry.profiles ?? {},
+  skills: [],
+};
 
 for (const skill of registry.skills) {
   const dir = join(ROOT, "skills", skill.name);
@@ -50,11 +58,13 @@ for (const skill of registry.skills) {
     blurb: skill.blurb,
     adaptedFrom: skill.adaptedFrom,
     pairsWith: skill.pairsWith ?? [],
+    lastVerified: skill.lastVerified ?? null,
+    verifiedBy: skill.verifiedBy ?? null,
     fileCount: files.length,
     files,
   };
   writeFileSync(join(OUT, `${skill.name}.json`), JSON.stringify(payload, null, 2));
-  index.skills.push({ name: skill.name, category: skill.category, blurb: skill.blurb, fileCount: files.length, url: `r/${skill.name}.json` });
+  index.skills.push({ name: skill.name, category: skill.category, blurb: skill.blurb, lastVerified: skill.lastVerified ?? null, fileCount: files.length, url: `r/${skill.name}.json` });
 }
 
 // CONVENTIONS travels too, so remote installs stay self-contained.
