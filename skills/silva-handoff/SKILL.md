@@ -72,6 +72,31 @@ able to continue.
 Explicitly not in a handoff: a narrative of the session, a file-by-file changelog (that is what
 `git log` is for), or anything the code already says.
 
+## Two handoffs, two lifetimes
+
+There are two places a handoff can live, and putting the wrong thing in each is how both stop
+being useful.
+
+| | `docs/HANDOFF.md` (this skill) | `MIND/00-Meta/Session-Handover.md` |
+|---|---|---|
+| Scope | one repo, one build in flight | everything Ian is working on |
+| Lifetime | expires when the build lands | permanent running log |
+| Read by | whoever picks up this repo | **every session, automatically** |
+
+The vault log is injected into every new session by a SessionStart hook
+(`~/.claude/hooks/session-handover`), which prints only the latest block so it stays cheap.
+Append to it at the end of a meaningful session:
+
+```bash
+node ~/Documents/MIND/00-Meta/scripts/handover.mjs add --title "<what changed>" --body-file <file>
+node ~/Documents/MIND/00-Meta/scripts/handover.mjs latest --n 3    # more history
+node ~/Documents/MIND/00-Meta/scripts/handover.mjs archive --keep 12
+```
+
+That file grew to ~15k tokens before it was bounded, which is why nobody read it despite a rule
+saying they must. Keep entries dense and archive the tail. A handover nobody can afford to read
+is not a handover.
+
 ## Wire it to the ratchet
 
 A handoff that only serves the next session is worth one use. A lesson written to
