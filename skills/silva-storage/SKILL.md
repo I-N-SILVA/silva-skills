@@ -41,3 +41,39 @@ templates/
 - `STORAGE_PROVIDER=memory` in tests, so CI never needs a bucket.
 
 Pairs with **silva-adapter** (the resilience/facade kit) and **silva-cms** (the upload provider).
+
+## Gotchas
+
+1. **A "private" bucket with a public URL pattern is not private.** Supabase and S3 will happily
+   serve an object if the bucket policy allows it, whatever your code thinks. Verify by fetching
+   the raw URL in a logged-out browser, not by reading the config.
+2. **Signed URL TTL is a leak window.** A 7-day URL pasted into a Slack message is a 7-day public
+   file. Minutes for anything sensitive, and never log the signed URL itself.
+3. **Trust the sniffed content type, not the extension.** A `.png` that is actually HTML becomes
+   stored XSS the moment it is served from your domain. Constrain the allowed types on upload and
+   serve user content from a separate origin where you can.
+4. **The tenant prefix must be derived server-side.** If the client sends `path`, someone will
+   send `../other-tenant/`. Build the key from the session, never from the request body.
+5. **Filename collisions silently overwrite.** Two users uploading `invoice.pdf` is not a rare
+   case. Key on a generated id, keep the original name as metadata.
+6. **Images carry EXIF, including GPS.** Client photos from `silva-gram` and phone uploads embed
+   location. Strip it before serving, or you are publishing where someone lives.
+7. **Deleting the row does not delete the object.** Orphaned blobs keep costing money and keep
+   being reachable by URL. Delete through `Core.storage`, in the same transaction path.
+
+## The ladder
+
+1. `InMemoryStorageAdapter` for tests and local. `STORAGE_PROVIDER=memory` means CI never needs
+   a bucket.
+2. Supabase Storage for anything already on Supabase. Simplest path, signed URLs built in.
+3. Cloudflare R2 when egress cost starts mattering (no egress fees), same S3 API shape.
+4. S3 plus CloudFront when you need real CDN control, multipart above 5GB, or lifecycle rules.
+5. Direct-to-storage presigned uploads when files get large enough that proxying through your
+   API is the bottleneck. Adds CORS config and a confirm step, so do not reach for it early.
+
+## Done looks like
+
+- `cd storage-kit && npx tsx --test test/*.test.ts` green (5/5).
+- No vendor SDK imported anywhere in app code. Grep for it to be sure.
+- A private object fetched by raw URL while logged out returns 403, verified in a browser.
+- Tenant prefixes derived from the session, never the request.

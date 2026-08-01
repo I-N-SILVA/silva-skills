@@ -8,8 +8,8 @@
     "silva-cms",
     "compound-engineering plan"
   ],
-  "lastVerified": null,
-  "verifiedBy": null,
+  "lastVerified": "2026-08-01",
+  "verifiedBy": "platform-kit 8/8 + forge CLI suite green via tsx --test",
   "fileCount": 38,
   "files": [
     {

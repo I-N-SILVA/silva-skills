@@ -36,3 +36,42 @@ hyperframes is a TS/JS CLI + engine (Puppeteer-driven Chrome + FFmpeg, Apache 2.
 The MP4 path, its dimensions/length, and where it is destined (LinkedIn, the PLYAZ room, a landing page).
 Outbound posting goes through the approval gate, never auto-posted. Hand to silva-ship if the demo ships
 as part of a release.
+
+## Gotchas
+
+1. **Deterministic means no wall clock and no randomness.** `Date.now()`, `Math.random()` and
+   anything driven by real elapsed time make the render differ every pass, which throws away the
+   entire reason to use a frame renderer. Seed everything, drive animation off the frame number.
+2. **Web fonts must be loaded before frame zero.** Headless Chrome will happily render frame 1 in
+   a fallback face and frame 30 in the real one. Await `document.fonts.ready`, or embed the font
+   as a data URI.
+3. **A composition that looks right in the preview can still tear on render.** Preview runs at
+   your monitor's refresh rate; the renderer steps frames. Anything relying on transition timing
+   rather than explicit keyframes drifts.
+4. **Recording at the wrong pixel ratio is the most common re-render.** Decide the output
+   dimensions before you compose, not after. 1920x1080 for landscape, 1080x1920 for vertical
+   cuts, and they are different compositions, not the same one cropped.
+5. **FFmpeg missing is the usual first failure**, and the error is opaque. `ffmpeg -version`
+   before you blame the composition.
+6. **Long renders are cheap to restart and expensive to babysit.** Render a 3-second slice first
+   to check the look, then commit to the full pass.
+
+## The ladder
+
+1. `demo-screenshots-to-gif` when a GIF of the real thing will do. Fastest path, no composition.
+2. `demo-feature-video` / `demo-living` for a quick capture of a running app.
+3. hyperframes (this skill) when the demo needs composition, captions, transitions, or must be
+   re-renderable in CI.
+4. `silva-motion` when the asset is an ambient loop for a website hero rather than a walkthrough.
+   Different job, different tool.
+5. A real edit in a real NLE when the piece is a launch film. Do not fight a frame renderer for
+   something that wants a timeline.
+
+## Done looks like
+
+- The MP4 path, its dimensions and length, stated.
+- Where it is destined (LinkedIn, the PLYAZ room, a landing page).
+- Re-rendering the same composition produces an identical file. If it does not, something
+  non-deterministic is still in there.
+- Brand-correct per the matrix, no worlds mixed, no em dashes on screen.
+- Posting is outbound and goes through the approval gate. Never auto-posted.

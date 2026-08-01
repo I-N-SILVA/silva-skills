@@ -3,6 +3,8 @@ import { PixiCompositor } from "./compositor/PixiCompositor";
 import { native } from "./native/client";
 import { useLookStore } from "./stores/lookStore";
 import { useTransportStore } from "./stores/transportStore";
+import { useMediaCapture } from "./hooks/useMediaCapture";
+import { useLiveDirector } from "./director/useLiveDirector";
 
 /**
  * Editor shell, canvas-first per the design system: the scene preview owns the
@@ -17,12 +19,42 @@ export function App() {
 	const transport = useTransportStore();
 	const [platform, setPlatform] = useState<string>("…");
 
+	const { webcamStream, screenStream } = useMediaCapture(transport.webcamEnabled);
+	const { feed } = useLiveDirector(transport.mode !== "idle");
+
 	useEffect(() => {
 		native.system
 			.ping()
 			.then((r) => setPlatform(r.platform))
 			.catch(() => setPlatform("browser-dev"));
 	}, []);
+
+	useEffect(() => {
+		if (transport.mode === "idle") return;
+		const handleKeyDown = (e: KeyboardEvent) => {
+			if (e.key === "Control" || e.key === "Meta" || e.key === "Alt" || e.key === "Shift") return;
+			const relativeT = transport.startedAt ? Date.now() - transport.startedAt : 0;
+			feed({ kind: "key", t: relativeT, target: "text-field" });
+		};
+		window.addEventListener("keydown", handleKeyDown);
+		return () => window.removeEventListener("keydown", handleKeyDown);
+	}, [transport.mode, transport.startedAt, feed]);
+
+	const handleCanvasClick = (e: React.MouseEvent<HTMLDivElement>) => {
+		if (transport.mode === "idle") return;
+		const rect = e.currentTarget.getBoundingClientRect();
+		const x = (e.clientX - rect.left) / rect.width;
+		const y = (e.clientY - rect.top) / rect.height;
+		const relativeT = transport.startedAt ? Date.now() - transport.startedAt : 0;
+		feed({
+			kind: "click",
+			t: relativeT,
+			x,
+			y,
+			button: "left",
+			target: "text-field",
+		});
+	};
 
 	const recording = transport.mode === "recording";
 	const live = transport.mode === "live";
@@ -49,8 +81,8 @@ export function App() {
 			</header>
 
 			<main className="stage">
-				<div className="stage-canvas">
-					<PixiCompositor />
+				<div className="stage-canvas" onClick={handleCanvasClick}>
+					<PixiCompositor webcamStream={webcamStream} screenStream={screenStream} />
 				</div>
 			</main>
 

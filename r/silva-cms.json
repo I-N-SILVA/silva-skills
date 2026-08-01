@@ -8,8 +8,8 @@
     "silva-platform",
     "studio-ui"
   ],
-  "lastVerified": null,
-  "verifiedBy": null,
+  "lastVerified": "2026-08-01",
+  "verifiedBy": "block-renderer 7/7 green via tsx --test",
   "fileCount": 21,
   "files": [
     {

@@ -105,7 +105,7 @@
       "category": "build",
       "blurb": "One high-leverage, tested structural cut at a time. No big-bang rewrites.",
       "lastVerified": "2026-06-27",
-      "fileCount": 2,
+      "fileCount": 3,
       "url": "r/silva-arch.json"
     },
     {
@@ -128,7 +128,7 @@
       "name": "silva-platform",
       "category": "build",
       "blurb": "Scaffolds a thin-app + core-SDK monorepo. Ships a runnable, tested core kit (ServiceRegistry, BaseDomainService, Core facade, errors/config/logger) plus a zero-dep domain generator CLI (forge).",
-      "lastVerified": null,
+      "lastVerified": "2026-08-01",
       "fileCount": 38,
       "url": "r/silva-platform.json"
     },
@@ -136,7 +136,7 @@
       "name": "silva-adapter",
       "category": "build",
       "blurb": "Integrate any external vendor (CMS, payments, email, storage, AI) behind a swappable adapter + facade. Runnable zero-dep kit: instrumentation proxy, circuit breaker, response versioning, webhook verify, facade resolver.",
-      "lastVerified": "2026-07-02",
+      "lastVerified": "2026-08-01",
       "fileCount": 16,
       "url": "r/silva-adapter.json"
     },
@@ -144,7 +144,7 @@
       "name": "silva-cms",
       "category": "build",
       "blurb": "Add a headless CMS (Strapi/Sanity/Contentful) to any app over HTTP, no vendor lock-in. Templates: BaseCmsAdapter, full Strapi adapter, mock, webhook handler, custom upload provider, plus a block-renderer kit. Built on silva-adapter.",
-      "lastVerified": null,
+      "lastVerified": "2026-08-01",
       "fileCount": 21,
       "url": "r/silva-cms.json"
     },
@@ -152,7 +152,7 @@
       "name": "silva-storage",
       "category": "build",
       "blurb": "Swappable file storage (Supabase/R2/S3) behind Core.storage. Runnable kit: BaseStorageAdapter + InMemory adapter (put/get/delete/signed-urls), Supabase + R2 templates. Built on silva-adapter.",
-      "lastVerified": null,
+      "lastVerified": "2026-08-01",
       "fileCount": 12,
       "url": "r/silva-storage.json"
     },
@@ -160,7 +160,7 @@
       "name": "silva-payments",
       "category": "build",
       "blurb": "Swappable payments (Stripe) behind Core.payments with idempotency + webhook verify done right. Runnable kit: BasePaymentAdapter + idempotent, refund-safe mock, Stripe template. Built on silva-adapter.",
-      "lastVerified": null,
+      "lastVerified": "2026-08-01",
       "fileCount": 11,
       "url": "r/silva-payments.json"
     },
@@ -168,7 +168,7 @@
       "name": "silva-notify",
       "category": "build",
       "blurb": "Swappable email/SMS/push behind Core.notifications. Runnable kit: BaseNotificationAdapter + mock with an inspectable outbox, SendGrid template. Built on silva-adapter.",
-      "lastVerified": null,
+      "lastVerified": "2026-08-01",
       "fileCount": 11,
       "url": "r/silva-notify.json"
     },

@@ -258,3 +258,69 @@ specific vendor's messy API. One adapter per vendor. Swap the adapter, swap the 
 
 **Where does my real code go?** Inside a domain service (made by `forge feature`). That is the
 one place you write the actual rules of your product.
+
+---
+
+## The rest of the registry (the other 23, one line each)
+
+This guide is about the Plyaz-stack build skills. The registry has more. Grouped by what you
+are actually trying to do, in plain English.
+
+### I have an idea and I need to think straight
+| Skill | In one line |
+|---|---|
+| `silva-grill` | Interrogates a half-formed idea until it is sharp, then writes the spec. |
+| `silva-radar` | Goes and reads what people actually say about a topic right now, for free. |
+| `silva-frontendmaster` | Decides what the thing should look like, then builds the design system. |
+
+### I am building
+| Skill | In one line |
+|---|---|
+| `silva-arch` | Finds the messiest, most-edited part of the code and cleans exactly that. |
+| `silva-cli` | Lets an app call an AI model using your subscriptions instead of paying per token. |
+| `silva-gram` | Pulls a client's Instagram photos into their site as real, self-hosted files. |
+| `silva-spotify` | Same idea for a musician's Spotify tracks. |
+| `silva-motion` | Turns one still image into a gently moving background video for a homepage. |
+| `silva-demo` | Turns something you built into a polished demo video. |
+
+### I am making a phone app
+| Skill | In one line |
+|---|---|
+| `silva-android` | The whole pipeline: idea to an Android app running on a simulated phone. |
+| `silva-android-scaffold` | Builds the empty-but-working app skeleton so it compiles first try. |
+| `silva-android-design` | Picks the colours, type and icons, and generates the artwork. |
+| `silva-android-run` | Boots the fake phone, installs the app, takes pictures of every screen. |
+| `silva-mobbin` | Looks at how real, shipped apps solved this screen, and copies the good parts. |
+
+### I need to be sure it works
+| Skill | In one line |
+|---|---|
+| `silva-tdd` | Makes you write the test FIRST and watch it fail, so it is a real test. |
+| `silva-debug` | Stops you guessing at a bug. Reproduce it, prove the cause, then fix it. |
+| `silva-qa` | Opens a real browser and clicks everything like an annoying user would. |
+| `silva-cso` | Checks nobody can steal data, see another customer's stuff, or pay the wrong price. |
+
+### I am shipping it
+| Skill | In one line |
+|---|---|
+| `silva-ship` | Checks everything, deploys, looks at the live site, and writes down how to undo it. |
+| `silva-post` | Puts something on social media, and asks you first. Always. |
+
+### Keeping the machine healthy
+| Skill | In one line |
+|---|---|
+| `silva-lean` | Tells you which skills are secretly slowing every session down, and which never get used. |
+| `silva-handoff` | Writes down where you got to, so tomorrow's session is not starting cold. |
+| `silva-skillsmith` | Turns something you just built into a new reusable skill, and keeps this list honest. |
+
+### The two rules worth knowing
+
+**Install per project, not globally.** Every skill you install globally costs a little bit of
+the AI's memory in *every* conversation, forever, whether you use it or not. There is a hard
+budget. Go past it and skills quietly stop working, with no error. `node install.mjs cost`
+tells you where you stand.
+
+**"Verified" means somebody actually ran it.** In `registry.json` each skill has a
+`lastVerified` date. If it says nothing, it means untested, not broken. It is recorded honestly
+rather than assumed, because a registry that claims everything works is a registry you cannot
+trust.

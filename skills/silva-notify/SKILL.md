@@ -41,3 +41,44 @@ assert.equal(notify.emails[0].subject, 'Welcome');   // no network, deterministi
 
 Pairs with **silva-platform**, **silva-adapter**, and the `email-design` / `email-sequence`
 skills for the message content itself.
+
+## Gotchas
+
+1. **Sending to real addresses from a test environment is the classic disaster.** One seeded
+   production dump plus a staging deploy equals a thousand confused customers. Default
+   `NOTIFY_PROVIDER=mock` everywhere except production, and make the real provider opt-IN, never
+   opt-out.
+2. **Unauthenticated sending domains land in spam, and you will not notice.** SPF, DKIM and DMARC
+   on the sending domain are the difference between delivered and silently binned. "It sent fine"
+   means the API returned 202, not that anyone received it.
+3. **A 202 is not a delivery.** Bounces, complaints and blocks arrive later on a webhook. Without
+   handling them you keep mailing a dead address until the provider throttles your whole domain.
+4. **Transactional and marketing must not share a sending domain or a provider reputation.** A
+   marketing blast that gets complaints will take your password resets down with it. Subdomain
+   them separately.
+5. **SMS needs E.164 and costs real money per send.** `07700 900000` is not a phone number to
+   Twilio. Normalize on input, and rate-limit anything a user can trigger, because an OTP resend
+   button with no cooldown is a bill.
+6. **Never interpolate user content into a template without escaping.** A display name containing
+   HTML renders in the email. Same rule as the browser.
+7. **Retries duplicate messages.** A send that times out may well have sent. Key on an idempotency
+   id if the message matters, or accept that some users get two.
+
+## The ladder
+
+1. `MockNotificationAdapter` with the inspectable outbox for tests and local dev.
+2. A real provider in production only: SendGrid or Postmark for email, Twilio for SMS.
+3. Bounce and complaint webhooks wired back into the user record, so a hard bounce marks the
+   address dead instead of retrying forever.
+4. A queue in front of sends once volume or retries matter, so a provider outage delays messages
+   rather than dropping them.
+5. Per-locale templates driven by the user's locale in `data`. PT-BR is Brazilian, never
+   European, per `CONVENTIONS.md`.
+
+## Done looks like
+
+- `cd notify-kit && npx tsx --test test/*.test.ts` green (4/4).
+- Tests assert on the outbox, with zero network calls.
+- The real provider unreachable from any non-production environment, verified by config.
+- SPF, DKIM and DMARC confirmed on the sending domain before the first real send.
+- Bounce handling wired, or explicitly noted as not yet done.

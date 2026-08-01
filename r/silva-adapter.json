@@ -8,8 +8,8 @@
     "silva-platform",
     "stripe-integration"
   ],
-  "lastVerified": "2026-07-02",
-  "verifiedBy": "fired in a real session per Claude Code skillUsage telemetry (1 use)",
+  "lastVerified": "2026-08-01",
+  "verifiedBy": "adapter-kit 6/6 green via tsx --test, plus skillUsage telemetry",
   "fileCount": 16,
   "files": [
     {

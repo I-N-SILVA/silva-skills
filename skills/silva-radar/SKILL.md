@@ -42,3 +42,38 @@ This is the free-tier upgrade for the existing routines:
 A grounded brief with sources, ranked by real engagement (not editors), and the concrete next move named
 (which content skill, which routine, which pipeline). Posting anything is an outbound action: it goes
 through the approval gate, never auto-sent.
+
+## Gotchas
+
+1. **Engagement is not agreement.** The loudest thread is often the angriest, and a ratioed post
+   scores high on every engagement metric there is. Read what people actually say before you turn
+   a number into a claim.
+2. **Thirty days is a window, not the truth.** A topic that looks like it is exploding may be one
+   news cycle. Check whether the same query looked like this last quarter before calling it a
+   trend.
+3. **Cite or it did not happen.** Every claim in a brief needs a source URL. A brief without links
+   is a summary of the model's priors dressed up as research, which is worse than no brief.
+4. **Reddit and X reads degrade without tokens.** `agent-reach doctor --json` tells you which
+   backends are actually live. A quiet fallback looks exactly like "nobody is talking about this".
+5. **Do not spend Apify credits on what the free tier covers.** Check last30days and agent-reach
+   first, every time. Credits are for what genuinely cannot be reached otherwise.
+6. **A lead signal decays fast.** A "looking for a developer" thread is worth acting on for days,
+   not weeks. Route it the same session or drop it.
+7. **Two worlds stay separate.** A spirituality signal never lands in a tech brief and vice versa,
+   per `CONVENTIONS.md`, whatever the engagement numbers say.
+
+## The ladder
+
+1. `/last30days <topic>` for breadth: what is the conversation, across platforms, free.
+2. `agent-reach` for depth: go read this exact URL, repo, or feed.
+3. Scrapling lab for stealth sites the free tier cannot crack (Cloudflare and friends).
+4. Apify actors for the hard paid stuff, and only then.
+5. A human read of the primary source when the decision actually matters. Aggregators lose the
+   nuance that changes the call.
+
+## Done looks like
+
+- A dated brief with a source URL per claim, ranked by real engagement rather than by editor.
+- The concrete next move named: which content skill, which routine, which pipeline.
+- Brand tagged, worlds unmixed, PT-BR when the audience is Brazilian.
+- Anything outbound queued behind the approval gate, never auto-sent.
