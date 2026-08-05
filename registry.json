@@ -409,6 +409,28 @@
       ],
       "lastVerified": "2026-07-31",
       "verifiedBy": "kit script executed end to end on this machine 2026-07-31, output reviewed"
+    },
+    {
+      "name": "silva-ledger",
+      "category": "ops",
+      "adaptedFrom": "Mission Control image-lane sessions (2026-08-05), where three days of work lived only in a chat transcript",
+      "blurb": "Record a work session on GitHub: one idempotent session-log issue (commits, diff, unpushed count, uncommitted paths, newest LEARNINGS entry, all derived from live git and gh) plus one deduped issue per next task. Dry run by default, --apply is the gate. Ships a zero-dep script.",
+      "pairsWith": [
+        "silva-handoff",
+        "silva-ship",
+        "silva-cso"
+      ]
+    },
+    {
+      "name": "silva-shopify",
+      "category": "build",
+      "adaptedFrom": "Shopify theme-blocks architecture docs (2025+ Horizon era)",
+      "blurb": "Build and maintain production Shopify themes on the current theme-blocks architecture (Horizon/Skeleton, 2025+): theme blocks and content_for, LiquidDoc, visible_if settings, scoped stylesheet/javascript, the Section Rendering and Cart AJAX APIs, and real performance budgets. Ships a verifier that catches what theme-check misses.",
+      "pairsWith": [
+        "silva-cms",
+        "silva-payments",
+        "silva-frontendmaster"
+      ]
     }
   ],
   "externalDeps": {
