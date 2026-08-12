@@ -430,7 +430,9 @@
         "silva-cms",
         "silva-payments",
         "silva-frontendmaster"
-      ]
+      ],
+      "lastVerified": "2026-08-12",
+      "verifiedBy": "Built silva-base end to end against it: 85 files, shopify theme check clean across 81, verify.mjs clean. Skill also caught three of its own wrong claims (2026-08-12)"
     },
     {
       "name": "silva-poster",
