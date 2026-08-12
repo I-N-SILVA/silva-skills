@@ -98,6 +98,24 @@ const liquidFiles = ['blocks', 'sections', 'snippets', 'layout', 'templates']
   .flatMap((d) => walk(join(ROOT, d)))
   .filter((f) => extname(f) === '.liquid');
 
+/**
+ * Sections the THEME places, not the merchant. These legitimately ship without
+ * presets: a layout renders them with {% section %}, a section group lists them,
+ * or the storefront fetches them directly (predictive search).
+ */
+const themePlacedSections = new Set(['predictive-search']);
+for (const f of walk(join(ROOT, 'layout'))) {
+  const src = readFileSync(f, 'utf8');
+  for (const m of src.matchAll(/\{%-?\s*sections?\s+'([^']+)'/g)) themePlacedSections.add(m[1]);
+}
+for (const f of walk(join(ROOT, 'sections'))) {
+  if (extname(f) !== '.json') continue;
+  const group = looseJson(readFileSync(f, 'utf8'), rel(f));
+  for (const sec of Object.values(group?.sections ?? {})) {
+    if (sec?.type) themePlacedSections.add(sec.type);
+  }
+}
+
 const localeSchemaPath = join(ROOT, 'locales', 'en.default.schema.json');
 const localeSchema = existsSync(localeSchemaPath)
   ? looseJson(readFileSync(localeSchemaPath, 'utf8'), 'locales/en.default.schema.json')
@@ -136,7 +154,19 @@ for (const file of liquidFiles) {
   for (const m of source.matchAll(/(?:api[_-]?key|secret|access[_-]?token|password)\s*[:=]\s*['"][A-Za-z0-9_\-]{16,}['"]/gi)) {
     err(r, `looks like a hardcoded secret: ${m[0].slice(0, 40)}...`, 'theme source is publicly downloadable');
   }
-  if (/\|\s*divided_by:\s*100\b/.test(source) && /price|amount|total/i.test(source)) {
+  /**
+   * A file can opt out of a rule with a comment naming it, e.g.
+   * {% comment %} verify-ignore: price-division {% endcomment %}
+   * Reserved for the cases where the rule is genuinely wrong: JSON-LD wants a
+   * decimal price, and the filter API wants whole currency units.
+   */
+  const ignored = new Set(
+    [...source.matchAll(/verify-ignore:\s*([a-z0-9,\s-]+)/gi)]
+      .flatMap((m) => m[1].split(/[\s,]+/))
+      .filter(Boolean)
+  );
+
+  if (!ignored.has('price-division') && /\|\s*divided_by:\s*100\b/.test(source) && /price|amount|total/i.test(source)) {
     warn(r, 'price divided_by: 100 detected', 'use the money filter, cents division breaks currency formatting');
   }
 
@@ -190,7 +220,8 @@ for (const file of liquidFiles) {
   }
 
   /* presets */
-  const isMain = name.startsWith('main-') || ['header', 'footer', 'password'].includes(name) ||
+  const isMain = name.startsWith('main-') || themePlacedSections.has(name) ||
+                 ['header', 'footer', 'password'].includes(name) ||
                  ['product', 'collection', 'cart', 'article', 'blog', 'search', '404', 'page', 'collections'].includes(name);
   if (!Array.isArray(schema.presets) || schema.presets.length === 0) {
     if (isMain) {

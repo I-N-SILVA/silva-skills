@@ -76,6 +76,8 @@ A theme block is a `.liquid` file in `/blocks`. It is the atom of the current ar
   or apps cannot integrate.
 - Restrict children by name when you need to: `"blocks": [{ "type": "slide" }]`.
 - `"tag": null` renders no wrapper element. Otherwise Shopify wraps in a `<div>`.
+  **Blocks only.** On a *section*, `tag` must be one of `article`, `aside`, `div`,
+  `footer`, `header`, `section`. `null` is a `ValidSchema` error. Omit the key to get a `<div>`.
 
 ### content_for
 
@@ -125,8 +127,11 @@ A section is a page region. It hosts blocks and appears in "Add section".
 {% endschema %}
 ```
 
-- `disabled_on` / `enable_on` accept `{ "templates": [...] }` and `{ "groups": ["header","footer"] }`.
+- `disabled_on` accepts `{ "templates": [...] }` and `{ "groups": ["header","footer"] }`.
   A `main-*` section should carry `"disabled_on": { "groups": ["header", "footer"] }`.
+  **`enable_on` is rejected by Theme Check** (`ValidSchema: Property enable_on is not allowed`)
+  despite appearing in older docs. Express the restriction as `disabled_on`, or leave the
+  section preset-less so only a section group can place it.
 - `presets` may pre-seed `blocks`, which is how a section shows up already looking designed.
 - Section IDs at runtime: `section.id`. You need it for the Section Rendering API and for
   scoping per-section CSS custom properties.

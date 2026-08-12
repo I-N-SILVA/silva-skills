@@ -86,14 +86,17 @@ For nested block presets, blocks can nest inside blocks in the preset tree, mirr
 ## Availability gates
 
 ```json
-"enable_on":   { "templates": ["index", "collection"] },
 "disabled_on": { "groups": ["header", "footer"], "templates": ["password"] },
 "limit": 1,
 "max_blocks": 16
 ```
 
-Use `enable_on` **or** `disabled_on`, not both. `"limit": 1` for things like a main product
-section that must not be duplicated.
+`"limit": 1` for things like a main product section that must not be duplicated.
+
+`enable_on` appears in older documentation and is **rejected by Theme Check**
+(`ValidSchema: Property enable_on is not allowed`). Use `disabled_on`. To keep a section out of
+page bodies entirely, ship it without `presets`: a preset-less section can only be placed by a
+section group or a JSON template, which is exactly the constraint you wanted.
 
 ## LiquidDoc
 

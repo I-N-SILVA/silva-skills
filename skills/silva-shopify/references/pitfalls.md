@@ -22,6 +22,15 @@ close the PR. Ordered by how often they happen.
 7. **`range` default off-step, or missing min/max/step.** Theme fails to load with a schema error.
    `(max - min) / step` must not exceed 101.
 
+7b. **`"tag": null` or `"enable_on"` in a *section* schema.** Both are `ValidSchema` errors.
+    `tag: null` is a theme-block feature; a section's `tag` must be `article`, `aside`, `div`,
+    `footer`, `header` or `section`, or be omitted. `enable_on` is not an accepted property at
+    all. Use `disabled_on`, or ship the section without presets.
+
+7c. **A filter inside a `{% render %}` argument.** `input_id: 'qty-' | append: item.index`
+    is `UnsupportedFilterArguments`. Assign it first, pass the variable. It also breaks
+    theme-check's caller analysis, which then reports the snippet as orphaned.
+
 8. **`richtext` default without a block tag.** `"default": "Hello"` is invalid, needs `"<p>Hello</p>"`.
 
 9. **`loading: 'lazy'` on the LCP image.** Directly costs you the Lighthouse score you were
