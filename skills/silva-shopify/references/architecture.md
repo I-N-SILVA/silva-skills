@@ -97,10 +97,49 @@ settings but cannot move or remove it. `id` must be unique within the section. S
 **can** receive arbitrary extra parameters:
 
 ```liquid
-{% content_for 'block', type: 'price', id: 'price', color: 'accent' %}
+{% content_for 'block', type: 'slide', id: 'slide-1', color: '#111' %}
 ```
-and the block reads them off `block`. Use static blocks for structural things the merchant
-should style but not delete (a product title, a price).
+The block reads them as **bare variables**, not off `block`:
+
+```liquid
+<h2 style="color: {{ color | default: 'green' }};">
+```
+
+`{{ block.color }}` is nil, and nil in a Liquid attribute fails silently, so this is worth
+getting right the first time. Use static blocks for structural things the merchant should style
+but not delete (a product title, a price).
+
+Prefer not to pass anything at all. A parameter only reaches a *static* block, so a block that
+depends on one breaks the moment a merchant adds it dynamically. If the block needs its section
+id for the Section Rendering API, read it from the DOM instead, which holds in both cases:
+
+```js
+this.closest('.shopify-section')?.id.replace('shopify-section-', '')
+```
+
+## closest: how a nested block finds its data
+
+A theme block cannot be handed a variable and cannot know where it will be nested, so binding it
+to "the product" is the central problem. `closest` is the answer, and it is set in the **preset**,
+not in Liquid:
+
+```json
+"presets": [{
+  "name": "t:blocks.product_card",
+  "settings": { "product": "{{ closest.product }}" }
+}]
+```
+
+The block then reads `block.settings.product` and works inside a product template, a featured
+product section, or a card, with no code change. Resolution order: the block's own resource
+setting, then a parent block's, then the section's, then the template's.
+
+Available: `closest.product`, `closest.collection`, `closest.article`, `closest.blog`,
+`closest.page`, `closest.metaobject[<type>]`.
+
+This is the difference between a product block that only works on `templates/product.json` and one
+that works anywhere. Reaching for the global `product` object instead is the most common reason a
+block cannot be reused.
 
 ## Sections
 
