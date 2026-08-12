@@ -431,6 +431,17 @@
         "silva-payments",
         "silva-frontendmaster"
       ]
+    },
+    {
+      "name": "silva-poster",
+      "category": "ship",
+      "adaptedFrom": "Mission Control PLYAZ poster lane (built 2026-08-11): design-system rendering that replaced the generative image lane",
+      "blurb": "Render social images from a brand's real design system instead of generating them, via the Chrome already installed. Zero deps, zero credits, deterministic output. Ships the working headless renderer plus a brand adapter registry, and documents the three traps (Chrome not exiting, remote @import stalling virtual time, cleanup racing the kill).",
+      "pairsWith": [
+        "silva-adapter",
+        "silva-post",
+        "silva-frontendmaster"
+      ]
     }
   ],
   "externalDeps": {
