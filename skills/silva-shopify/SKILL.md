@@ -84,6 +84,16 @@ shopify theme push --unpublished           # never push straight to live
 shopify theme profile --url /products/x    # Liquid render cost
 ```
 
+**Theme check needs no store and no login**, which matters because it means "theme check
+clean" is reachable on any machine, including CI and a sandbox with no Shopify account:
+
+```bash
+npx --yes @shopify/cli@latest theme check --path <theme-dir>
+```
+
+Only `theme dev`, `push` and `profile` need auth. Everything static is free, so there is no
+excuse for shipping Liquid nobody linted.
+
 CI: `shopify/theme-check-action@v2`, plus Shopify's Lighthouse CI action for regressions.
 
 ## References
