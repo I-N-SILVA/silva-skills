@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// BRAND POSTER — turns a queued social draft into an on-brand image.
+// BRAND POSTER. Turns a queued social draft into an on-brand image.
 //
 // This is a registry, not a special case. A brand that owns a real design system registers an
 // adapter here; every other brand returns null and keeps using the generative lane (gen-image.mjs).

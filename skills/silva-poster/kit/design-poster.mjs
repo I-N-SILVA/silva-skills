@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// PLYAZ POSTER RENDERER — turns a post object into an on-brand PNG using the real PLYAZ
+// PLYAZ POSTER RENDERER. Turns a post object into an on-brand PNG using the real PLYAZ
 // Design System (~/.claude/skills/plyaz-design), rendered headless through the Chrome that is
 // already installed on this machine. No new npm deps, no Higgsfield credits, no generative
 // drift: the same input always produces the same poster.
@@ -214,7 +214,7 @@ export async function renderPoster({ template, format, post, out, timeoutMs = 45
   if (!bytes) throw new Error(`chrome produced no screenshot within ${timeoutMs}ms for ${template} ${format}`);
   // A poster that rendered nothing still yields a valid (tiny) flat PNG, so size is the cheapest
   // signal that the template actually drew something.
-  if (bytes < 2000) throw new Error(`screenshot looks empty (${bytes} bytes) — template likely threw`);
+  if (bytes < 2000) throw new Error(`screenshot looks empty (${bytes} bytes), template likely threw`);
 
   // Best effort only. We SIGKILL Chrome the moment the PNG is complete, and it keeps flushing its
   // profile directory for a beat afterwards, so an immediate recursive delete loses a race and

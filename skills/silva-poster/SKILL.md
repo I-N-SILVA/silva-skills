@@ -90,8 +90,8 @@ Per CONVENTIONS.md: UI work is not done without a screenshot judged against the 
 
 ## The kit
 
-- `kit/design-poster.mjs` — headless renderer. Templates, formats, picker, Chrome handling.
-- `kit/brand-poster.mjs` — adapter registry. Copy reduction, validation, asset recording.
+- `kit/design-poster.mjs`: headless renderer. Templates, formats, picker, Chrome handling.
+- `kit/brand-poster.mjs`: adapter registry. Copy reduction, validation, asset recording.
 
 Both are the working Mission Control files. Swap `SKILL_DIR`, the template table and the slot
 prompt for the target brand's system.
