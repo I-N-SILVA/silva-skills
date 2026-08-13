@@ -305,7 +305,7 @@
       "category": "build",
       "blurb": "Build and maintain production Shopify themes on the current theme-blocks architecture (Horizon/Skeleton, 2025+): theme blocks and content_for, LiquidDoc, visible_if settings, scoped stylesheet/javascript, the Section Rendering and Cart AJAX APIs, and real performance budgets. Ships a verifier that catches what theme-check misses.",
       "lastVerified": "2026-08-12",
-      "fileCount": 8,
+      "fileCount": 10,
       "url": "r/silva-shopify.json"
     },
     {
