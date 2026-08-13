@@ -8,9 +8,20 @@
 | Resource hints per template | **2 max** (`preload_tag`, or `preload:` on `stylesheet_tag`/`image_tag`) |
 | Lighthouse performance (Theme Store floor) | 60 average |
 | Lighthouse performance (what good looks like) | 85+ |
+| Lighthouse **accessibility** (Theme Store floor) | **90 average**, see `references/accessibility.md` |
 | LCP | under 2.5s |
 | CLS | under 0.1 |
 | INP | under 200ms |
+
+**Budget note:** 16 KB is what the browser should end up executing. It is not permission to check
+in a bundle. The Theme Store rejects minified CSS and JS in submitted source, ES6 modules and
+third-party libraries aside, so write readable code that happens to be small rather than small
+code nobody can read.
+
+**INP is the one that moved.** It replaced FID and, unlike FID, it measures *every* interaction in
+a session rather than the first. For a theme that changes what matters: a single slow handler on a
+variant swap or a filter click now costs you on every use, not once. Long tasks during idle are
+cheap; long tasks in a click handler are not. Measure with real interaction, not a cold load.
 
 Shopify's weighted Lighthouse formula, which is what actually gets graded:
 

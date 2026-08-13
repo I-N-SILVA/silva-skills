@@ -58,8 +58,29 @@ It is header/footer/announcement chrome?                     -> section group (/
 Hard constraint people get wrong: a section either declares **local blocks** or opts into
 **theme blocks** (`"blocks": [{ "type": "@theme" }, { "type": "@app" }]`). Never both.
 
-Second constraint: **theme blocks cannot receive variables.** They read `block.settings` and
-globals, and that is it. If you need to pass arguments, you need a snippet, not a block.
+Second constraint: **a dynamic theme block cannot receive variables.** It reads `block.settings`
+and globals, and that is it. A *static* block can take extra parameters, and reads them as bare
+variables (`{{ color }}`, never `{{ block.color }}`), but anything depending on one breaks the
+moment a merchant adds that block dynamically. Bind data with `closest` in the preset instead:
+
+```json
+"presets": [{ "settings": { "product": "{{ closest.product }}" } }]
+```
+
+That is what makes a product block work inside a product template, a featured product section and
+a card alike. Reaching for the global `product` object is the usual reason a block cannot be
+reused. If you genuinely need arguments, you need a snippet, not a block.
+
+## The two gates people forget
+
+Lighthouse **performance 60** and Lighthouse **accessibility 90**, both averaged over home,
+collection and product, desktop and mobile, on pages with real content. Accessibility is the
+harder gate. `references/accessibility.md` has the numbers, `references/theme-store.md` has the
+full required-feature checklist, which is worth reading even when you are not submitting: it is
+the industry's definition of a complete theme.
+
+No Sass. No minified CSS or JS in submitted source, ES6 and third-party libraries aside.
+No `robots.txt.liquid`.
 
 ## Performance budget (Theme Store floor is a Lighthouse average of 60, aim 85+)
 
@@ -105,6 +126,8 @@ CI: `shopify/theme-check-action@v2`, plus Shopify's Lighthouse CI action for reg
 | `references/liquid-recipes.md` | variant picker, cart drawer, facets, predictive search, metafields, money, pagination |
 | `references/performance.md` | budgets, images, fonts, JS islands, Section Rendering API, Core Web Vitals |
 | `references/pitfalls.md` | the 20 mistakes that fail theme review. Read first. |
+| `references/theme-store.md` | required templates, required features, settings and file rules |
+| `references/accessibility.md` | the 90 gate: contrast, targets, keyboard, the theme-specific traps |
 
 ## Definition of done
 

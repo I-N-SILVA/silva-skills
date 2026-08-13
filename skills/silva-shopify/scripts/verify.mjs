@@ -195,13 +195,53 @@ for (const file of liquidFiles) {
       classDefinedIn.get(m[1]).add(r);
     }
   }
+  /**
+   * Everything that is not rendered markup comes out first. Prose in a {% doc %}
+   * or {% comment %} routinely mentions tags and class names, and scanning it
+   * produces findings about code that does not exist.
+   */
   const markup = source
     .replace(/\{%-?\s*stylesheet\s*-?%\}[\s\S]*?\{%-?\s*endstylesheet\s*-?%\}/g, '')
-    .replace(/\{%-?\s*schema\s*-?%\}[\s\S]*?\{%-?\s*endschema\s*-?%\}/g, '');
+    .replace(/\{%-?\s*javascript\s*-?%\}[\s\S]*?\{%-?\s*endjavascript\s*-?%\}/g, '')
+    .replace(/\{%-?\s*schema\s*-?%\}[\s\S]*?\{%-?\s*endschema\s*-?%\}/g, '')
+    .replace(/\{%-?\s*doc\s*-?%\}[\s\S]*?\{%-?\s*enddoc\s*-?%\}/g, '')
+    .replace(/\{%-?\s*comment\s*-?%\}[\s\S]*?\{%-?\s*endcomment\s*-?%\}/g, '');
   for (const m of markup.matchAll(/class\s*=\s*"([^"{}]*)"/g)) {
     for (const cls of m[1].split(/\s+/).filter(Boolean)) {
       if (!classUsedIn.has(cls)) classUsedIn.set(cls, new Set());
       classUsedIn.get(cls).add(r);
+    }
+  }
+
+  /**
+   * block.<anything else> is almost always someone expecting a static block
+   * parameter to arrive namespaced. It does not: parameters are bare variables.
+   * `{{ block.color }}` is nil, and nil in an attribute fails silently.
+   */
+  const BLOCK_PROPS = new Set(['settings', 'id', 'shopify_attributes', 'type', 'blocks', 'index', 'index0']);
+  for (const m of source.matchAll(/\bblock\.([a-z_][a-z0-9_]*)/gi)) {
+    if (BLOCK_PROPS.has(m[1])) continue;
+    err(r, `reads "block.${m[1]}", which is always nil`,
+      `static block parameters are bare variables: {{ ${m[1]} }}, not {{ block.${m[1]} }}`);
+  }
+
+  /* --- form controls need a label. aria-label is the fallback, not the default --- */
+  const labelledIds = new Set([...source.matchAll(/\bfor="([^"]+)"/g)].map((m) => m[1]));
+  for (const m of markup.matchAll(/<(input|select|textarea)\b([^>]*)>/gi)) {
+    const attrs = m[2];
+    if (/type="(hidden|submit|button|image)"/i.test(attrs)) continue;
+    if (/aria-label(?:ledby)?=/.test(attrs)) continue;
+    const id = attrs.match(/\bid="([^"]+)"/);
+    // A snippet whose id is entirely a passed-in variable is labelled by its
+    // caller by design. Flagging it would only teach people to duplicate labels.
+    const idIsCallerOwned = dir === 'snippets' && id && /^\{\{[^}]+\}\}$/.test(id[1].trim());
+    if (idIsCallerOwned) continue;
+    if (!id) {
+      warn(r, `<${m[1].toLowerCase()}> has no id, so no label can point at it`,
+        'every form control needs a unique id and a matching <label for>');
+    } else if (!labelledIds.has(id[1])) {
+      warn(r, `<${m[1].toLowerCase()} id="${id[1]}"> has no matching <label for>`,
+        'Lighthouse accessibility must average 90, and unlabelled controls are the usual reason it does not');
     }
   }
 
@@ -255,6 +295,16 @@ for (const file of liquidFiles) {
   /* shopify_attributes on blocks */
   if (isBlock && !/block\.shopify_attributes/.test(source)) {
     err(r, 'missing {{ block.shopify_attributes }}', 'without it the theme editor cannot select or scroll to this block');
+  }
+
+  /**
+   * A block reaching for the global `product` only works on a product template.
+   * Binding it through a closest.product preset makes the same block work in a
+   * featured product section or a card.
+   */
+  if (isBlock && /\bproduct\.[a-z_]/.test(source) && !/block\.settings\.product/.test(source)) {
+    warn(r, 'uses the global product object, so it only works on a product template',
+      'add a product setting bound with "product": "{{ closest.product }}" in the preset, then read block.settings.product');
   }
 
   /* enable_on vs disabled_on */
@@ -410,6 +460,31 @@ for (const f of walk(join(ROOT, 'sections'))) {
   if (!json) continue;
   if (!['header', 'footer', 'aside'].includes(json.type)) {
     err(rel(f), `section group type "${json.type}" must be header, footer or aside`);
+  }
+}
+
+/**
+ * Theme Store shape. These are warnings, not errors: plenty of good themes are
+ * never submitted. They are still the industry's definition of complete.
+ */
+const REQUIRED_TEMPLATES = [
+  '404.json', 'article.json', 'blog.json', 'cart.json', 'collection.json',
+  'gift_card.liquid', 'index.json', 'list-collections.json', 'page.json',
+  'page.contact.json', 'password.json', 'product.json', 'search.json',
+];
+for (const t of REQUIRED_TEMPLATES) {
+  if (!existsSync(join(ROOT, 'templates', t))) {
+    warn('templates/', `missing templates/${t}`, 'required by the Theme Store, see references/theme-store.md');
+  }
+}
+
+/* Files that fail review on sight. */
+if (existsSync(join(ROOT, 'templates', 'robots.txt.liquid'))) {
+  err('templates/robots.txt.liquid', 'robots.txt.liquid is not allowed in a Theme Store theme');
+}
+for (const f of [...walk(join(ROOT, 'assets')), ...walk(join(ROOT, 'snippets'))]) {
+  if (['.scss', '.sass'].includes(extname(f))) {
+    err(rel(f), 'Sass is not allowed', 'ship .css or .css.liquid');
   }
 }
 

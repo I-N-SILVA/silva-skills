@@ -79,6 +79,22 @@ A theme block is a `.liquid` file in `/blocks`. It is the atom of the current ar
   **Blocks only.** On a *section*, `tag` must be one of `article`, `aside`, `div`,
   `footer`, `header`, `section`. `null` is a `ValidSchema` error. Omit the key to get a `<div>`.
 
+### How granular should a block be?
+
+Shopify's guidance is **less granular than you think**: "avoid providing blocks that are too
+granular. Granularity adds complexity to the theme code and to the merchant editing experience."
+Their example is an article byline. Author, date and comment count are one block, not three.
+
+The exception is the product page, where the Theme Store **requires** price, vendor and
+description to be individually addressable blocks. So:
+
+- **Product page: granular.** It is a requirement, and merchants really do reorder those.
+- **Everything else: grouped.** A merchant who wants a heading, a paragraph and a button in a row
+  wants one Group block, not to assemble three and get the gap wrong.
+
+The test: if two elements are always used together and nobody would reorder them relative to each
+other, they are one block.
+
 ### content_for
 
 Two forms, and they behave differently.
