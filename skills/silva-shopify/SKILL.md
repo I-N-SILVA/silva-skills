@@ -1,6 +1,15 @@
 ---
 name: silva-shopify
-description: Build and maintain production-grade Shopify themes on the current theme-blocks architecture (Horizon/Skeleton era, 2025+). Use when the user says "build a Shopify theme", "add a section", "make this editable in the theme editor", "Shopify store", "Liquid", "theme blocks", "OS 2.0", "shopify theme check", "customize Dawn/Horizon", "my theme is slow", or is writing any .liquid file. Covers theme blocks and content_for, LiquidDoc, visible_if conditional settings, scoped {% stylesheet %}/{% javascript %}, the Section Rendering API, the Cart AJAX API with bundled sections, performance budgets with real numbers, and the Liquid July '26 preview tags. Ships a verifier that catches the mistakes theme-check misses.
+description: >-
+  Build and maintain production Shopify themes on the current theme-blocks architecture
+  (Horizon/Skeleton era, 2025+). Use when the user says "build a Shopify theme", "add a section",
+  "make this editable in the theme editor", "Shopify store", "Liquid", "theme blocks", "OS 2.0",
+  "customize Dawn", "customize Horizon", "my theme is slow", "shopify theme check", or is writing
+  any .liquid file. Covers theme blocks and content_for, LiquidDoc, visible_if conditional
+  settings, scoped stylesheet and javascript tags, the Section Rendering API, the Cart AJAX API
+  with bundled sections, and real performance budgets. Ships a verifier that catches what
+  theme-check misses. NOT for a Next.js or React storefront: that is ordinary frontend work, use
+  silva-frontendmaster or frontend-design.
 ---
 
 # Shopify themes, current architecture

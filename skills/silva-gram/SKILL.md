@@ -1,6 +1,15 @@
 ---
 name: silva-gram
-description: Import a client's Instagram photos into any app (portfolio, restaurant site, salon, artist page) as local, self-hosted assets with captions preserved. Use when the user says "use my Instagram photos", "pull images from Instagram", "sync the gallery with their IG", "get client photos from Instagram", or wants an app gallery fed by an IG account. Ships a zero-dep Node script that fetches a public profile's recent posts (no login, no API key), downloads the images to /public, and writes a manifest (src, caption, alt, shortcode) ready to wire into a content file. Includes the escalation ladder for when 12 posts isn't enough (Apify, Scrapling, official Instagram Platform API) and the legal/permission checklist for client work.
+description: >-
+  Import someone's Instagram photos into an app (portfolio, restaurant site, salon, artist page)
+  as local self-hosted assets with captions preserved. Use when the user says "use my Instagram
+  photos", "pull images from Instagram", "use the client's IG", "sync the gallery with their
+  Instagram", "get client photos from Instagram", "feed the gallery from IG", or wants an app
+  gallery backed by an Instagram account. Ships a zero-dep Node script that fetches a public
+  profile's recent posts with no login and no API key, downloads to /public, and writes a manifest
+  (src, caption, alt, shortcode). Includes the escalation ladder when 12 posts is not enough
+  (Apify, Scrapling, official Platform API) and the permission checklist for client work. NOT for
+  publishing TO Instagram or any channel: that is silva-post.
 ---
 
 # Instagram photos into any app

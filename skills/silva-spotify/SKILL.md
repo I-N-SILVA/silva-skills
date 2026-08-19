@@ -1,6 +1,15 @@
 ---
 name: silva-spotify
-description: Import a client's or your own Spotify discography into any app (portfolio, artist site, EPK) as structured data, real track titles, durations, cover art, and links, grouped into releases. Use when the user says "pull my Spotify tracks", "use my Spotify discography", "wire up the music section from Spotify", "get real tracks from Spotify", or wants an app's music/discography section fed by a Spotify artist page. Ships a zero-dep Node script that hits Spotify's public embed pages (no login, no Developer app, no API key), hydrates each top track, and groups same-release tracks into one EP/album entry with cover art hotlinked from Spotify's stable CDN. Pairs with silva-gram (same pattern, different platform). Includes the escalation ladder for full back-catalogs and the one manual step Spotify always requires (release titles).
+description: >-
+  Import a Spotify discography into an app (portfolio, artist site, EPK) as structured releases
+  with real track titles, durations, cover art and links. Use when the user says "pull my Spotify
+  tracks", "use my Spotify discography", "wire up the music section", "get real tracks from
+  Spotify", "add the artist's releases", "build the discography page", or wants an app's music
+  section fed by a Spotify artist page. Ships a zero-dep Node script hitting Spotify's public
+  embed pages (no login, no Developer app, no API key), hydrating each top track and grouping
+  same-release tracks into one EP or album with cover art from Spotify's CDN. Same pattern as
+  silva-gram. NOT for playing music, playlists or your own listening history: that is the One CLI,
+  where Spotify is a connected platform.
 ---
 
 # Spotify discography into any app

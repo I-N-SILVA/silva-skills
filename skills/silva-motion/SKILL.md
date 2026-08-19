@@ -1,6 +1,16 @@
 ---
 name: silva-motion
-description: Turn a client's static image (artwork, brand illustration, product scene, photo) into a living, web-ready ambient video for website heroes and closing moments, using the Higgsfield CLI (Seedance 2.0 image-to-video) plus an ffmpeg post pipeline. Use when the user says "animate this image for the site", "make the hero video from this artwork", "bring this illustration to life", "living background", "ambient hero video", or wants premium motion on a landing page without stock footage. Ships a one-command script (generate, seamless ping-pong loop, web compression, poster extraction) and the full frontend integration pattern (masked scroll reveals instead of parallax, poster-behind fade-in, pause offscreen, lite-mode fallback). Includes the ambient prompt recipe that keeps AI video calm instead of chaotic, and the one-shot "dissolve" variant for closing gestures.
+description: >-
+  Turn a static image (artwork, brand illustration, product scene, photo) into a living, web-ready
+  ambient video for a website hero or closing moment. Use when the user says "animate this for the
+  site", "make the hero video from this artwork", "bring this illustration to life", "living
+  background", "ambient hero video", "give the landing page some motion", or wants premium motion
+  on a page without stock footage. Ships a one-command script (Higgsfield Seedance image-to-video,
+  seamless ping-pong loop, web compression, poster extraction) plus the frontend integration
+  pattern: masked scroll reveals instead of parallax, poster-behind fade-in, pause offscreen,
+  lite-mode fallback. Carries the ambient prompt recipe that keeps AI video calm instead of
+  chaotic. NOT for general image-to-video or a one-off clip: that is higgsfield-generate. This one
+  is specifically a looping web asset with the ffmpeg pipeline attached.
 ---
 
 # Static image to living website video

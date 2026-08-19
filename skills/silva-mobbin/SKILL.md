@@ -1,6 +1,14 @@
 ---
 name: silva-mobbin
-description: Pull real, shipped-app UI references from Mobbin for each screen of an app and turn them into an actionable design-notes doc that maps patterns to named components. Use when the user says "get Mobbin inspiration", "find UI references", "how do real apps do this screen", "wireframe ideas", or the silva-android pipeline reaches the inspiration stage. Turns "make it look good" into concrete, reviewable component changes.
+description: >-
+  Pull real, shipped-app UI references from Mobbin for each screen you are about to build, and
+  turn them into a design-notes doc that maps observed patterns to named components. Use when the
+  user says "get Mobbin inspiration", "find UI references", "how do real apps do this screen",
+  "what does good look like for this", "show me examples of this screen", "wireframe ideas", or
+  the silva-android pipeline reaches the inspiration stage. Turns a vague visual ask into
+  concrete, reviewable component changes. NOT for creating the design system, tokens or brand
+  itself: that is silva-frontendmaster, which owns "make it look good". This one gathers
+  references for screens, it does not decide the identity.
 ---
 
 # silva-mobbin

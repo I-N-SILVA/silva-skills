@@ -1,6 +1,15 @@
 ---
 name: silva-poster
-description: Render social images from a brand's REAL design system instead of generating them, using the Chrome already on the machine. Zero npm deps, zero image credits, byte-identical output for identical input. Use when the user says "the images are off-brand", "make posts that look like our design system", "stop burning image credits", "we have a design system but the generated images ignore it", "brand-consistent social images", or is wiring a content queue that needs visuals. Ships runnable code (headless renderer + brand adapter registry) proven in Mission Control on the PLYAZ design system. Pairs with silva-adapter (the registry pattern) and silva-post (what happens after the image exists).
+description: >-
+  Render social images from a brand's REAL design system using the Chrome already on the machine,
+  instead of generating them. Zero npm deps, zero image credits, byte-identical output for
+  identical input. Use when the user says "the images are off-brand", "make posts that look like
+  our design system", "stop burning image credits", "the generated images ignore our brand",
+  "brand-consistent social images", "render the post image", or is wiring a content queue that
+  needs visuals. Ships a headless renderer plus a brand adapter registry, proven in Mission
+  Control on the PLYAZ design system. NOT for generating net-new imagery, photos or art that no
+  design system describes: that is higgsfield-generate. Rule of thumb, if the brand already
+  defines how it should look, render it here for free rather than paying credits to guess.
 ---
 
 # Design-system poster rendering

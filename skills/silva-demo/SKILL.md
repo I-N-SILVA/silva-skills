@@ -1,6 +1,13 @@
 ---
 name: silva-demo
-description: Turns a product or feature into a polished MP4 demo by authoring it as HTML and rendering deterministically with hyperframes (headless Chrome + FFmpeg). Use when the user says "make a demo video", "product demo", "feature walkthrough", "record this", "show this off", "demo for PLYAZ / the agency / Perfect Run", or wants a shareable video of something already built in HTML. Adapted from heygen/hyperframes, reskinned with the silva-skills house rules. Pairs with studio-ui (the components), the demo-* skills, and silva-ship.
+description: >-
+  Turn a product or feature into a polished MP4 demo by authoring it as HTML and rendering
+  deterministically with headless Chrome plus FFmpeg. Same input always gives the same frames. Use
+  when the user says "make a demo video", "product demo", "feature walkthrough", "record this",
+  "show this off", "demo for PLYAZ", "make a video of this feature", or wants a shareable video of
+  something already built in HTML. Pairs with studio-ui for the components and silva-ship for what
+  happens after. NOT for turning existing screenshots into a GIF: that is demo-screenshots-to-gif.
+  NOT for animating a single still image into an ambient loop: that is silva-motion.
 ---
 
 # silva-demo
