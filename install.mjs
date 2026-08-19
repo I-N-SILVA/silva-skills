@@ -50,6 +50,26 @@ const dest = global
 // bodies only load when a skill actually fires. 1 token per 4 chars is the usual English rule.
 const tokens = (chars) => Math.round(chars / 4);
 
+// Descriptions come in three YAML shapes: inline, folded (>) and literal (|). All three cost the
+// same resident tokens. Reading only the first line under-reports block-form skills (which are
+// exactly the long ones), and reading to end-of-frontmatter over-reports by swallowing later keys.
+function skillDescription(src) {
+  const fm = src.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? src;
+  const line = fm.match(/^description:(.*)$/m);
+  if (!line) return "";
+  const value = line[1].trim();
+  if (value && !/^[>|][-+]?\d*$/.test(value)) return value;
+  const after = fm.slice(fm.indexOf(line[0]) + line[0].length + 1);
+  const body = [];
+  for (const l of after.split("\n")) {
+    if (l.trim() === "") { body.push(""); continue; }
+    if (!/^[ \t]/.test(l)) break; // dedent ends the block
+    body.push(l.trim());
+  }
+  return body.join(" ").replace(/\s+/g, " ").trim();
+}
+
+
 function resolveProfile(name) {
   const profile = registry.profiles?.[name];
   if (!profile) {
@@ -113,8 +133,7 @@ function cost() {
         continue;
       }
       const src = readFileSync(skillFile, "utf8");
-      const m = src.match(/^---\n([\s\S]*?)\n---/);
-      const desc = m?.[1].match(/description:\s*([\s\S]*)/)?.[1]?.trim() ?? "";
+      const desc = skillDescription(src);
       rows.push([name, tokens(desc.length), tokens(src.length)]);
     }
     rows.sort((a, b) => b[1] - a[1]);
@@ -178,7 +197,7 @@ ${Object.entries(registry.profiles ?? {})
     const out = join(dest, name);
     cpSync(src, out, { recursive: true });
     copyFileSync(join(ROOT, "CONVENTIONS.md"), join(out, "CONVENTIONS.md")); // spice travels with it
-    const desc = readFileSync(join(src, "SKILL.md"), "utf8").match(/description:\s*(.*)/)?.[1] ?? "";
+    const desc = skillDescription(readFileSync(join(src, "SKILL.md"), "utf8"));
     listingTokens += tokens(desc.length);
     installed++;
     console.log(`  o ${name} -> ${out.replace(homedir(), "~")}`);

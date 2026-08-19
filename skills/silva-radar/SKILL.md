@@ -1,6 +1,14 @@
 ---
 name: silva-radar
-description: Researches what people are actually saying about a topic right now across the internet, then turns it into something Ian can use - a content angle, a trend brief, a competitor read, or lead signal. Use when the user says "what's trending", "research X", "what are people saying about Y", "find me content angles", "scan the radar", "deep dive on", or shares a topic/URL to investigate. Composes the installed last30days plugin + agent-reach skill (does not duplicate them) and feeds the Mission Control content + brand matrix workflows. Reskinned from mvanhorn/last30days + Panniantong/agent-reach with the silva-skills house rules.
+description: >-
+  Research what people are actually saying about a topic right now across Reddit, X, YouTube,
+  TikTok, Hacker News and the web, then turn it into a content angle, trend brief, competitor
+  read, or lead signal. Use when the user says "what's trending", "research this", "what are
+  people saying about X", "find me content angles", "scan the radar", "deep dive on", "is this a
+  thing", "who else is doing this", or drops a topic or URL to investigate. Composes the installed
+  last30days plugin rather than duplicating it, and feeds the Mission Control content and brand
+  matrix. NOT for a raw last30days pull with no interpretation: call last30days directly for that.
+  NOT for competitor research scoped to Ian's brands: that is the growth-strategist agent.
 ---
 
 # silva-radar

@@ -1,6 +1,14 @@
 ---
 name: silva-grill
-description: Rex interrogates a vague or sprawling brief until it is sharp enough to build, then writes a tight PRD in Ian's voice. Use when the user dumps a half-formed idea, a multi-part request, or says "let's build X", "I have an idea", "help me scope this", "turn this into a plan/PRD/spec", or any brief that has more than one thing tangled together. Adapted from mattpocock's grill-me + to-prd, reskinned with the silva-skills house rules. Pairs with silva-arch (build) and the compound-engineering plan flow.
+description: >-
+  Interrogate a vague, half-formed or tangled brief until it is sharp enough to build, then write
+  a tight PRD in Ian's voice. Use when the user dumps a messy idea or a multi-part request, or
+  says "I have an idea", "let's build X", "help me scope this", "turn this into a PRD", "write me
+  a spec", "what should this actually be", "is this a good idea", "I'm not sure what I want yet",
+  or asks for a plan for something that has more than one thing tangled together. Forces one job,
+  a done-looks-like, a cut line, and knowns versus guesses. NOT for auditing an existing codebase
+  into agent tasks: that is ship-ready. NOT for attacking a plan that already exists: that is the
+  devil-advocate agent.
 ---
 
 # silva-grill

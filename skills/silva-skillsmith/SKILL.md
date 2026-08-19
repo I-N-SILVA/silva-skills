@@ -1,6 +1,15 @@
 ---
 name: silva-skillsmith
-description: Turn a piece of work you just finished into a registered, installable silva-skill. Use when the user says "make this a skill", "add this to silva-skills", "register this skill", "we should reuse this", "turn this into a skill", or when any reusable pattern lands in a project (the hard rule says it must be registered). Interrogates the work for what is actually reusable, writes SKILL.md in the Rex voice with a trigger-rich description, scaffolds the runnable kit, adds the registry.json entry, lints for house-rule violations (em dashes, missing triggers, broken pairsWith), and pushes. Also lints and repairs skills that already exist.
+description: >-
+  Turn work you just finished into a registered, installable silva-skill, and keep the registry
+  honest. Use when the user says "make this a skill", "turn this into a skill", "add this to
+  silva-skills", "register this", "we should reuse this", "save this for next time", "this should
+  be reusable", or when any reusable pattern lands in a project (Ian's hard rule says it must be
+  registered and pushed). Interrogates the work for what is genuinely reusable, writes SKILL.md
+  with a trigger-rich description, scaffolds the runnable kit, adds the registry.json entry, lints
+  for house-rule violations (em dashes, missing trigger phrases, broken pairsWith, over 1024
+  chars), and pushes. Also lints and repairs skills that already exist. NOT for pruning what is
+  installed: that is silva-lean.
 ---
 
 # silva-skillsmith

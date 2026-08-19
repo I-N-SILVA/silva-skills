@@ -1,6 +1,14 @@
 ---
 name: silva-post
-description: Posts content to a social/comms channel using the BEST path for that channel, and falls back to browser automation when the API path is blocked (credits depleted, no API tier, quota hit, auth dead). Use when Ian says "post this to X / LinkedIn / etc", "publish this", "tweet this", "the API won't post", "post it via the browser", "broadcast this", or when a Mission Control auto-post / approval is stuck because the platform API failed. Knows the channel-by-channel playbook (One CLI vs Zapier vs native MCP vs browser) and drives Claude-in-Chrome to post on the real website when nothing else works. Every public post is confirmed first (apprentice rule). Pairs with the Mission Control approval gate and content-studio.
+description: >-
+  Publish content to a channel (X, LinkedIn, Telegram) via the best available path, falling back
+  to browser automation when the API is blocked by dead auth, no API tier, or depleted credits.
+  Use when the user says "post this", "post it to X", "put this on LinkedIn", "publish this",
+  "tweet this", "send it out", "broadcast this", "the API won't post", "post it via the browser",
+  or when a Mission Control auto-post or approval is stuck. Knows the channel-by-channel ladder
+  (Buffer first, then One CLI, Zapier, native MCP, then Chrome). Every public post is confirmed
+  with Ian first. NOT for deciding what to post or when: that is content-calendar. NOT for writing
+  the draft: that is the content-chief agent.
 ---
 
 # silva-post

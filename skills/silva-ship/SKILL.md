@@ -1,6 +1,13 @@
 ---
 name: silva-ship
-description: Ships a change to production the safe way - pre-flight checks, deploy to Vercel, canary verify, and a one-tap rollback plan. Use when the user says "ship it", "deploy this", "push to prod", "release", or "go live". Adapted from gstack's /ship + /land-and-deploy + /canary, reskinned with the silva-skills house rules and wired to the Vercel + deploy:local workflow. Pairs with silva-qa (run it first), silva-cso (gated into pre-flight), and the deploy-to-vercel skill.
+description: >-
+  Deploy a change to production safely: pre-flight checks, Vercel deploy, canary verify, and a
+  one-tap rollback plan. Use when the user says "ship it", "ship this", "deploy", "deploy this",
+  "push to prod", "push it live", "release", "go live", or "put it on Vercel". Gates silva-cso
+  into pre-flight so a security pass cannot be skipped, and knows the Mission Control deploy rule
+  (always npm run deploy:local, never a bare next build against the live server). NOT for auditing
+  what still needs doing before a release: that is ship-ready. NOT for clicking through the app to
+  find bugs first: that is silva-qa, run it before this.
 ---
 
 # silva-ship

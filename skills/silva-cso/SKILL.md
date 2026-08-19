@@ -1,6 +1,15 @@
 ---
 name: silva-cso
-description: Security review before you ship, covering both what scanners find and what only reading the code finds. Use when the user says "security review", "is this safe to ship", "check for vulnerabilities", "audit the security", "did I leak a key", "review this for security", "pentest this", "any secrets committed", or before any deploy that touches payments, auth, file uploads, or client data. Ships a zero-dep runner that executes whichever scanners the machine has (gitleaks over git history, semgrep via uvx, npm audit, plus a tracked-credential check) and refuses to report a clean bill of health for a scanner that did not run. Carries the manual review checklist for the whole class of bugs static analysis cannot see, above all broken authorization and tenant isolation. Gated into silva-ship pre-flight so it cannot be skipped.
+description: >-
+  Security review before shipping, covering both what scanners find and what only reading the code
+  finds. Use when the user says "security review", "is this safe to ship", "check for
+  vulnerabilities", "audit the security", "did I leak a key", "any secrets committed", "pentest
+  this", "is this secure", or before any deploy touching payments, auth, file uploads or client
+  data. Ships a zero-dep runner that executes whichever scanners the machine has (gitleaks over
+  git history, semgrep via uvx, npm audit, tracked-credential check) and refuses to report a clean
+  bill of health for a scanner that did not run. Carries the manual checklist for what static
+  analysis cannot see, above all broken authorization and tenant isolation. Broader than the
+  built-in security-review skill, which only reads the current branch diff.
 ---
 
 # silva-cso

@@ -1,6 +1,14 @@
 ---
 name: silva-frontendmaster
-description: Rex as your front-end master. Takes any project (new or existing) from zero visual identity to a full design system and polished UI. Grills you on the vibe, gathers inspiration into an inspo library, forges framework-agnostic design tokens, ships a self-contained design-system.html brand board you can open in any browser, then builds and reviews every screen against it. Use when the user says "make it look clean", "create the vibe/identity", "design system", "it looks generic", "gather inspo", or starts any new project that has a face. Built from the Lumen Studio design-system playbook. Pairs with silva-grill (scope first), silva-arch (build), silva-qa (verify).
+description: >-
+  Take a project from no visual identity to a full design system and polished UI. Grills the vibe,
+  gathers an inspo library, forges framework-agnostic design tokens, ships a self-contained
+  design-system.html brand board, then builds and reviews every screen against it. Use when the
+  user says "make it look good", "make it look clean", "it looks generic", "it looks AI-made",
+  "give it a vibe", "create the identity", "build the design system", "set up the brand", "gather
+  inspo", or starts any project that has a face. NOT for styling one component or page in an
+  existing system: use the frontend-design skill for that. NOT for PLYAZ work, which already has a
+  design system: use plyaz-design.
 ---
 
 # silva-frontendmaster
