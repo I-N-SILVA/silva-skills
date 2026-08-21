@@ -444,6 +444,17 @@
         "silva-post",
         "silva-frontendmaster"
       ]
+    },
+    {
+      "name": "silva-og",
+      "category": "design",
+      "adaptedFrom": "Built 21 Aug 2026 from the notchylimit.com OG failure: every tag pointed at a domain with no DNS record.",
+      "blurb": "Render a professional OG card or social thumbnail from a live site by screenshotting it and composing a branded card around it, then drop it into Google Drive. Uses the Chrome already on the machine: zero deps, zero image credits, deterministic. Also diagnoses why a share card is not appearing, which is usually a wrong domain, a missing og:image, a square where 1.91:1 is needed, or an unbusted platform cache.",
+      "pairsWith": [
+        "silva-poster",
+        "higgsfield-generate",
+        "silva-ship"
+      ]
     }
   ],
   "externalDeps": {
