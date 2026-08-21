@@ -81,6 +81,14 @@ im.crop((0, ${px}, w, h)).save(${JSON.stringify(out)})
 // ─── compose ─────────────────────────────────────────────────────────────────
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+// #abc -> #aabbcc, so an alpha pair can be appended safely. Skipping this yields #000CC, which is
+// not a colour, and CSS drops the whole declaration without complaining.
+function hex6(c) {
+  const m = /^#([0-9a-f]{3})$/i.exec(String(c).trim());
+  return m ? "#" + m[1].split("").map((x) => x + x).join("") : c;
+}
+const alpha = (c, aa) => (/^#([0-9a-f]{6})$/i.test(hex6(c)) ? hex6(c) + aa : hex6(c));
+
 export function buildHtml(o) {
   const { w, h } = o.size;
   const p = o.preset;
@@ -92,10 +100,12 @@ export function buildHtml(o) {
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{width:${w}px;height:${h}px;overflow:hidden}
   body{font-family:${p.bodyFont};background:${p.bg};color:${p.ink};display:grid;
-       grid-template-columns:0.82fr 1.18fr;align-items:center;position:relative}
+       grid-template-columns:${o.layout === 'bleed' ? '0.86fr 1.14fr' : '0.82fr 1.18fr'};align-items:center;position:relative}
   .wash{position:absolute;width:${Math.round(w * .72)}px;height:${Math.round(w * .72)}px;border-radius:50%;
         background:radial-gradient(circle, ${p.wash} 0%, transparent 63%);top:${-Math.round(h * .5)}px;left:${-Math.round(w * .2)}px;pointer-events:none}
   .left{padding:0 20px 0 ${Math.round(w * .045)}px;position:relative;z-index:3}
+  .logo{display:block;height:${o.logoHeight || Math.round(h * .062)}px;width:auto;
+        margin-bottom:${Math.round(h * .05)}px}
   .mark{font-size:${Math.round(w * .0158)}px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
         color:${p.mark};margin-bottom:${Math.round(h * .05)}px}
   h1{font-family:${p.titleFont};font-size:${o.titleSize || Math.round(w * .043)}px;line-height:1.02;
@@ -104,22 +114,32 @@ export function buildHtml(o) {
   p.sub{font-size:${Math.round(w * .0166)}px;line-height:1.45;color:${p.muted};max-width:24ch;
         margin-bottom:${Math.round(h * .046)}px}
   .strip{display:flex;border-top:1px solid ${p.rule};padding-top:${Math.round(h * .025)}px}
-  .strip div{padding-right:24px;margin-right:24px;border-right:1px solid ${p.rule}}
+  .strip div{padding-right:18px;margin-right:18px;border-right:1px solid ${p.rule};white-space:nowrap}
   .strip div:last-child{border-right:0;margin-right:0;padding-right:0}
-  .strip u{display:block;text-decoration:none;font-size:${Math.round(w * .0088)}px;letter-spacing:.15em;
+  .strip u{display:block;text-decoration:none;white-space:nowrap;font-size:${Math.round(w * .0082)}px;letter-spacing:.15em;
            text-transform:uppercase;color:${p.mark};margin-bottom:5px}
-  .strip b{font-size:${Math.round(w * .0133)}px;font-weight:600}
+  .strip b{font-size:${Math.round(w * .0122)}px;font-weight:600;white-space:nowrap}
   .right{position:relative;height:100%;z-index:3}
-  .frame{position:absolute;top:50%;left:0;right:${Math.round(w * .028)}px;transform:translateY(-50%);
+  .frame{position:absolute;top:50%;${o.layout === "bleed"
+      ? `left:0;width:${Math.round(w * .78)}px;transform:translateY(-50%) perspective(1900px) rotateY(-13deg) rotateX(2.5deg) scale(1.10) translateX(2%);transform-origin:left center;`
+      : `left:0;right:${Math.round(w * .028)}px;transform:translateY(-50%);`}
          border-radius:11px;overflow:hidden;background:${p.frame};border:1px solid ${p.frameRule};
          box-shadow:${p.shadow || '0 40px 92px rgba(0,0,0,.62)'}}
+  ${o.layout === "bleed" ? `
+  /* dissolve the run-off edge into the ground rather than hard-cutting it */
+  .scrim{position:absolute;top:0;bottom:0;right:0;width:${Math.round(w * .16)}px;z-index:4;
+         background:linear-gradient(to right, transparent 0%, ${alpha(p.bg, '99')} 58%, ${hex6(p.bg)} 92%);pointer-events:none}
+  .scrim-b{position:absolute;left:0;right:0;bottom:0;height:${Math.round(h * .13)}px;z-index:4;
+         background:linear-gradient(to bottom, transparent 0%, ${hex6(p.bg)} 92%);pointer-events:none}` : ""}
   .bar{height:28px;background:${p.bar};display:flex;align-items:center;padding:0 11px;gap:6px}
   .bar i{width:9px;height:9px;border-radius:50%;display:block}
-  .shot{display:block;width:100%}
+  .shot{display:block;width:100%;${o.layout === "bleed"
+      ? `height:${Math.round(h * .78)}px;object-fit:cover;object-position:top center;`
+      : ""}}
 </style></head><body>
   <div class="wash"></div>
   <div class="left">
-    ${o.mark ? `<div class="mark">${esc(o.mark)}</div>` : ""}
+    ${o.logo ? `<img class="logo" src="${o.logo}" alt="">` : o.mark ? `<div class="mark">${esc(o.mark)}</div>` : ""}
     <h1>${o.title}</h1>
     ${o.sub ? `<p class="sub">${esc(o.sub)}</p>` : ""}
     ${(o.facts || []).length ? `<div class="strip">${o.facts.map((f) => `<div><u>${esc(f.label)}</u><b>${esc(f.value)}</b></div>`).join("")}</div>` : ""}
@@ -128,6 +148,7 @@ export function buildHtml(o) {
     <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
     <img class="shot" src="${o.shot}" alt="">
   </div></div>
+  ${o.layout === "bleed" ? `<div class="scrim"></div><div class="scrim-b"></div>` : ""}
 </body></html>`;
 }
 
@@ -139,7 +160,7 @@ export const PRESETS = {
     fontQuery: "Inter:wght@400;500;600;800", bodyFont: "'Inter',system-ui,sans-serif",
     titleFont: "'Inter',system-ui,sans-serif",
   },
-  paper: { shadow: "0 24px 58px rgba(0,0,0,.13)", accentFont: "'Playfair Display',Georgia,serif", // PLYAZ light: paper ground, flame accent, per plyaz-design
+  paper: { logo: "/Users/bhujoy/.claude/skills/plyaz-design/assets/logos/plyaz-wordmark-dark.png", shadow: "0 24px 58px rgba(0,0,0,.13)", accentFont: "'Playfair Display',Georgia,serif", // PLYAZ light: paper ground, flame accent, per plyaz-design
     bg: "#F7F6F3", ink: "#0A0A0A", title: "#0A0A0A", accent: "#FF4D00", muted: "#565656",
     mark: "#8A8A8A", rule: "rgba(10,10,10,.16)", wash: "rgba(255,77,0,.10)",
     frame: "#FFFFFF", frameRule: "rgba(10,10,10,.14)", bar: "#EDEBE6",
@@ -160,7 +181,7 @@ export const PRESETS = {
     fontQuery: "Inter:wght@400;500;600;800", bodyFont: "'Inter',system-ui,sans-serif",
     titleFont: "'Inter',system-ui,sans-serif",
   },
-  obsidian: { accentFont: "'Playfair Display',Georgia,serif", // PLYAZ: obsidian + flame, per the plyaz-design system
+  obsidian: { logo: "/Users/bhujoy/.claude/skills/plyaz-design/assets/logos/plyaz-wordmark-light.png", accentFont: "'Playfair Display',Georgia,serif", // PLYAZ: obsidian + flame, per the plyaz-design system
     bg: "#000", ink: "#fff", title: "#fff", accent: "#FF7A2E", muted: "#C4C4C4",
     mark: "#8A8A8A", rule: "rgba(255,255,255,.18)", wash: "rgba(255,77,0,.26)",
     frame: "#141414", frameRule: "rgba(255,255,255,.14)", bar: "#1c1c1c",
@@ -252,14 +273,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const preset = PRESETS[arg("preset", cfg.preset || "dark")];
     if (!preset) throw new Error(`Unknown preset. Options: ${Object.keys(PRESETS).join(", ")}`);
 
-    const html = buildHtml({
-      size, preset, shot: path.resolve(shot),
-      mark: arg("mark", cfg.mark),
-      title: arg("title", cfg.title) || "Untitled",
-      sub: arg("sub", cfg.sub),
-      facts: cfg.facts || [],
-      titleSize: cfg.titleSize,
-    });
     const presetName = arg("preset", cfg.preset || "dark");
     const drive = arg("drive", cfg.drive);
     const driveName = arg("drive-name", cfg.driveName);
@@ -275,9 +288,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 
     for (const [name, file] of targets) {
       const p2 = PRESETS[name];
+      // A preset can name its own light/dark logo so the pair never ships the wrong one.
+      const logoOpt = arg("logo", cfg.logo) || p2.logo;
       const h2 = buildHtml({ size, preset: p2, shot: path.resolve(shot),
         mark: arg("mark", cfg.mark), title: arg("title", cfg.title) || "Untitled",
-        sub: arg("sub", cfg.sub), facts: cfg.facts || [], titleSize: cfg.titleSize });
+        sub: arg("sub", cfg.sub), facts: cfg.facts || [], titleSize: cfg.titleSize,
+        logo: logoOpt ? path.resolve(logoOpt) : null,
+        logoHeight: cfg.logoHeight,
+        layout: arg("layout", cfg.layout || "bleed") });
       await render(h2, file, size);
       console.log(file);
       if (drive) console.log("  -> " + toDrive(file, drive, driveName && targets.length === 1 ? driveName : undefined));

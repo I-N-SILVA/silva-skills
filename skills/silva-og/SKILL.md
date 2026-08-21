@@ -59,6 +59,8 @@ node kit/og.mjs \
 | `--size` | `og` 1200x630 (link previews AND LinkedIn Featured), `square` 1200x1200 (feed posts, most vertical space), `portrait` 1080x1350 (max reach), `wide`, or `WxH` |
 | `--preset` | Dark: `dark` (violet, generic), `obsidian` (PLYAZ flame + Playfair italic accent), `terminal` (IAMNSILVA mono). Light counterparts: `light`, `paper`, `cream` |
 | `--both` | Renders the light/dark pair in one run. Use it for anything sitting on a profile, since viewers see either theme |
+| `--layout` | `bleed` (default: shot angled, running off the right edge, dissolved into the ground) or `framed` (contained, squarer, safest under a hard crop) |
+| `--logo PATH` | A real mark instead of a text label. `obsidian` and `paper` default to the PLYAZ wordmark automatically, light on dark and dark on light |
 | `--crop N` | Drop N pixels off the top of the screenshot. Almost always needed |
 | `--shot FILE` | Skip capture, compose around an image you already have |
 | `--drive FOLDER` | Copies into Google Drive for Desktop, which is a real mount, so no API and no base64 |
@@ -80,8 +82,23 @@ node kit/og.mjs \
 6. **A light card is not an inverted dark one.** Drop the wash right down or it goes muddy, swap
    the heavy drop shadow for a soft one (a dark shadow on a light ground reads as dirt), and give
    the frame a real border since it no longer separates itself by luminance.
-7. **Let the accent carry its own typeface.** PLYAZ's Playfair italic is signature; Inter italic
+7. **Use the real logo.** Letterspaced text is a placeholder, not a mark. PLYAZ ships a wordmark
+   in `plyaz-design/assets/logos/` and Notchy has its app icon. Presets carry the right one per
+   theme, since a light wordmark on a light ground is invisible.
+8. **Let the accent carry its own typeface.** PLYAZ's Playfair italic is signature; Inter italic
    is not it. Presets can set `accentFont` for the `<em>` inside the title.
+
+## Two bugs worth not repeating
+
+**Alpha on a shorthand hex.** Appending `CC` to `#000` gives `#000CC`, five digits, not a colour.
+CSS drops the whole declaration silently, so the bleed scrim rendered as nothing on the obsidian
+preset only. `hex6()` expands shorthand before any alpha is composed.
+
+**A tall screenshot overflowing a scaled frame.** Sizing the frame by width alone means a
+1600x1000 capture scales past the canvas and clips top and bottom, while a pre-cropped short one
+looks fine. The bleed layout caps frame height and uses `object-fit:cover` with
+`object-position:top`, so any source aspect works and the crop takes the top of the page, which is
+the part people recognise.
 
 ## Capture that will not settle
 
