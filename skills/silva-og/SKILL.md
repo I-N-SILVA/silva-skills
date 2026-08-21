@@ -57,7 +57,8 @@ node kit/og.mjs \
 | Flag | Notes |
 |---|---|
 | `--size` | `og` 1200x630 (link previews AND LinkedIn Featured), `square` 1200x1200 (feed posts, most vertical space), `portrait` 1080x1350 (max reach), `wide`, or `WxH` |
-| `--preset` | `dark` (violet, generic product), `obsidian` (PLYAZ flame), `terminal` (IAMNSILVA warm cream on near-black, all mono) |
+| `--preset` | Dark: `dark` (violet, generic), `obsidian` (PLYAZ flame + Playfair italic accent), `terminal` (IAMNSILVA mono). Light counterparts: `light`, `paper`, `cream` |
+| `--both` | Renders the light/dark pair in one run. Use it for anything sitting on a profile, since viewers see either theme |
 | `--crop N` | Drop N pixels off the top of the screenshot. Almost always needed |
 | `--shot FILE` | Skip capture, compose around an image you already have |
 | `--drive FOLDER` | Copies into Google Drive for Desktop, which is a real mount, so no API and no base64 |
@@ -74,7 +75,13 @@ node kit/og.mjs \
    is a rule and not a preference.
 4. **Never put an unverified number on a card.** Check `config/social-pillars.json` bannedClaims
    before any figure goes on. A card gets reshared for months.
-5. **Dark cards win on LinkedIn.** The feed is white. Contrast is the whole job.
+5. **Dark cards win on LinkedIn.** The feed is white, so contrast does the work. Ship the light
+   one too though: `--both` costs nothing and a profile gets viewed in either theme.
+6. **A light card is not an inverted dark one.** Drop the wash right down or it goes muddy, swap
+   the heavy drop shadow for a soft one (a dark shadow on a light ground reads as dirt), and give
+   the frame a real border since it no longer separates itself by luminance.
+7. **Let the accent carry its own typeface.** PLYAZ's Playfair italic is signature; Inter italic
+   is not it. Presets can set `accentFont` for the `<em>` inside the title.
 
 ## Capture that will not settle
 
