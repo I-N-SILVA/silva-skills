@@ -65,7 +65,7 @@
       "category": "build",
       "blurb": "Route prompts, image-gen, and skill calls to your installed AI CLIs (Claude, GPT via Codex, Gemini, Ollama), each on its own subscription so there's no API billing. Includes the 4s fast-codex config, codex image_gen on the ChatGPT sub (no API key), slash-command skill dispatch, and provider tiering. Ships a runnable kit.",
       "lastVerified": null,
-      "fileCount": 7,
+      "fileCount": 8,
       "url": "r/silva-cli.json"
     },
     {
@@ -329,7 +329,7 @@
       "category": "plan",
       "blurb": "Feed and extend the financial model a founder already has instead of building a second one, then prove the numbers are real. Ships a workbook auditor (circular references, dead named ranges, formula gaps across a month grid, baseline drift) and a replica runner that reads assumptions live from the workbook by named range so it cannot go stale, plus a one-flag sensitivity sweep. Carries the growth-loop ceiling rule that stops referral models compounding into fiction.",
       "lastVerified": null,
-      "fileCount": 0,
+      "fileCount": 4,
       "url": "r/silva-forecast.json"
     }
   ],

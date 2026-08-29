@@ -10,7 +10,7 @@
   ],
   "lastVerified": null,
   "verifiedBy": null,
-  "fileCount": 7,
+  "fileCount": 8,
   "files": [
     {
       "path": "CONVENTIONS.md",
@@ -39,6 +39,10 @@
     {
       "path": "cli-kit/generated-route.ts",
       "content": "import fs from \"node:fs\";\nimport path from \"node:path\";\n\nexport const dynamic = \"force-dynamic\";\nconst DIR = path.join(process.cwd(), \"public\", \"generated\");\nconst TYPES: Record<string, string> = { \".png\": \"image/png\", \".jpg\": \"image/jpeg\", \".jpeg\": \"image/jpeg\", \".webp\": \"image/webp\", \".gif\": \"image/gif\" };\n\n// Serve runtime-generated images. Next's static handler only serves public/ files that existed when\n// `next start` booted, so images made after startup 404 from /generated/*. Reading from disk here works\n// regardless of when the file was created. Path is sanitized to the generated dir (no traversal).\nexport async function GET(_req: Request, { params }: { params: { name: string } }) {\n  const name = path.basename(params.name || \"\");\n  const file = path.join(DIR, name);\n  if (!file.startsWith(DIR) || !fs.existsSync(file)) return new Response(\"not found\", { status: 404 });\n  const body = fs.readFileSync(file);\n  return new Response(body, {\n    headers: { \"Content-Type\": TYPES[path.extname(name).toLowerCase()] || \"application/octet-stream\", \"Cache-Control\": \"public, max-age=31536000, immutable\" },\n  });\n}\n"
+    },
+    {
+      "path": "cli-kit/mcp-tools.py",
+      "content": "\"\"\"Agent-native parity: expose the silva-cli actions as MCP tools so agents/phones use the same path.\nDrop these into a FastMCP server that can reach your app's messenger route (here on :4321).\"\"\"\nimport json\nimport urllib.request\n\nBASE = \"http://localhost:4321\"\n\n\ndef _post(path, data, timeout=220):\n    req = urllib.request.Request(BASE + path, data=json.dumps(data).encode(),\n                                 headers={\"Content-Type\": \"application/json\"}, method=\"POST\")\n    with urllib.request.urlopen(req, timeout=timeout) as r:\n        return json.loads(r.read().decode())\n\n\n# @mcp.tool\ndef messenger_send(prompt: str, provider: str = \"claude\") -> str:\n    \"\"\"Send a message to an AI provider on your own subscription (no API billing). provider = claude | codex (GPT).\"\"\"\n    r = _post(\"/api/messenger\", {\"provider\": provider, \"prompt\": prompt})\n    return r.get(\"reply\") or r.get(\"error\", \"(no reply)\")\n\n\n# @mcp.tool\ndef generate_image(prompt: str) -> str:\n    \"\"\"Generate an image on your ChatGPT subscription (codex image_gen, no API key). Returns the served image path.\"\"\"\n    r = _post(\"/api/messenger\", {\"mode\": \"image\", \"prompt\": prompt})\n    return r.get(\"image\") or r.get(\"error\", \"(no image)\")\n\n\n# @mcp.tool\ndef run_skill(skill: str, input: str = \"\") -> str:\n    \"\"\"Run a Claude Code / silva skill headless and return its output.\"\"\"\n    r = _post(\"/api/messenger\", {\"mode\": \"skill\", \"prompt\": (skill + \" \" + input).strip()})\n    return r.get(\"reply\") or r.get(\"error\", \"(no output)\")\n"
     }
   ]
 }

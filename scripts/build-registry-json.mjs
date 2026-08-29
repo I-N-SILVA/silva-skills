@@ -17,7 +17,7 @@ const OUT = join(ROOT, "r");
 mkdirSync(OUT, { recursive: true });
 
 // Only text we want to ship. Skip build output / deps / lockfiles.
-const TEXT = /\.(ts|tsx|mjs|js|json|md|tmpl|yaml|yml|css)$/;
+const TEXT = /\.(ts|tsx|mjs|js|json|md|tmpl|yaml|yml|css|py|sh)$/;
 const SKIP_DIR = new Set(["node_modules", "dist", ".turbo", ".git"]);
 const MAX_BYTES = 256 * 1024;
 
