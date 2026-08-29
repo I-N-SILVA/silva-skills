@@ -1,0 +1,14 @@
+{
+  "name": "silva-forecast",
+  "category": "plan",
+  "blurb": "Feed and extend the financial model a founder already has instead of building a second one, then prove the numbers are real. Ships a workbook auditor (circular references, dead named ranges, formula gaps across a month grid, baseline drift) and a replica runner that reads assumptions live from the workbook by named range so it cannot go stale, plus a one-flag sensitivity sweep. Carries the growth-loop ceiling rule that stops referral models compounding into fiction.",
+  "adaptedFrom": "PLYAZ raise model audit and rebuild (2026-08-29)",
+  "pairsWith": [
+    "silva-grill",
+    "silva-handoff"
+  ],
+  "lastVerified": null,
+  "verifiedBy": null,
+  "fileCount": 0,
+  "files": []
+}
