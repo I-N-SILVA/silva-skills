@@ -62,58 +62,62 @@
   },
   "skills": [
     {
-      "name": "silva-cli",
+      "name": "silva-adapter",
       "category": "build",
-      "adaptedFrom": "Mission Control Messenger + multi-CLI provider router (built 2026-06-27)",
-      "blurb": "Route prompts, image-gen, and skill calls to your installed AI CLIs (Claude, GPT via Codex, Gemini, Ollama), each on its own subscription so there's no API billing. Includes the 4s fast-codex config, codex image_gen on the ChatGPT sub (no API key), slash-command skill dispatch, and provider tiering. Ships a runnable kit.",
+      "adaptedFrom": "Plyaz monorepo (@plyaz/cms adapter layer)",
+      "blurb": "Integrate any external vendor (CMS, payments, email, storage, AI) behind a swappable adapter + facade. Runnable zero-dep kit: instrumentation proxy, circuit breaker, response versioning, webhook verify, facade resolver.",
       "pairsWith": [
-        "silva-adapter",
-        "silva-radar",
-        "silva-post"
-      ]
-    },
-    {
-      "name": "silva-post",
-      "category": "ship",
-      "adaptedFrom": "Mission Control approval gate + One CLI + Claude-in-Chrome (built 2026-06-26)",
-      "blurb": "Posts to a channel via the best path (One CLI / Zapier / native MCP) and falls back to browser automation when the API is blocked (X credits depleted, no API tier, quota). Knows the channel playbook. Confirms every public post.",
-      "pairsWith": [
-        "content-studio",
-        "social-media-carousel",
-        "silva-radar"
-      ]
-    },
-    {
-      "name": "silva-grill",
-      "category": "plan",
-      "adaptedFrom": "mattpocock/skills (grill-me, to-prd)",
-      "blurb": "Rex interrogates a sprawling brief until sharp, then writes a tight PRD in your voice.",
-      "pairsWith": [
-        "silva-arch",
-        "compound-engineering plan"
-      ]
-    },
-    {
-      "name": "silva-qa",
-      "category": "test",
-      "adaptedFrom": "garrytan/gstack (/qa)",
-      "blurb": "Drives a real browser through every flow, finds bugs, auto-writes regression tests.",
-      "pairsWith": [
-        "silva-ship",
-        "webapp-testing",
-        "browser-qa"
+        "silva-cms",
+        "silva-platform",
+        "stripe-integration"
       ],
-      "lastVerified": "2026-07-02",
-      "verifiedBy": "fired in a real session per Claude Code skillUsage telemetry (1 use)"
+      "lastVerified": "2026-08-01",
+      "verifiedBy": "adapter-kit 6/6 green via tsx --test, plus skillUsage telemetry"
     },
     {
-      "name": "silva-ship",
-      "category": "ship",
-      "adaptedFrom": "garrytan/gstack (/ship, /land-and-deploy, /canary)",
-      "blurb": "Pre-flight checks, Vercel deploy, canary verify, rollback plan. Gated on prod.",
+      "name": "silva-android",
+      "category": "build",
+      "adaptedFrom": "Loo Pigeon native Android build (Kotlin/Compose, built 2026-07-22)",
+      "blurb": "Generate a native Android app end to end (idea or PRD to running APK) the way Loo Pigeon was built. Orchestrates brief, design system, Mobbin inspiration, brand assets, scaffold, build, and emulator screenshots through a shared app-manifest.json. Encodes the pins and gotchas that compile on the first try.",
       "pairsWith": [
-        "silva-qa",
-        "deploy-to-vercel"
+        "silva-android-scaffold",
+        "silva-android-run",
+        "silva-mobbin",
+        "silva-android-design"
+      ]
+    },
+    {
+      "name": "silva-android-design",
+      "category": "design",
+      "adaptedFrom": "Loo Pigeon design system + Higgsfield brand pass (2026-07-22)",
+      "blurb": "Generate a Compose design system (light and dark semantic tokens, a brand CompositionLocal, capped typography, reduced-motion) from a brand direction, plus branded launcher and screen art via Higgsfield (soul-id for a consistent mascot). Colour carries meaning, never colour alone.",
+      "pairsWith": [
+        "silva-mobbin",
+        "higgsfield-generate",
+        "higgsfield-soul-id"
+      ]
+    },
+    {
+      "name": "silva-android-run",
+      "category": "build",
+      "adaptedFrom": "Loo Pigeon toolchain + emulator harness (built 2026-07-22)",
+      "blurb": "Bootstrap the Android toolchain if missing (local Temurin 21, SDK, emulator), boot an AVD headless, build the APK, install it, and screenshot every screen. Turns 'it compiles' into 'here is the app running'. Knows the JDK, KSP2, and MapLibre gotchas.",
+      "pairsWith": [
+        "silva-android-scaffold",
+        "silva-qa"
+      ],
+      "lastVerified": "2026-07-25",
+      "verifiedBy": "fired in a real session per Claude Code skillUsage telemetry (2 uses)"
+    },
+    {
+      "name": "silva-android-scaffold",
+      "category": "build",
+      "adaptedFrom": "Loo Pigeon skeleton (built 2026-07-22)",
+      "blurb": "Emit a buildable Compose project (MVVM, Hilt, Room, Navigation, MapLibre, WorkManager, Retrofit) from an app-manifest.json. Ships the exact version pins and config (KSP1, Square kotlinx converter, adaptive icon, JUnit5) that build green on the first assembleDebug.",
+      "pairsWith": [
+        "silva-android",
+        "silva-android-run",
+        "silva-android-design"
       ]
     },
     {
@@ -129,52 +133,26 @@
       "verifiedBy": "fired in a real session per Claude Code skillUsage telemetry (1 use)"
     },
     {
-      "name": "silva-demo",
-      "category": "demo",
-      "adaptedFrom": "heygen/hyperframes",
-      "blurb": "Authors a product/feature as HTML and renders a deterministic MP4 demo (headless Chrome + FFmpeg).",
-      "pairsWith": [
-        "studio-ui",
-        "demo-feature-video",
-        "silva-ship"
-      ]
-    },
-    {
-      "name": "silva-radar",
-      "category": "research",
-      "adaptedFrom": "mvanhorn/last30days + Panniantong/agent-reach",
-      "blurb": "Researches what people say about a topic now (free-first), turns it into content/trend/competitor/lead signal.",
-      "pairsWith": [
-        "content-studio",
-        "creator-radar",
-        "ai_agency_lead_pipeline"
-      ]
-    },
-    {
-      "name": "silva-platform",
+      "name": "silva-bookcover",
       "category": "build",
-      "adaptedFrom": "Plyaz monorepo (@plyaz/core SDK architecture)",
-      "blurb": "Scaffolds a thin-app + core-SDK monorepo. Ships a runnable, tested core kit (ServiceRegistry, BaseDomainService, Core facade, errors/config/logger) plus a zero-dep domain generator CLI (forge).",
+      "adaptedFrom": "EBook KDP catalogue re-cover, 12 books (built 2026-09-08)",
+      "blurb": "Editorial, print-ready book covers by splitting the job: an image model makes the art, all typography is set in code. Per-genre templates, six OFL variable fonts (Cinzel is the free Trajan), accent sampled out of the art, and a legibility gate that judges the cover at the 160px Amazon thumbnail where the sale is decided. Zero credits per render, every word still editable. Ships a runnable kit.",
+      "pairsWith": [
+        "higgsfield-generate",
+        "silva-poster",
+        "silva-og"
+      ]
+    },
+    {
+      "name": "silva-cli",
+      "category": "build",
+      "adaptedFrom": "Mission Control Messenger + multi-CLI provider router (built 2026-06-27)",
+      "blurb": "Route prompts, image-gen, and skill calls to your installed AI CLIs (Claude, GPT via Codex, Gemini, Ollama), each on its own subscription so there's no API billing. Includes the 4s fast-codex config, codex image_gen on the ChatGPT sub (no API key), slash-command skill dispatch, and provider tiering. Ships a runnable kit.",
       "pairsWith": [
         "silva-adapter",
-        "silva-cms",
-        "compound-engineering plan"
-      ],
-      "lastVerified": "2026-08-01",
-      "verifiedBy": "platform-kit 8/8 + forge CLI suite green via tsx --test"
-    },
-    {
-      "name": "silva-adapter",
-      "category": "build",
-      "adaptedFrom": "Plyaz monorepo (@plyaz/cms adapter layer)",
-      "blurb": "Integrate any external vendor (CMS, payments, email, storage, AI) behind a swappable adapter + facade. Runnable zero-dep kit: instrumentation proxy, circuit breaker, response versioning, webhook verify, facade resolver.",
-      "pairsWith": [
-        "silva-cms",
-        "silva-platform",
-        "stripe-integration"
-      ],
-      "lastVerified": "2026-08-01",
-      "verifiedBy": "adapter-kit 6/6 green via tsx --test, plus skillUsage telemetry"
+        "silva-radar",
+        "silva-post"
+      ]
     },
     {
       "name": "silva-cms",
@@ -190,43 +168,53 @@
       "verifiedBy": "block-renderer 7/7 green via tsx --test"
     },
     {
-      "name": "silva-storage",
-      "category": "build",
-      "adaptedFrom": "Plyaz monorepo (@plyaz/storage / Core.storage)",
-      "blurb": "Swappable file storage (Supabase/R2/S3) behind Core.storage. Runnable kit: BaseStorageAdapter + InMemory adapter (put/get/delete/signed-urls), Supabase + R2 templates. Built on silva-adapter.",
+      "name": "silva-cso",
+      "category": "test",
+      "adaptedFrom": "gstack /cso + Trail of Bits semgrep/CodeQL practice (built 2026-07-31)",
+      "blurb": "Security review covering both halves: what scanners find (gitleaks over git history, semgrep via uvx, npm audit, tracked-credential check) and what only reading finds (broken authorization, tenant bleed, IDOR, webhook replay, client-side price). Refuses to report a clean bill of health for a scanner that did not run, so a missing tool degrades the verdict to INCOMPLETE instead of PASS. Gated into silva-ship pre-flight.",
       "pairsWith": [
-        "silva-adapter",
-        "silva-cms",
-        "silva-platform"
+        "silva-ship",
+        "silva-payments",
+        "silva-storage",
+        "silva-tdd"
       ],
-      "lastVerified": "2026-08-01",
-      "verifiedBy": "storage-kit 5/5 green via tsx --test"
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "kit script executed end to end on this machine 2026-07-31, output reviewed"
     },
     {
-      "name": "silva-payments",
-      "category": "build",
-      "adaptedFrom": "Plyaz monorepo (@plyaz/payments / Core.payments)",
-      "blurb": "Swappable payments (Stripe) behind Core.payments with idempotency + webhook verify done right. Runnable kit: BasePaymentAdapter + idempotent, refund-safe mock, Stripe template. Built on silva-adapter.",
+      "name": "silva-debug",
+      "category": "test",
+      "adaptedFrom": "systematic-debugging, #2 on every curated essentials list (built 2026-07-31)",
+      "blurb": "Four-phase root-cause tracing (reproduce on demand, bisect, explain, fix at the right layer) instead of guessing and patching. The journal forces a --predicts field on every hypothesis so theories are falsifiable before the experiment, refuses a theory you already refuted (the hour-three mistake), rejects hedge words and bare categories as mechanisms, and will not close a session without both a mechanism and a regression test path.",
       "pairsWith": [
-        "silva-adapter",
-        "silva-platform",
-        "stripe-integration"
+        "silva-tdd",
+        "silva-arch",
+        "silva-qa",
+        "silva-lean"
       ],
-      "lastVerified": "2026-08-01",
-      "verifiedBy": "payments-kit 4/4 green via tsx --test"
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "kit script executed end to end on this machine 2026-07-31, output reviewed"
     },
     {
-      "name": "silva-notify",
-      "category": "build",
-      "adaptedFrom": "Plyaz monorepo (@plyaz/notifications / Core.notifications)",
-      "blurb": "Swappable email/SMS/push behind Core.notifications. Runnable kit: BaseNotificationAdapter + mock with an inspectable outbox, SendGrid template. Built on silva-adapter.",
+      "name": "silva-demo",
+      "category": "demo",
+      "adaptedFrom": "heygen/hyperframes",
+      "blurb": "Authors a product/feature as HTML and renders a deterministic MP4 demo (headless Chrome + FFmpeg).",
       "pairsWith": [
-        "silva-adapter",
-        "silva-platform",
-        "email-design"
-      ],
-      "lastVerified": "2026-08-01",
-      "verifiedBy": "notify-kit 4/4 green via tsx --test"
+        "studio-ui",
+        "demo-feature-video",
+        "silva-ship"
+      ]
+    },
+    {
+      "name": "silva-forecast",
+      "category": "plan",
+      "adaptedFrom": "PLYAZ raise model audit and rebuild (2026-08-29)",
+      "blurb": "Feed and extend the financial model a founder already has instead of building a second one, then prove the numbers are real. Ships a workbook auditor (circular references, dead named ranges, formula gaps across a month grid, baseline drift) and a replica runner that reads assumptions live from the workbook by named range so it cannot go stale, plus a one-flag sensitivity sweep. Carries the growth-loop ceiling rule that stops referral models compounding into fiction.",
+      "pairsWith": [
+        "silva-grill",
+        "silva-handoff"
+      ]
     },
     {
       "name": "silva-frontendmaster",
@@ -252,91 +240,25 @@
       ]
     },
     {
-      "name": "silva-spotify",
-      "category": "build",
-      "adaptedFrom": "Ritual Archive Spotify discography import (built 2026-07-13)",
-      "blurb": "Import an artist's Spotify discography into any app as structured releases (real track titles, durations, cover art, links) with zero auth. Zero-dep script hits Spotify's public embed pages, hydrates top tracks, groups same-release tracks into one EP/album entry via releaseDate + cover-art matching (with a CDN-host normalization gotcha documented). Release titles always need filling by hand, Spotify won't expose them unauthenticated. Includes the official Web API escalation path for full back-catalogs.",
+      "name": "silva-grill",
+      "category": "plan",
+      "adaptedFrom": "mattpocock/skills (grill-me, to-prd)",
+      "blurb": "Rex interrogates a sprawling brief until sharp, then writes a tight PRD in your voice.",
       "pairsWith": [
-        "silva-gram",
-        "silva-adapter"
-      ]
-    },
-    {
-      "name": "silva-motion",
-      "category": "build",
-      "adaptedFrom": "Ritual Archive hero + closing gesture (built 2026-07-13)",
-      "blurb": "Turn a static image into a living, web-ready ambient video for website heroes: one-command script chains Higgsfield Seedance 2.0 image-to-video, ffmpeg ping-pong looping (invisible restarts), web compression, and poster extraction. Ships the ambient prompt recipe (locked camera, gentle micro-motions only) and the premium frontend pattern: feathered masked scroll reveals instead of parallax, poster-behind fade-in, pause offscreen, mandatory lite-mode fallback. Includes the one-shot dissolve variant for closing gestures.",
-      "pairsWith": [
-        "higgsfield-generate",
-        "silva-gram",
-        "silva-frontendmaster"
-      ]
-    },
-    {
-      "name": "silva-android",
-      "category": "build",
-      "adaptedFrom": "Loo Pigeon native Android build (Kotlin/Compose, built 2026-07-22)",
-      "blurb": "Generate a native Android app end to end (idea or PRD to running APK) the way Loo Pigeon was built. Orchestrates brief, design system, Mobbin inspiration, brand assets, scaffold, build, and emulator screenshots through a shared app-manifest.json. Encodes the pins and gotchas that compile on the first try.",
-      "pairsWith": [
-        "silva-android-scaffold",
-        "silva-android-run",
-        "silva-mobbin",
-        "silva-android-design"
-      ]
-    },
-    {
-      "name": "silva-android-scaffold",
-      "category": "build",
-      "adaptedFrom": "Loo Pigeon skeleton (built 2026-07-22)",
-      "blurb": "Emit a buildable Compose project (MVVM, Hilt, Room, Navigation, MapLibre, WorkManager, Retrofit) from an app-manifest.json. Ships the exact version pins and config (KSP1, Square kotlinx converter, adaptive icon, JUnit5) that build green on the first assembleDebug.",
-      "pairsWith": [
-        "silva-android",
-        "silva-android-run",
-        "silva-android-design"
-      ]
-    },
-    {
-      "name": "silva-android-run",
-      "category": "build",
-      "adaptedFrom": "Loo Pigeon toolchain + emulator harness (built 2026-07-22)",
-      "blurb": "Bootstrap the Android toolchain if missing (local Temurin 21, SDK, emulator), boot an AVD headless, build the APK, install it, and screenshot every screen. Turns 'it compiles' into 'here is the app running'. Knows the JDK, KSP2, and MapLibre gotchas.",
-      "pairsWith": [
-        "silva-android-scaffold",
-        "silva-qa"
-      ],
-      "lastVerified": "2026-07-25",
-      "verifiedBy": "fired in a real session per Claude Code skillUsage telemetry (2 uses)"
-    },
-    {
-      "name": "silva-mobbin",
-      "category": "design",
-      "adaptedFrom": "Mobbin MCP wired into the Loo Pigeon design pass (2026-07-22)",
-      "blurb": "Pull real shipped-app UI references from Mobbin per screen and turn them into an actionable design-notes doc that maps each pattern to a named component. Inspiration becomes reviewable changes, not a mood board.",
-      "pairsWith": [
-        "silva-android-design",
-        "silva-frontendmaster"
-      ]
-    },
-    {
-      "name": "silva-android-design",
-      "category": "design",
-      "adaptedFrom": "Loo Pigeon design system + Higgsfield brand pass (2026-07-22)",
-      "blurb": "Generate a Compose design system (light and dark semantic tokens, a brand CompositionLocal, capped typography, reduced-motion) from a brand direction, plus branded launcher and screen art via Higgsfield (soul-id for a consistent mascot). Colour carries meaning, never colour alone.",
-      "pairsWith": [
-        "silva-mobbin",
-        "higgsfield-generate",
-        "higgsfield-soul-id"
-      ]
-    },
-    {
-      "name": "silva-skillsmith",
-      "category": "ops",
-      "adaptedFrom": "anthropics/skills (skill-creator) + mattpocock writing-great-skills + obra/superpowers (built 2026-07-28)",
-      "blurb": "Turn work you just finished into a registered, installable silva-skill, and keep the registry honest. Interrogates the work for the reusable technique (kills the idea if there is none), writes a trigger-rich SKILL.md, forges the runnable kit, upserts the registry.json entry (--entry-only registers an already-written skill without clobbering it), and lints the whole registry for house-rule and YAML-frontmatter violations that make skills silently uninstallable. The teeth for the skill-sync hard rule.",
-      "pairsWith": [
-        "silva-grill",
         "silva-arch",
-        "silva-qa"
+        "compound-engineering plan"
+      ]
+    },
+    {
+      "name": "silva-handoff",
+      "category": "ops",
+      "adaptedFrom": "the most-installed skill in the ecosystem, reskinned and wired to the LEARNINGS ratchet (built 2026-07-31)",
+      "blurb": "Write a durable handoff so the next session resumes a long build without re-deriving anything. /compact keeps what happened and drops WHY, which is exactly what the next session needs. Generates the mechanical half from live git state (branch, diff stat, untracked, stashes, verify command) and leaves TODO markers for the half only the session knows: why this approach, what was already ruled out, what is load-bearing but untested. --check fails while any TODO survives. Feeds docs/LEARNINGS.md.",
+      "pairsWith": [
+        "silva-lean",
+        "silva-tdd",
+        "silva-grill",
+        "silva-skillsmith"
       ],
       "lastVerified": "2026-07-31",
       "verifiedBy": "kit script executed end to end on this machine 2026-07-31, output reviewed"
@@ -355,62 +277,6 @@
       "verifiedBy": "kit script executed end to end on this machine 2026-07-31, output reviewed"
     },
     {
-      "name": "silva-handoff",
-      "category": "ops",
-      "adaptedFrom": "the most-installed skill in the ecosystem, reskinned and wired to the LEARNINGS ratchet (built 2026-07-31)",
-      "blurb": "Write a durable handoff so the next session resumes a long build without re-deriving anything. /compact keeps what happened and drops WHY, which is exactly what the next session needs. Generates the mechanical half from live git state (branch, diff stat, untracked, stashes, verify command) and leaves TODO markers for the half only the session knows: why this approach, what was already ruled out, what is load-bearing but untested. --check fails while any TODO survives. Feeds docs/LEARNINGS.md.",
-      "pairsWith": [
-        "silva-lean",
-        "silva-tdd",
-        "silva-grill",
-        "silva-skillsmith"
-      ],
-      "lastVerified": "2026-07-31",
-      "verifiedBy": "kit script executed end to end on this machine 2026-07-31, output reviewed"
-    },
-    {
-      "name": "silva-cso",
-      "category": "test",
-      "adaptedFrom": "gstack /cso + Trail of Bits semgrep/CodeQL practice (built 2026-07-31)",
-      "blurb": "Security review covering both halves: what scanners find (gitleaks over git history, semgrep via uvx, npm audit, tracked-credential check) and what only reading finds (broken authorization, tenant bleed, IDOR, webhook replay, client-side price). Refuses to report a clean bill of health for a scanner that did not run, so a missing tool degrades the verdict to INCOMPLETE instead of PASS. Gated into silva-ship pre-flight.",
-      "pairsWith": [
-        "silva-ship",
-        "silva-payments",
-        "silva-storage",
-        "silva-tdd"
-      ],
-      "lastVerified": "2026-07-31",
-      "verifiedBy": "kit script executed end to end on this machine 2026-07-31, output reviewed"
-    },
-    {
-      "name": "silva-tdd",
-      "category": "test",
-      "adaptedFrom": "test-driven-development, the #1 skill on every curated essentials list (built 2026-07-31)",
-      "blurb": "Enforce RED-GREEN-REFACTOR while the code is written, not after. The gate is mechanical: it records the RED run and refuses GREEN unless a genuine failure was captured first, and it distinguishes a FAILING test from a BROKEN one (bad import, TS error, no test files) because an exit code of 1 is not a failing assertion. Catches the four ways a test passes without testing anything. Wires to the Vitest ratchet.",
-      "pairsWith": [
-        "silva-debug",
-        "silva-qa",
-        "silva-cso",
-        "silva-handoff"
-      ],
-      "lastVerified": "2026-07-31",
-      "verifiedBy": "kit script executed end to end on this machine 2026-07-31, output reviewed"
-    },
-    {
-      "name": "silva-debug",
-      "category": "test",
-      "adaptedFrom": "systematic-debugging, #2 on every curated essentials list (built 2026-07-31)",
-      "blurb": "Four-phase root-cause tracing (reproduce on demand, bisect, explain, fix at the right layer) instead of guessing and patching. The journal forces a --predicts field on every hypothesis so theories are falsifiable before the experiment, refuses a theory you already refuted (the hour-three mistake), rejects hedge words and bare categories as mechanisms, and will not close a session without both a mechanism and a regression test path.",
-      "pairsWith": [
-        "silva-tdd",
-        "silva-arch",
-        "silva-qa",
-        "silva-lean"
-      ],
-      "lastVerified": "2026-07-31",
-      "verifiedBy": "kit script executed end to end on this machine 2026-07-31, output reviewed"
-    },
-    {
       "name": "silva-ledger",
       "category": "ops",
       "adaptedFrom": "Mission Control image-lane sessions (2026-08-05), where three days of work lived only in a chat transcript",
@@ -419,6 +285,133 @@
         "silva-handoff",
         "silva-ship",
         "silva-cso"
+      ]
+    },
+    {
+      "name": "silva-mobbin",
+      "category": "design",
+      "adaptedFrom": "Mobbin MCP wired into the Loo Pigeon design pass (2026-07-22)",
+      "blurb": "Pull real shipped-app UI references from Mobbin per screen and turn them into an actionable design-notes doc that maps each pattern to a named component. Inspiration becomes reviewable changes, not a mood board.",
+      "pairsWith": [
+        "silva-android-design",
+        "silva-frontendmaster"
+      ]
+    },
+    {
+      "name": "silva-motion",
+      "category": "build",
+      "adaptedFrom": "Ritual Archive hero + closing gesture (built 2026-07-13)",
+      "blurb": "Turn a static image into a living, web-ready ambient video for website heroes: one-command script chains Higgsfield Seedance 2.0 image-to-video, ffmpeg ping-pong looping (invisible restarts), web compression, and poster extraction. Ships the ambient prompt recipe (locked camera, gentle micro-motions only) and the premium frontend pattern: feathered masked scroll reveals instead of parallax, poster-behind fade-in, pause offscreen, mandatory lite-mode fallback. Includes the one-shot dissolve variant for closing gestures.",
+      "pairsWith": [
+        "higgsfield-generate",
+        "silva-gram",
+        "silva-frontendmaster"
+      ]
+    },
+    {
+      "name": "silva-notify",
+      "category": "build",
+      "adaptedFrom": "Plyaz monorepo (@plyaz/notifications / Core.notifications)",
+      "blurb": "Swappable email/SMS/push behind Core.notifications. Runnable kit: BaseNotificationAdapter + mock with an inspectable outbox, SendGrid template. Built on silva-adapter.",
+      "pairsWith": [
+        "silva-adapter",
+        "silva-platform",
+        "email-design"
+      ],
+      "lastVerified": "2026-08-01",
+      "verifiedBy": "notify-kit 4/4 green via tsx --test"
+    },
+    {
+      "name": "silva-og",
+      "category": "design",
+      "adaptedFrom": "Built 21 Aug 2026 from the notchylimit.com OG failure: every tag pointed at a domain with no DNS record.",
+      "blurb": "Render a professional OG card or social thumbnail from a live site by screenshotting it and composing a branded card around it, then drop it into Google Drive. Uses the Chrome already on the machine: zero deps, zero image credits, deterministic. Also diagnoses why a share card is not appearing, which is usually a wrong domain, a missing og:image, a square where 1.91:1 is needed, or an unbusted platform cache.",
+      "pairsWith": [
+        "silva-poster",
+        "higgsfield-generate",
+        "silva-ship"
+      ]
+    },
+    {
+      "name": "silva-payments",
+      "category": "build",
+      "adaptedFrom": "Plyaz monorepo (@plyaz/payments / Core.payments)",
+      "blurb": "Swappable payments (Stripe) behind Core.payments with idempotency + webhook verify done right. Runnable kit: BasePaymentAdapter + idempotent, refund-safe mock, Stripe template. Built on silva-adapter.",
+      "pairsWith": [
+        "silva-adapter",
+        "silva-platform",
+        "stripe-integration"
+      ],
+      "lastVerified": "2026-08-01",
+      "verifiedBy": "payments-kit 4/4 green via tsx --test"
+    },
+    {
+      "name": "silva-platform",
+      "category": "build",
+      "adaptedFrom": "Plyaz monorepo (@plyaz/core SDK architecture)",
+      "blurb": "Scaffolds a thin-app + core-SDK monorepo. Ships a runnable, tested core kit (ServiceRegistry, BaseDomainService, Core facade, errors/config/logger) plus a zero-dep domain generator CLI (forge).",
+      "pairsWith": [
+        "silva-adapter",
+        "silva-cms",
+        "compound-engineering plan"
+      ],
+      "lastVerified": "2026-08-01",
+      "verifiedBy": "platform-kit 8/8 + forge CLI suite green via tsx --test"
+    },
+    {
+      "name": "silva-post",
+      "category": "ship",
+      "adaptedFrom": "Mission Control approval gate + One CLI + Claude-in-Chrome (built 2026-06-26)",
+      "blurb": "Posts to a channel via the best path (One CLI / Zapier / native MCP) and falls back to browser automation when the API is blocked (X credits depleted, no API tier, quota). Knows the channel playbook. Confirms every public post.",
+      "pairsWith": [
+        "content-studio",
+        "social-media-carousel",
+        "silva-radar"
+      ]
+    },
+    {
+      "name": "silva-poster",
+      "category": "ship",
+      "adaptedFrom": "Mission Control PLYAZ poster lane (built 2026-08-11): design-system rendering that replaced the generative image lane",
+      "blurb": "Render social images from a brand's real design system instead of generating them, via the Chrome already installed. Zero deps, zero credits, deterministic output. Ships the working headless renderer plus a brand adapter registry, and documents the three traps (Chrome not exiting, remote @import stalling virtual time, cleanup racing the kill).",
+      "pairsWith": [
+        "silva-adapter",
+        "silva-post",
+        "silva-frontendmaster"
+      ]
+    },
+    {
+      "name": "silva-qa",
+      "category": "test",
+      "adaptedFrom": "garrytan/gstack (/qa)",
+      "blurb": "Drives a real browser through every flow, finds bugs, auto-writes regression tests.",
+      "pairsWith": [
+        "silva-ship",
+        "webapp-testing",
+        "browser-qa"
+      ],
+      "lastVerified": "2026-07-02",
+      "verifiedBy": "fired in a real session per Claude Code skillUsage telemetry (1 use)"
+    },
+    {
+      "name": "silva-radar",
+      "category": "research",
+      "adaptedFrom": "mvanhorn/last30days + Panniantong/agent-reach",
+      "blurb": "Researches what people say about a topic now (free-first), turns it into content/trend/competitor/lead signal.",
+      "pairsWith": [
+        "content-studio",
+        "creator-radar",
+        "ai_agency_lead_pipeline"
+      ]
+    },
+    {
+      "name": "silva-ship",
+      "category": "ship",
+      "adaptedFrom": "garrytan/gstack (/ship, /land-and-deploy, /canary)",
+      "blurb": "Pre-flight checks, Vercel deploy, canary verify, rollback plan. Gated on prod.",
+      "pairsWith": [
+        "silva-qa",
+        "deploy-to-vercel"
       ]
     },
     {
@@ -435,36 +428,54 @@
       "verifiedBy": "Built silva-base end to end against it: 85 files, shopify theme check clean across 81, verify.mjs clean. Skill also caught three of its own wrong claims (2026-08-12)"
     },
     {
-      "name": "silva-poster",
-      "category": "ship",
-      "adaptedFrom": "Mission Control PLYAZ poster lane (built 2026-08-11): design-system rendering that replaced the generative image lane",
-      "blurb": "Render social images from a brand's real design system instead of generating them, via the Chrome already installed. Zero deps, zero credits, deterministic output. Ships the working headless renderer plus a brand adapter registry, and documents the three traps (Chrome not exiting, remote @import stalling virtual time, cleanup racing the kill).",
-      "pairsWith": [
-        "silva-adapter",
-        "silva-post",
-        "silva-frontendmaster"
-      ]
-    },
-    {
-      "name": "silva-og",
-      "category": "design",
-      "adaptedFrom": "Built 21 Aug 2026 from the notchylimit.com OG failure: every tag pointed at a domain with no DNS record.",
-      "blurb": "Render a professional OG card or social thumbnail from a live site by screenshotting it and composing a branded card around it, then drop it into Google Drive. Uses the Chrome already on the machine: zero deps, zero image credits, deterministic. Also diagnoses why a share card is not appearing, which is usually a wrong domain, a missing og:image, a square where 1.91:1 is needed, or an unbusted platform cache.",
-      "pairsWith": [
-        "silva-poster",
-        "higgsfield-generate",
-        "silva-ship"
-      ]
-    },
-    {
-      "name": "silva-forecast",
-      "category": "plan",
-      "adaptedFrom": "PLYAZ raise model audit and rebuild (2026-08-29)",
-      "blurb": "Feed and extend the financial model a founder already has instead of building a second one, then prove the numbers are real. Ships a workbook auditor (circular references, dead named ranges, formula gaps across a month grid, baseline drift) and a replica runner that reads assumptions live from the workbook by named range so it cannot go stale, plus a one-flag sensitivity sweep. Carries the growth-loop ceiling rule that stops referral models compounding into fiction.",
+      "name": "silva-skillsmith",
+      "category": "ops",
+      "adaptedFrom": "anthropics/skills (skill-creator) + mattpocock writing-great-skills + obra/superpowers (built 2026-07-28)",
+      "blurb": "Turn work you just finished into a registered, installable silva-skill, and keep the registry honest. Interrogates the work for the reusable technique (kills the idea if there is none), writes a trigger-rich SKILL.md, forges the runnable kit, upserts the registry.json entry (--entry-only registers an already-written skill without clobbering it), and lints the whole registry for house-rule and YAML-frontmatter violations that make skills silently uninstallable. The teeth for the skill-sync hard rule.",
       "pairsWith": [
         "silva-grill",
-        "silva-handoff"
+        "silva-arch",
+        "silva-qa"
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "kit script executed end to end on this machine 2026-07-31, output reviewed"
+    },
+    {
+      "name": "silva-spotify",
+      "category": "build",
+      "adaptedFrom": "Ritual Archive Spotify discography import (built 2026-07-13)",
+      "blurb": "Import an artist's Spotify discography into any app as structured releases (real track titles, durations, cover art, links) with zero auth. Zero-dep script hits Spotify's public embed pages, hydrates top tracks, groups same-release tracks into one EP/album entry via releaseDate + cover-art matching (with a CDN-host normalization gotcha documented). Release titles always need filling by hand, Spotify won't expose them unauthenticated. Includes the official Web API escalation path for full back-catalogs.",
+      "pairsWith": [
+        "silva-gram",
+        "silva-adapter"
       ]
+    },
+    {
+      "name": "silva-storage",
+      "category": "build",
+      "adaptedFrom": "Plyaz monorepo (@plyaz/storage / Core.storage)",
+      "blurb": "Swappable file storage (Supabase/R2/S3) behind Core.storage. Runnable kit: BaseStorageAdapter + InMemory adapter (put/get/delete/signed-urls), Supabase + R2 templates. Built on silva-adapter.",
+      "pairsWith": [
+        "silva-adapter",
+        "silva-cms",
+        "silva-platform"
+      ],
+      "lastVerified": "2026-08-01",
+      "verifiedBy": "storage-kit 5/5 green via tsx --test"
+    },
+    {
+      "name": "silva-tdd",
+      "category": "test",
+      "adaptedFrom": "test-driven-development, the #1 skill on every curated essentials list (built 2026-07-31)",
+      "blurb": "Enforce RED-GREEN-REFACTOR while the code is written, not after. The gate is mechanical: it records the RED run and refuses GREEN unless a genuine failure was captured first, and it distinguishes a FAILING test from a BROKEN one (bad import, TS error, no test files) because an exit code of 1 is not a failing assertion. Catches the four ways a test passes without testing anything. Wires to the Vitest ratchet.",
+      "pairsWith": [
+        "silva-debug",
+        "silva-qa",
+        "silva-cso",
+        "silva-handoff"
+      ],
+      "lastVerified": "2026-07-31",
+      "verifiedBy": "kit script executed end to end on this machine 2026-07-31, output reviewed"
     }
   ],
   "externalDeps": {
