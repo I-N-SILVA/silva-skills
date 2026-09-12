@@ -476,6 +476,20 @@
       ],
       "lastVerified": "2026-07-31",
       "verifiedBy": "kit script executed end to end on this machine 2026-07-31, output reviewed"
+    },
+    {
+      "name": "silva-site",
+      "category": "build",
+      "adaptedFrom": "web-studio kit (5 niche directions) + the agency mockup post-mortem",
+      "blurb": "Build and deploy a local business website from a lead or intake form. Researches their existing site, drafts a config with every guess tagged NEEDS CHECK, deploys a private Vercel preview. Production is gated and blocked while anything is unverified.",
+      "pairsWith": [
+        "silva-ship",
+        "silva-frontendmaster",
+        "local-lead-finder",
+        "silva-qa"
+      ],
+      "lastVerified": "2026-09-12",
+      "verifiedBy": "built + deployed a real lead (Edwards Plumbing) end to end; production gate verified to exit 1 with 9 NEEDS CHECK fields"
     }
   ],
   "externalDeps": {
