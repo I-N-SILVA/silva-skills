@@ -490,6 +490,59 @@
       ],
       "lastVerified": "2026-09-12",
       "verifiedBy": "built + deployed a real lead (Edwards Plumbing) end to end; production gate verified to exit 1 with 9 NEEDS CHECK fields"
+    },
+    {
+      "name": "silva-deep",
+      "category": "build",
+      "adaptedFrom": "Lauren Tan pstack (poteto-mode) via ericlitman/open-pstack",
+      "blurb": "Go deep before fast. Routes a task to the right lane, names the data shape first, proves it in the real app.",
+      "pairsWith": [
+        "silva-grill",
+        "silva-arch",
+        "silva-tdd",
+        "silva-qa",
+        "silva-ship"
+      ],
+      "lastVerified": "2026-09-14",
+      "verifiedBy": "check-rails.mjs run against mission-control; caught 58 real em dashes in an authored doc and the live :4321 server"
+    },
+    {
+      "name": "silva-arena",
+      "category": "build",
+      "adaptedFrom": "Lauren Tan pstack (arena) via ericlitman/open-pstack",
+      "blurb": "Four lanes at the same task in isolated worktrees, then pick a base and graft the losers in.",
+      "pairsWith": [
+        "silva-deep",
+        "silva-blast"
+      ],
+      "lastVerified": "2026-09-14",
+      "verifiedBy": "arena-setup.mjs create + status + clean verified on the studio-ui repo"
+    },
+    {
+      "name": "silva-blast",
+      "category": "quality",
+      "adaptedFrom": "Lauren Tan pstack (blast-radius) via ericlitman/open-pstack",
+      "blurb": "What a diff breaks elsewhere, then prove the one fact it is safe because of by running code.",
+      "pairsWith": [
+        "silva-qa",
+        "silva-cso",
+        "code-review"
+      ],
+      "lastVerified": "2026-09-14",
+      "verifiedBy": "blast-surfaces.mjs found the real consumers of config/email-noise.json and /api/agency-send-queue in mission-control"
+    },
+    {
+      "name": "silva-prove",
+      "category": "quality",
+      "adaptedFrom": "Lauren Tan pstack (create-verification-skill) via ericlitman/open-pstack",
+      "blurb": "Generate a project-local verification skill that drives the real app and captures evidence.",
+      "pairsWith": [
+        "silva-qa",
+        "silva-tdd",
+        "silva-deep"
+      ],
+      "lastVerified": "2026-09-14",
+      "verifiedBy": "scaffold-verify.mjs interviewed mission-control (flagged the port as a guess, correctly) and wrote a full skill on a scratch repo"
     }
   ],
   "externalDeps": {
