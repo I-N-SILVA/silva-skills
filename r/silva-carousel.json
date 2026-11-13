@@ -1,0 +1,15 @@
+{
+  "name": "silva-carousel",
+  "category": "ship",
+  "blurb": "Turn a product or build into a LinkedIn document carousel from real screenshots. Ships a scroll-reveal-safe screenshot helper (desktop + phone) and a deck-JSON renderer (cover, shot, list, stat, flow diagram, code, keyword CTA) that outputs a 1080x1350 PDF plus PNGs via system Chrome. Bakes in the shot-cleaning rules: no third-party copyrighted content, nothing that promotes piracy, no unbackable claims.",
+  "adaptedFrom": "Ian's LinkedIn build-in-public system (built 2026-11-13): real-screenshot carousels for Heart Priestess, QLICO, MUSKI, Satori",
+  "pairsWith": [
+    "silva-poster",
+    "silva-post",
+    "content-calendar"
+  ],
+  "lastVerified": null,
+  "verifiedBy": null,
+  "fileCount": 0,
+  "files": []
+}
