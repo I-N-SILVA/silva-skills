@@ -1,0 +1,18 @@
+{
+  "slides": [
+    { "kind": "cover", "title": "I’m building a website for a tarot reader in London.", "sub": "Every decision so far, including the ones I got wrong.", "img": "../../shots/heart-desk.png" },
+    { "kind": "statement", "title": "The site has one job: get a stranger to book a reading.", "body": "If a section doesn’t move someone closer to that, it goes." },
+    { "kind": "screen", "title": "I built three themes, not one.", "body": "Mood boards lie. She picked on her own phone, with her gut. <b>She chose the green one.</b>", "img": "../../shots/heart-offerings.png", "fig": "Fig. 03 · Offerings, theme 2 of 3" },
+    { "kind": "screen", "title": "The hook is a deck you can actually draw.", "body": "22 cards. Hold a question, pick one. A brochure becomes something you do.", "img": "../../shots/heart-deck.png", "fig": "Fig. 04 · The draw" },
+    { "kind": "stat", "big": "1 tap", "title": "The card you draw pre-fills the booking form.", "body": "If I could keep only one call to action on the whole site, it would be this one." },
+    { "kind": "screen", "title": "Reviews go where the doubt is.", "body": "They used to sit under the gallery. Now they come straight after the deck, the moment people decide.", "img": "../../shots/heart-reviews.png", "fig": "Fig. 06 · Reviews, moved up" },
+    { "kind": "phones", "title": "Built for one thumb first.", "body": "The floating booking button hides itself over the deck and the form.", "imgs": ["../../shots/heart-mob-hero.png", "../../shots/heart-mob-deck.png"] },
+    { "kind": "list", "title": "What’s still costing her bookings", "items": [
+      "No price or session length anywhere | People won’t write in just to ask.",
+      "A contact form where a calendar should be | Every extra step loses someone.",
+      "No reply-time promise | “I reply within 2 days” removes the worry.",
+      "Nothing for people not ready yet | They leave and never come back."
+    ], "foot": "Fixing these next. Part 2 next week." },
+    { "kind": "cta", "title": "The full audit is a 10-point checklist.", "body": "The exact list I run on every small business site before it goes live.", "keyword": "LEADS", "offer": "Comment LEADS and I’ll send it to you." }
+  ]
+}
