@@ -38,10 +38,16 @@ Kit in `kit/` (copy into the content folder, edit the CLIPS and STORIES objects)
    `footage/<clip>.json`. Steps that start with `_` are setup and run before recording starts.
    `safe: true` blocks every non-GET request and serves listed endpoints from `fixtures/`. Use it for
    any app with real side effects or private data (Mission Control approvals push to Buffer).
-2. `story.mjs`: one HyperFrames project per story and size (1080x1920, 1080x1080). Real footage
-   fills the frame, and a virtual camera (Screen Studio style) arrives on each keyframe on time and
-   holds. Gaps over 2.5s become a slow drift. Captions sit on a dark card, and the iamnsilva brand is
-   on the text cards and end card.
+2. `story.mjs` (v2 production layer): one HyperFrames project per story and size (v 1080x1920,
+   sq 1080x1080, yt 1920x1080). The footage sits on a studio canvas: a rounded, shadowed screen over
+   drifting brand-light blobs, a vignette and film grain. Phone footage gets a phone-shaped screen on
+   16:9. The camera eases (expo) onto each keyframe and holds, with motion blur scaled to the travel
+   and a press-in on taps. Gaps over 2.5s become a slow drift. Captions land word by word: Inter 600
+   for normal words, Newsreader italic at about 1.5x for the `<em>` emphasis. The first beat is fully
+   on screen at frame 0, for the thumbnail.
+   Music: a loudness-normalised bed (-16 LUFS) that fades in and out. Source it from ElevenLabs Music
+   through the Higgsfield CLI (about 3 credits per 22s, instrumental), or from the HeyGen catalog
+   after `npx hyperframes auth login`.
 3. `sfx.mjs`: synthesised tap, click, whoosh and chime. Seeded, license-free, byte-identical.
    Platform music gets added on top in-app.
 
@@ -72,6 +78,8 @@ as part of a release.
 
 ## Gotchas
 
+00. **Animate transforms only.** letter-spacing and other layout properties snap to whole pixels
+   and stutter under seek-by-frame capture (`gsap_non_transform_motion`).
 0. **Privacy before pixels.** Never screen-capture the live desktop: it showed private WhatsApp and
    LINE messages. Film in a separate headless browser. Swap real third parties (leads, emails, client
    names) for fixtures, and check every recording for account emails before using it.
