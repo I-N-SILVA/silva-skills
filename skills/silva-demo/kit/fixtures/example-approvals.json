@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "pending": [
+    {
+      "id": "demo-1", "createdAt": "2026-11-22T06:12:00.000Z", "status": "pending", "dedupeKey": "demo:1", "kind": "email",
+      "summary": "Teardown outreach: Hartley & Daughters Florist (Florist, Kettering) score 41",
+      "preview": "To: hello@hartley-florist.example\nSubject: Quick teardown of your site\n\nHi Hartley team,\n\nI had a look at your site on a phone. Three things I'd fix first:\n\n1. It takes about 9 seconds to show anything on 4G.\n2. The order button sits below three photos.\n3. There's no search description for Google.\n\nHappy to walk you through it on a free 20-minute call, no pitch.\n\nIan",
+      "action": { "type": "agency-outreach", "draftId": "demo-1", "email": "hello@hartley-florist.example", "business": "Hartley & Daughters Florist", "variant": "teardown", "lead": { "niche": "Florist", "city": "Kettering", "website": "https://hartley-florist.example/" }, "pecr": "unknown" }
+    },
+    {
+      "id": "demo-2", "createdAt": "2026-11-22T06:14:00.000Z", "status": "pending", "dedupeKey": "demo:2", "kind": "email",
+      "summary": "Teardown outreach: Northside Bike Repair (Bike shop, Wellingborough) score 38",
+      "preview": "To: hello@northside-bikes.example\nSubject: Quick teardown of your site\n\nHi Northside team,\n\nYour booking form doesn't load on a phone, so anyone searching 'bike repair near me' bounces.\n\nHappy to walk you through a fix on a free 20-minute call.\n\nIan",
+      "action": { "type": "agency-outreach", "draftId": "demo-2", "email": "hello@northside-bikes.example", "business": "Northside Bike Repair", "variant": "teardown", "lead": { "niche": "Bike shop", "city": "Wellingborough", "website": "https://northside-bikes.example/" }, "pecr": "unknown" }
+    },
+    {
+      "id": "demo-3", "createdAt": "2026-11-22T06:20:00.000Z", "status": "pending", "dedupeKey": "demo:3", "kind": "email",
+      "summary": "Teardown outreach: The Copper Kettle Cafe (Cafe, Rushden) score 36",
+      "preview": "To: hello@copper-kettle.example\nSubject: Quick teardown of your site\n\nHi Copper Kettle team,\n\nYour menu is a 6MB PDF. On a phone it takes longer to open than it does to walk past.\n\nHappy to show you a faster version, free 20-minute call.\n\nIan",
+      "action": { "type": "agency-outreach", "draftId": "demo-3", "email": "hello@copper-kettle.example", "business": "The Copper Kettle Cafe", "variant": "teardown", "lead": { "niche": "Cafe", "city": "Rushden", "website": "https://copper-kettle.example/" }, "pecr": "unknown" }
+    }
+  ]
+}

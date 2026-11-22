@@ -27,6 +27,32 @@ Pick the renderer that matches the ask. Do not build a hyperframes composition w
 hyperframes is a TS/JS CLI + engine (Puppeteer-driven Chrome + FFmpeg, Apache 2.0). Install per its repo
 (`heygen-com/hyperframes`), confirm FFmpeg is present. Local render or AWS Lambda for distributed.
 
+## The story method (default, since Ian rejected explainer cuts on 18 Nov 2026)
+A demo shows a person using the product in one real moment. It never shows the stack, diagrams or
+code. Shape: the pain (one line) -> the product used to fix it (real footage, full frame) -> the payoff
+-> one CTA. Captions tell the story ("Sofia can't eat gluten.") instead of naming features.
+
+Kit in `kit/` (copy into the content folder, edit the CLIPS and STORIES objects):
+1. `capture.mjs`: films a live web app in system Chrome through a CDP screencast at 3x phone resolution,
+   with visible tap rings. It logs every tap with its timestamp and footage coordinates to
+   `footage/<clip>.json`. Steps that start with `_` are setup and run before recording starts.
+   `safe: true` blocks every non-GET request and serves listed endpoints from `fixtures/`. Use it for
+   any app with real side effects or private data (Mission Control approvals push to Buffer).
+2. `story.mjs`: one HyperFrames project per story and size (1080x1920, 1080x1080). Real footage
+   fills the frame, and a virtual camera (Screen Studio style) arrives on each keyframe on time and
+   holds. Gaps over 2.5s become a slow drift. Captions sit on a dark card, and the iamnsilva brand is
+   on the text cards and end card.
+3. `sfx.mjs`: synthesised tap, click, whoosh and chime. Seeded, license-free, byte-identical.
+   Platform music gets added on top in-app.
+
+Paths: `story.mjs` reads brand fonts from `../v2/fonts` and the mark from `../v2/assets/aa-mark.png`
+(the iamnsilva kit, also in `silva-carousel/kit/brand-iamnsilva`). Repoint `FONTS` for another brand,
+and never mix brands from the matrix in one video.
+
+Workflow: probe the app (screenshots of each step) -> find the emotional flow already in the product
+-> capture -> contact-sheet the footage -> write the story and camera -> `hyperframes check` -> snapshot at
+every beat and fix what you see -> render with `-q delivery`.
+
 ## Build a demo
 1. **Pull the look from studio-ui.** Reuse the real components and tokens. The demo should look like the
    product because it is the product. No bespoke one-off styling unless the demo needs a camera-only flourish.
@@ -45,6 +71,10 @@ Outbound posting goes through the approval gate, never auto-posted. Hand to silv
 as part of a release.
 
 ## Gotchas
+
+0. **Privacy before pixels.** Never screen-capture the live desktop: it showed private WhatsApp and
+   LINE messages. Film in a separate headless browser. Swap real third parties (leads, emails, client
+   names) for fixtures, and check every recording for account emails before using it.
 
 1. **Deterministic means no wall clock and no randomness.** `Date.now()`, `Math.random()` and
    anything driven by real elapsed time make the render differ every pass, which throws away the
