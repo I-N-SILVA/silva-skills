@@ -555,6 +555,18 @@
         "silva-post",
         "content-calendar"
       ]
+    },
+    {
+      "name": "silva-preview",
+      "category": "build",
+      "adaptedFrom": "web-studio/preview-kit (Craig + Denver previews, 28 Nov 2026)",
+      "blurb": "Instagram prospect to premium one-page preview: design folders (pine, pearl, stage), GSAP/Lenis motion system, one JSON per client, public Vercel link via deploy.mjs. Ian sees every link before any DM.",
+      "pairsWith": [
+        "silva-site",
+        "silva-gram"
+      ],
+      "lastVerified": "2026-11-28",
+      "verifiedBy": "two previews built, screenshot-checked at 1440 and 390, deployed with HTTP 200"
     }
   ],
   "externalDeps": {
