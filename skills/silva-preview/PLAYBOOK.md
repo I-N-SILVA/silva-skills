@@ -47,8 +47,9 @@ Low-res is fine for a preview; the follow-up asks them for originals.
 Photo picking (learned on Craig, 29 Nov): scroll their WHOLE grid, not just the top 12. Pro shots often sit
 in collab posts (e.g. Breath of Life School shoots). Best hero = the person in their element with warm,
 cinematic light and no text overlay (Craig's sauna reel frame beat the crowd shot). Reels: open the post and
-zoom-capture a clean frame, then crop off captions. Check who owns any logo in a collab post before using it
-as the client's brand (the "Breath of Life" symbol is the school's, not Craig's).
+zoom-capture a clean frame, then crop off captions. For a logo in a collab post, open the collaborator list: if the client is listed
+(Craig is a Breath of Life collaborator), use it. Redraw a simple line mark as inline SVG (pine `markSvg`) instead of
+using a low-res screenshot, and build the hero around it (`hero.layout: "mark"`, `mark: true`, `favicon.svg`).
 
 ## 3. Pick a design (2 min)
 
