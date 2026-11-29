@@ -21,6 +21,23 @@ Target: about 60 to 90 minutes per preview once you've done one.
 - **Their words beat ours.** Use their bio line, a caption, a quote. Mark everything you wrote as
   NEEDS CHECK in `_status`.
 
+## 0a. The taste bar (what Ian approves and rejects)
+
+Approved (Craig, 29 Nov, after four rounds): **editorial, restrained, cinematic.** Inset dark photo frame,
+one thin serif for every heading (Instrument Serif), quiet sans for body, the client's own mark as
+hairline line art, facts on hairline dividers, one accent colour taken from their brand.
+
+Rejected, never again:
+- "Low effort": a template with their name dropped in, generic hero, stock layout.
+- "AI slop": sparkle icons, icon bubbles, glass cards, gradient blobs.
+- "Childish": SaaS tropes on a wellness brand. Hard offset shadows, floating chips, outlined uppercase
+  headline, status pills, dotted grids (Lumina-style). References give structure and polish, not toys.
+- "Images in the middle of nowhere": photos that don't belong to a section or a sentence.
+- "Laggy": filters, blur, smooth-scroll libraries on the hero.
+
+The fastest route to approval: start from pine `hero.layout: "cinema"` + `intro`, then change palette,
+photo and mark for the client. Invent a new hero only when their brand clearly needs it.
+
 ## 0b. References first (every time, at least 5)
 
 Before any CSS: Superdesign library (landing pages), awwwards.com/websites, siteinspire.com, Mobbin MCP
@@ -30,7 +47,7 @@ Studio_DAD and Ink Studio (Awwwards), The Future In Black (SiteInspire), Headspa
 ## The pipeline at a glance
 
 Find (IG search, no real site) → DM (comment first, 8/day) → they say yes → read profile → photos →
-pick design → preview.json → build → mobile + fps check → deploy → link to Ian → draft closing
+references (5+) → pick design → preview.json → build → deploy → review.mjs + look → fps check → link to Ian → draft closing
 message in their thread → Ian sends → form + Drive → refine → go live.
 
 ## 1. Read the profile (10 min)
@@ -48,6 +65,12 @@ so: open each good post, then `computer zoom` on the media region with `save_to_
 (scale 1), and crop out Instagram UI with ffmpeg. Save to `clients/<slug>/photos/`.
 Pick: 1 hero (a person in their element beats scenery), 3 or 4 for sessions, 1 for about.
 Low-res is fine for a preview; the follow-up asks them for originals.
+
+**Photo budget: every photo appears once.** Count slots before writing config: hero 1, intro 1, one per
+session card, about 1, closing 1. Craig had 5 photos for 8 slots and the review caught three repeats.
+If the grid can't fill the slots: fewer session cards (move the rest into About creds), text-only About
+(`about.photo: ""`), photo-free closing panel with their mark (`final.photo: ""`). Never repeat, never
+stretch a 700px photo full-bleed without a heavy overlay.
 
 
 Photo picking (learned on Craig, 29 Nov): scroll their WHOLE grid, not just the top 12. Pro shots often sit
@@ -71,6 +94,23 @@ Each design is a folder in `designs/` with `template.mjs` + `style.css`. Motion 
 Need a new feel? Copy the closest folder, change the palette and the one hero idea. Never add
 if-branches to `build.mjs`.
 
+### Pine section library (switch with config, no code)
+
+| Section | Config | What it is |
+|---|---|---|
+| Hero, cinema (default) | `hero.layout: "cinema"`, `hero.lines[]`, `hero.facts[[a,b]]`, `mark: true` | Inset dark photo frame, serif headline bottom left, copy + CTAs bottom right, hairline symbol, fact row. Turns every heading on the page serif. |
+| Hero, mark | `hero.layout: "mark"`, `titleL`, `titleR` | Their symbol is the layout, portrait in the centre circle. |
+| Hero, bold | `hero.layout: "bold"` | Lumina-style. Rejected as childish for wellness. Keep for loud brands only. |
+| Hero, split (fallback) | no layout | Copy left, arched portrait right. |
+| Intro | `intro{photo, role, offers[[title,"",line]], rooms[], roomsLabel}` | Portrait + serif statement that lights up on scroll + "who it's for" on hairlines. Replaces the heavy statement + marquee. Don't repeat the sessions here. |
+| Sessions | `sessions.items[]` | Stacked sticky cards (desktop), serif titles. 3 is plenty. |
+| About | `about{photo or "", paras, creds}` | Photo + story, or text-only two columns when no photo is left. |
+| Steps, venues, FAQ | `steps`, `venues`, `faq` | Hairline editorial versions under the cinema hero. |
+| Closing | `final{photo or ""}` | Inset panel; with no photo it shows their mark on pine. |
+
+Brand mark: `mark: true` + `favicon.svg` uses `markSvg` in pine (Craig's two arcs, stem, circle). For a new
+client with a simple line logo, add their geometry next to `markSvg` and keep the same hooks.
+
 ## 4. Write the config (20 min)
 
 `clients/<slug>/preview.json`. Copy Craig's (pine) or Denver's (pearl) and replace every word.
@@ -84,9 +124,14 @@ node preview-kit/build.mjs --slug <slug>          # local build into preview-kit
 node preview-kit/deploy.mjs --slug <slug>         # public link: https://silva-preview-<slug>.vercel.app
 ```
 
-Before sharing, screenshot at 1440 and at 390 wide (inject `rm` class + cap `.hero` height for
-full-page shots, see the session notes). Check: giant word fits the width, nothing scrolls
-sideways, menu opens, buttons are thumb-sized, no orphan words in the headline.
+```bash
+node preview-kit/review.mjs --slug <slug>         # quality gate, writes clients/<slug>/review/
+```
+
+`review.mjs` opens the live page in system Chrome at 1440 and 390 (reduced motion, lazy images
+loaded), saves full-page + per-section screenshots and REPORT.md. It flags: repeated photos, soft
+(upscaled) photos, sideways scroll, more than 2 to 3 type families, missing og:image, dead links, small
+tap targets. **Zero FIX lines before Ian sees the link.** Then look at every screenshot (5c).
 
 **Always send Ian the link first. Never DM the client before he approves.**
 
@@ -104,6 +149,18 @@ They open it on a phone from an Instagram DM. A laggy hero kills the sale.
   mouse-wheel through the whole page and zoom-screenshot each step.
 - Measure fps on the live page with a 4s requestAnimationFrame counter, idle and while scrolling.
   Pass: 58+ fps, at most 2 frames over 34ms. Craig and Denver measured 59 to 60 after fixes.
+
+## 5c. Look at it like Ian will (5 min, every screenshot)
+
+Downscale `review/desktop-full.png` and `mobile-full.png` with ffmpeg and read them top to bottom:
+- Does every section use the same type system? (A heavy wide sans block under a serif hero = fail.)
+- Does any section repeat another? (Intro offers vs sessions, two venue lists, two portraits.)
+- Is every photo used once, and does each sit inside a section that explains it?
+- Are numbers (01, 02) only on real sequences? Session cards are not a sequence.
+- Do cards look like a SaaS kit (white boxes, circle numbers, same radius everywhere)? Swap to hairlines.
+- Does the closing section feel as good as the hero? It's the last thing they see.
+- Share card: og:image is the hero photo (set automatically by build.mjs). Paste the link in a DM to
+  yourself if unsure.
 
 ## 6. The message (Ian approves; typed as a DRAFT, never sent without his OK)
 
