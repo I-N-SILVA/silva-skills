@@ -43,6 +43,13 @@ so: open each good post, then `computer zoom` on the media region with `save_to_
 Pick: 1 hero (a person in their element beats scenery), 3 or 4 for sessions, 1 for about.
 Low-res is fine for a preview; the follow-up asks them for originals.
 
+
+Photo picking (learned on Craig, 29 Nov): scroll their WHOLE grid, not just the top 12. Pro shots often sit
+in collab posts (e.g. Breath of Life School shoots). Best hero = the person in their element with warm,
+cinematic light and no text overlay (Craig's sauna reel frame beat the crowd shot). Reels: open the post and
+zoom-capture a clean frame, then crop off captions. Check who owns any logo in a collab post before using it
+as the client's brand (the "Breath of Life" symbol is the school's, not Craig's).
+
 ## 3. Pick a design (2 min)
 
 Each design is a folder in `designs/` with `template.mjs` + `style.css`. Motion comes from
