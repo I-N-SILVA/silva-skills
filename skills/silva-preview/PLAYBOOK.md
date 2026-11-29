@@ -21,6 +21,12 @@ Target: about 60 to 90 minutes per preview once you've done one.
 - **Their words beat ours.** Use their bio line, a caption, a quote. Mark everything you wrote as
   NEEDS CHECK in `_status`.
 
+## 0b. References first (every time, at least 5)
+
+Before any CSS: Superdesign library (landing pages), awwwards.com/websites, siteinspire.com, Mobbin MCP
+(search_sections). Write the refs into the template comment. Craig's bold hero came from Lumina (Superdesign),
+Studio_DAD and Ink Studio (Awwwards), The Future In Black (SiteInspire), Headspace Health and Calm (Mobbin).
+
 ## The pipeline at a glance
 
 Find (IG search, no real site) → DM (comment first, 8/day) → they say yes → read profile → photos →
