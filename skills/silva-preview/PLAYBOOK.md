@@ -5,13 +5,9 @@ Target: about 60 to 90 minutes per preview once you've done one.
 
 ## 0. The rules that make it convert
 
-- **Open on their world, not on a template.** The hero is the most characteristic thing about them:
-  their name set huge, their own bio line as the headline, their best photo full-bleed.
-- **One memorable thing per page.** Craig: the name edge to edge over the 500-person crowd.
-  Denver: "Rediscover" in Bodoni italic over her dusk photo with breathing line rings.
-- **Motion like florita.me, not like a template.** One orchestrated page-load (image settles, words
-  rise), then scroll moments: a statement that lights up word by word, images that wipe open,
-  session cards that stack. No fade-in on every block, no hover tricks on every card.
+- Open directly on the practitioner’s website. Lead with an image of their work or a phrase from their own profile. Keep the preview explanation in the DM.
+- Give each page one identifiable idea. Choose a photo-led, type-led or place-led opening after looking at the actual assets.
+- Put motion where it explains something. An opening panel can reveal the practitioner's hands at work. Keep the offer and primary action visible from the first frame. Give phones and reduced-motion visitors a complete still composition.
 - **No slop.** No sparkle icons, no icon bubbles above features, no glass cards for decoration,
   no gradient blobs as filler, no ALL-CAPS labels over every heading, no "→" on every link.
   Icons only where they do a job (menu, arrow on a button, FAQ plus, map pin).
@@ -40,14 +36,15 @@ photo and mark for the client. Invent a new hero only when their brand clearly n
 
 ## 0b. References first (every time, at least 5)
 
-Before any CSS: Superdesign library (landing pages), awwwards.com/websites, siteinspire.com, Mobbin MCP
-(search_sections). Write the refs into the template comment. Craig's bold hero came from Lumina (Superdesign),
-Studio_DAD and Ink Studio (Awwwards), The Future In Black (SiteInspire), Headspace Health and Calm (Mobbin).
+1. Gather five specific designs before deciding a layout or writing CSS. Start with any reference Ian supplies. Include Awwwards work and a real business serving a similar visitor. Pinterest, Superdesign, SiteInspire and Mobbin can help discover examples. Follow the original source when available.
+2. Open each example. Save the deep link, name the actual detail observed, and describe the change it suggests for this person. Cite the exact recognition when mentioning an award. A homepage directory or a list of brand names is insufficient.
+3. Write a dated plan in `preview-kit/plans/`. Record the person, service, city, visitor's decision, available image files, strongest line from their Instagram, and facts that need confirmation. Specify the first three mobile screens, the desktop hero, fonts, palette, image crops, section order, the CTA destination and a reduced-motion fallback. Give each reference a job. A shared board for two prospects needs a distinct plan for each.
+4. Choose components after the plan. For an approved preview, use a separately named variant and Vercel link when testing a new direction. See the worked example at `~/web-studio/preview-kit/plans/2026-11-29-craig-denver.md`.
 
 ## The pipeline at a glance
 
 Find (IG search, no real site) → DM (comment first, 8/day) → they say yes → read profile → photos →
-references (5+) → pick design → preview.json → build → deploy → review.mjs + look → fps check → link to Ian → draft closing
+five linked references → written mobile-first plan → pick design → preview.json → build → deploy → review.mjs + look → fps check → link to Ian → draft closing
 message in their thread → Ian sends → form + Drive → refine → go live.
 
 ## 1. Read the profile (10 min)
@@ -76,9 +73,7 @@ stretch a 700px photo full-bleed without a heavy overlay.
 Photo picking (learned on Craig, 29 Nov): scroll their WHOLE grid, not just the top 12. Pro shots often sit
 in collab posts (e.g. Breath of Life School shoots). Best hero = the person in their element with warm,
 cinematic light and no text overlay (Craig's sauna reel frame beat the crowd shot). Reels: open the post and
-zoom-capture a clean frame, then crop off captions. For a logo in a collab post, open the collaborator list: if the client is listed
-(Craig is a Breath of Life collaborator), use it. Redraw a simple line mark as inline SVG (pine `markSvg`) instead of
-using a low-res screenshot, and build the hero around it (`hero.layout: "mark"`, `mark: true`, `favicon.svg`).
+zoom-capture a clean frame, then crop off captions. Use the practitioner's name as the wordmark and initials for the favicon until they supply or approve their own mark. A collaboration credit identifies the people in a post. Confirm who owns the artwork separately.
 
 ## 3. Pick a design (2 min)
 
@@ -108,13 +103,12 @@ if-branches to `build.mjs`.
 | Steps, venues, FAQ | `steps`, `venues`, `faq` | Hairline editorial versions under the cinema hero. |
 | Closing | `final{photo or ""}` | Inset panel; with no photo it shows their mark on pine. |
 
-Brand mark: `mark: true` + `favicon.svg` uses `markSvg` in pine (Craig's two arcs, stem, circle). For a new
-client with a simple line logo, add their geometry next to `markSvg` and keep the same hooks.
+Use the name and initials for preview identity. Reserve the optional pine mark treatment for artwork the client confirms as their own.
 
 ## 4. Write the config (20 min)
 
 `clients/<slug>/preview.json`. Copy Craig's (pine) or Denver's (pearl) and replace every word.
-Key fields: `design`, `name`, `favicon`, `hero`, `statement` (use `{0}` `{1}` for photo pills),
+Key fields: `design`, `name`, `favicon`, `hero`, `statement` (continuous readable text),
 `sessions`, `about`, `steps`, `faq`, `final`, `bookingUrl` (empty until they give one).
 
 ## 5. Build, check, deploy (15 min)
@@ -132,6 +126,10 @@ node preview-kit/review.mjs --slug <slug>         # quality gate, writes clients
 loaded), saves full-page + per-section screenshots and REPORT.md. It flags: repeated photos, soft
 (upscaled) photos, sideways scroll, more than 2 to 3 type families, missing og:image, dead links, small
 tap targets. **Zero FIX lines before Ian sees the link.** Then look at every screenshot (5c).
+
+For a second direction on an existing preview, keep its config in `clients/<slug>/preview-<variant>.json`. Pass `--variant <variant>` to build, deploy and review. The kit writes separate build, deployment and review files and uses the public preview alias `silva-preview-<slug>-<variant>.vercel.app`.
+
+Open the live first frame at 320, 375, 390, 768 and 1440 px. Check a cold mobile load, reduced motion, menu, keyboard focus and every CTA destination. Record the device or browser used and any in-app check still outstanding. Label an action that opens Instagram as an enquiry. Use “Book” when it leads to a real booking route.
 
 **Always send Ian the link first. Never DM the client before he approves.**
 

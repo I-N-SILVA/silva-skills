@@ -560,7 +560,7 @@
       "name": "silva-preview",
       "category": "build",
       "adaptedFrom": "web-studio/preview-kit (Craig + Denver previews, 28 Nov 2026)",
-      "blurb": "Instagram prospect to premium one-page preview: 5+ references first, pine cinema/intro section library (editorial, serif, client mark as hairline art), one JSON per client, Vercel link via deploy.mjs, review.mjs quality gate (repeat/soft photos, overflow, fonts, og:image). Ian sees every link before any DM.",
+      "blurb": "Instagram prospect to premium one-page preview: five linked inspirations and a detailed mobile-first brief before building, separate preview links for alternate directions, pine cinema/intro section library (editorial, serif, client mark as hairline art), one JSON per client, Vercel link via deploy.mjs, review.mjs quality gate (repeat/soft photos, overflow, fonts, og:image). Ian sees every link before any DM.",
       "pairsWith": [
         "silva-site",
         "silva-gram"
