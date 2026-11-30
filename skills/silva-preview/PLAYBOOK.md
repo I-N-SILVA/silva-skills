@@ -174,7 +174,7 @@ save drafts: a draft only lives in that open Chrome tab, so tell Ian which tab i
 > happy to go ahead, I'll refine the final version and update everything with your preferred
 > photos, prices and [class dates / sessions].
 >
-> If you like the direction, it's £350 one-off and I'll have it live within a few days of getting
+> If you like the direction, it's £250 one-off and I'll have it live within a few days of getting
 > your details. That covers booking links on every button, your real prices and dates, mobile and
 > Google ready, set up on your own web address, plus two rounds of tweaks.
 >

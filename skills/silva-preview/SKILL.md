@@ -31,7 +31,7 @@ and 5c (visual checklist). The short version:
 7. `node preview-kit/review.mjs --slug <slug>`: zero FIX lines, then read the downscaled full-page
    screenshots against PLAYBOOK 5c. Measure fps on the live page (58+).
 8. Send Ian the link. Never DM the client first.
-9. Type the closing message (PLAYBOOK 6: preview not final, placeholders, I refine after you agree, £350,
+9. Type the closing message (PLAYBOOK 6: preview not final, placeholders, I refine after you agree, £250,
    form + Drive, ask to start this week) into their thread as an UNSENT draft for Ian.
 
 House rules: editorial over playful (hard shadows, chips, outlined uppercase = "childish"), one serif
