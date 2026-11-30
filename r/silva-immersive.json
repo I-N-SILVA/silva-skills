@@ -1,0 +1,17 @@
+{
+  "name": "silva-immersive",
+  "category": "design",
+  "blurb": "Make every website an immersive, premium experience: pick GSAP, Motion (Framer) or Anime.js per page, then drop in a proven data-attribute motion runtime with split-text reveals, pinned stories, depth parallax, magnetic CTAs and reduced-motion safety.",
+  "adaptedFrom": "PLYAZ homepage revamp (2026-11-30)",
+  "pairsWith": [
+    "silva-frontendmaster",
+    "silva-site",
+    "silva-preview",
+    "silva-qa",
+    "silva-motion"
+  ],
+  "lastVerified": null,
+  "verifiedBy": null,
+  "fileCount": 0,
+  "files": []
+}

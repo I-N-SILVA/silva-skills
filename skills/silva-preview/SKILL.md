@@ -38,3 +38,11 @@ House rules: editorial over playful (hard shadows, chips, outlined uppercase = "
 for headings, their name as the wordmark, initials as favicon until they approve their own mark, no sparkle icons or icon
 bubbles, no numbering unless it is a sequence, every photo once, motion from `designs/shared.mjs`
 (data-split, data-scrub, data-clip, data-draw, data-hero-img, data-reveal), no em dashes in copy.
+
+## Make it immersive (every preview)
+
+Every preview must feel like a premium, unique experience, not a template. Run
+**silva-immersive** while writing the plan: pick the engine (the kit already loads GSAP, Anime.js
+or Motion are fair game when they fit), name one signature move, and use calm mood
+(`data-motion-mood="calm"`) for healers. Its static kit (`kit/static/immersive.js`) drops into a
+design's `assets/` and works with the CDN GSAP the preview kit already loads.

@@ -81,6 +81,12 @@ This file is the handshake: every future UI change gets judged against it.
 - New reusable component: push it back to the studio-ui registry (hard rule from CONVENTIONS).
 - Verify by looking: build, screenshot, compare against the brand board. Typecheck passing is not "done".
 
+## Motion is not optional
+
+Every face this skill builds gets an immersive layer. After the brand board, run
+**silva-immersive**: pick the engine (GSAP, Motion or Anime.js), name one signature move and
+the mood, then drop in its kit. A site with fade-ins only is not done.
+
 ## Self-review before returning (every time)
 
 - Tokens only: no stray hex or px a token covers. Product tokens never leak into content themes or vice versa.

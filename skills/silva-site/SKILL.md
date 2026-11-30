@@ -106,6 +106,12 @@ is what the outreach copy links to, via `WEB_STUDIO_PREVIEW_URL` in Mission Cont
 copy stops offering a link, that env var is why: the copy refuses to promise a URL it cannot prove is
 live, because the previous freebie link 404'd in every email that carried it.
 
+## Make it immersive (every build)
+
+Before building, run **silva-immersive**. Name the engine, one signature move and the mood in
+the client plan (calm mood for wellness and healers). Premium components from studio-ui, real
+photography, and a reveal on every section. Check it scrolling in a real browser at 390 and 1440.
+
 ## Check your work
 
 - `node scripts/check-fonts.mjs` after touching any niche preset. An invalid Google Fonts family
