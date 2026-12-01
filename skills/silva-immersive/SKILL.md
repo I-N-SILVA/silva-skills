@@ -78,11 +78,20 @@ node ~/.claude/skills/silva-immersive/scripts/run.mjs --target ./preview-kit/des
 9. **Tailwind v4 `@theme` re-declares names on `:root`.** `--color-paper: var(--color-paper)`
    is circular and silently invalid. Put raw values in `@theme`.
 10. **QA traps.** Chrome restores scroll mid-page on reload (`history.scrollRestoration='manual'`).
-    A fullscreen window will not resize: test mobile in a 390px `<iframe>` of the page.
+    A fullscreen window will not resize: test mobile in a 390px `<iframe>`, or script Playwright
+    (Mission Control has it) to scroll 1440x900 and 390x844 viewports and screenshot every screen.
+    A tall headless window breaks `100svh` heroes, so scroll a real viewport instead.
 11. **Stock photos with pros.** Free stock often shows identifiable professional players or
     club kits. Check names on shirts. Unsplash's page domain serves a bot check: read the
     photo's `og:image` path in the browser and download from `images.unsplash.com`.
-12. **Too many sections kills immersion.** Nine sections felt long. Aim for 5 to 7 with one
+12. **Split by words, not lines, when a heading has an accent.** A line split chopped a wrapping
+    italic into one word per line. Then the gradient-clipped accent vanished, because the mask divs
+    need the `background-clip: text` repeated on them (`.text-gradient *`).
+13. **Pinned sections lie about their height.** A trigger measuring a pinned section (or its
+    pin-spacer) during refresh gets the natural height, so a nav "dark mode" flipped back halfway
+    through a pinned strip. For simple UI state, check `getBoundingClientRect()` on scroll: a
+    pinned box just sits under the probe. `refreshPriority: -1` for triggers that follow pins.
+14. **Too many sections kills immersion.** Nine sections felt long. Aim for 5 to 7 with one
     job each; merge sections that explain the same mechanism.
 
 ## The ladder

@@ -95,17 +95,18 @@ export function initImmersive(root: ParentNode = document): () => void {
       })
     );
 
-    // data-split: lines rise through masks. SplitText keeps accessible text (aria: auto).
+    // data-split: words rise through masks. Words, not lines: a line split chops an italic
+    // accent that wraps into one word per line. SplitText keeps accessible text (aria: auto).
     $$('[data-split]', root).forEach((el) =>
       SplitText.create(el, {
-        type: 'lines',
-        mask: 'lines',
+        type: 'words',
+        mask: 'words',
         autoSplit: true,
         onSplit: (self) =>
-          gsap.from(self.lines, {
+          gsap.from(self.words, {
             yPercent: 110,
             duration: DUR.hero,
-            stagger: STAGGER.lines,
+            stagger: 0.04,
             scrollTrigger: { trigger: el, start: REVEAL_START, once: true },
           }),
       })

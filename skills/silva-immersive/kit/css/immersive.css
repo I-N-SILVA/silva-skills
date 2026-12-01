@@ -19,6 +19,8 @@ html.js-motion [data-hero-item] { visibility: hidden; }
 
 /* Gradient-clipped words lose their descenders without bottom padding. */
 .text-gradient { -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 0.06em 0.12em 0; }
+/* Split text wraps words in mask divs: the clip must be repeated on them or the words vanish. */
+.text-gradient * { background-image: inherit; -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* Arrow loop: exits along its direction, re-enters from the opposite side.
    Markup: <span class="arrow" aria-hidden="true"><span>→</span><span>→</span></span> */
