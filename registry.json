@@ -580,6 +580,27 @@
         "silva-qa",
         "silva-motion"
       ]
+    },
+    {
+      "name": "silva-design-edit",
+      "category": "build",
+      "adaptedFrom": "Racha football after work visual review",
+      "blurb": "Edit rendered compositions around a visitor task, then verify the result on desktop, mobile and reduced motion.",
+      "pairsWith": [
+        "silva-frontendmaster",
+        "silva-qa"
+      ]
+    },
+    {
+      "name": "silva-remix",
+      "category": "content",
+      "adaptedFrom": "original (Mission Control inspo compiler)",
+      "blurb": "Captures viral posts/reels from big accounts in logged-in Chrome, compiles them to skeletons, remixes with your own proof per platform.",
+      "pairsWith": [
+        "silva-radar",
+        "silva-post",
+        "content-studio"
+      ]
     }
   ],
   "externalDeps": {

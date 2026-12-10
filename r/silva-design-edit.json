@@ -1,0 +1,23 @@
+{
+  "name": "silva-design-edit",
+  "category": "build",
+  "blurb": "Edit rendered compositions around a visitor task, then verify the result on desktop, mobile and reduced motion.",
+  "adaptedFrom": "Racha football after work visual review",
+  "pairsWith": [
+    "silva-frontendmaster",
+    "silva-qa"
+  ],
+  "lastVerified": null,
+  "verifiedBy": null,
+  "fileCount": 2,
+  "files": [
+    {
+      "path": "SKILL.md",
+      "content": "---\nname: silva-design-edit\ndescription: \"Edit a rendered website for visual hierarchy, distinctive composition, legibility and task completion. Use when a page looks generic, a booking action gets lost, or motion competes with content.\"\n---\n\n# Edit the rendered page\n\nCollect the visitor's primary task, the reference frames and the elements the owner has approved. Capture the same realistic state on desktop and mobile before opening the source. For motion work, record a short continuous interaction. If evidence is missing, identify the exact screen or state needed.\n\nFollow one visitor from entry to completion using touch and keyboard. Note the first point where the action, cost, location or outcome becomes ambiguous. Compare the reference's use of scale, framing, reading order and controls with the actual page. Keep one sentence explaining what belongs specifically to this subject.\n\nInventory each visible heading, label, image, badge, panel and transition. Write down what decision or action it supports. Keep functional density where it helps comparison. Look for repeated promises, ornamental counters, passive labels that resemble controls, photographs with unverifiable locations, repeated card compositions and entrances that delay reading. Verify each observation in a capture. A pattern alone is insufficient evidence for an edit.\n\nDeliver three items.\n\n1. Rank edits by effect on task completion, then legibility, then expression. For each, record the capture, location, visible symptom, visitor consequence and exact replacement.\n2. Give each section a subject, framing, type scale, one action or answer, a small-screen composition and a motion trigger only where movement conveys something.\n3. Capture the same states after editing. Compare the action path, focus order, visible price, long text, empty states and playback under reduced motion. Record what passed, what still failed and which evidence is missing. Keep automated audit findings alongside the manual observations.\n\nRun the three cases in evals/cases.md when changing the skill.\n"
+    },
+    {
+      "path": "evals/cases.md",
+      "content": "# Evaluation cases\n\n| Input | Expected edit and verification |\n| --- | --- |\n| Mobile football hero showing a city chip, a second city label, an inset film, a sticker and a fixture card above the booking link | Identify each competing element in the input capture. Keep one city and one booking link. Give the action photograph the frame. Check service, location and booking at 320 px, then follow the link with a keyboard. |\n| Eight upcoming games with day, kickoff, venue, district, total and availability | Keep every decision field, including full fixtures. Use rules and alignment to support comparison. Verify the displayed total against a game detail and check the longest venue at phone width. |\n| Reduced-motion mobile view of a gallery opening into checkout | Capture with reduced motion enabled. The poster, captions and fixture link appear immediately. Swiping or pressing Next changes the picture directly. Confirm focus stays on the control and the checkout total stays stationary. |\n"
+    }
+  ]
+}
