@@ -608,8 +608,7 @@
       "adaptedFrom": "original (IG healer outreach, Dec 2026)",
       "blurb": "Walks followers + following of seed accounts in logged-in Chrome, vets for no website, drafts openers with local pricing. Never sends.",
       "pairsWith": [
-        "silva-radar",
-        "lead-runner"
+        "silva-radar"
       ]
     }
   ],
