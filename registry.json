@@ -610,6 +610,14 @@
       "pairsWith": [
         "silva-radar"
       ]
+    },
+    {
+      "name": "silva-li-warmup",
+      "category": "growth",
+      "description": "LinkedIn pre-post warm-up: fresh target posts, drafted comments, approval, spaced posting.",
+      "pairsWith": [
+        "silva-post"
+      ]
     }
   ],
   "externalDeps": {
