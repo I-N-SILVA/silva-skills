@@ -41,6 +41,11 @@ Strategy and evidence: `~/Documents/MIND/06-Business/TR3DX/Growth-Plan-2026-12.m
 - AI-generated media gets Facebook's 'AI content' tag; groups that ban AI art need real photos.
 - Entry questions asking location are the owner's to answer, never fill personal data.
 
+- Facebook Marketplace "advertise in more places" (Mais opcoes on each listing) cross-posts one listing into up to 20 of your buy/sell groups. Highest reach per minute of any free channel: do it for every listing.
+- Moderated groups park posts in Pending. Put the shop link in the first comment only after approval.
+- Pinterest drafts filled by script can leak text into the next draft if you switch before autosave. Check each draft's fields before Publish.
+- Quote prices only after reading them off the live listing.
+
 ## Hard limits
 - Ian approves every post, every join, every Marketplace listing. A past approval never carries over.
 - Max `groupPostsPerRun` group posts a run. One run every 2 days.
