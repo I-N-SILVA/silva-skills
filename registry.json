@@ -626,6 +626,16 @@
       "pairsWith": [
         "silva-li-warmup"
       ]
+    },
+    {
+      "name": "silva-camera-roll",
+      "category": "content",
+      "blurb": "Camera roll to finished posts: on-device photo and video scoring, searchable library with usage tracking, subject-aware reels and carousels, per-account folders, results loop.",
+      "pairsWith": [
+        "silva-carousel",
+        "silva-post",
+        "silva-radar"
+      ]
     }
   ],
   "externalDeps": {

@@ -1,0 +1,20 @@
+{
+  "name": "silva-remix",
+  "category": "content",
+  "blurb": "Captures viral posts/reels from big accounts in logged-in Chrome, compiles them to skeletons, remixes with your own proof per platform.",
+  "adaptedFrom": "original (Mission Control inspo compiler)",
+  "pairsWith": [
+    "silva-radar",
+    "silva-post",
+    "content-studio"
+  ],
+  "lastVerified": null,
+  "verifiedBy": null,
+  "fileCount": 1,
+  "files": [
+    {
+      "path": "SKILL.md",
+      "content": "---\nname: silva-remix\ndescription: Study viral posts from big accounts and remix their proven structure with your own proof. Use when the user says \"my posts look shit\", \"content is generic\", \"get inspo\", \"remix viral posts\", \"what formats are working\", \"SLAY framework\", \"viral post formula\", \"study big accounts\", \"refresh the inspo library\", or wants a per-platform format for LinkedIn, X, Reels or YouTube. Captures full posts and reels in the user's logged-in Chrome, compiles each into a skeleton (formula, hook template, beats, measured rhythm), and feeds skeletons into every drafter. NOT for trend research on a topic (silva-radar) or for publishing (silva-post).\n---\n\n# silva-remix\n\nProven structure, our proof. Hooks alone make generic posts; whole-post skeletons don't.\n\n## Pipeline (Mission Control)\n1. **Sources**: `config/inspo-sources.json`, verified handles per platform plus a `broken` list.\n2. **Capture** (logged-in Chrome via Claude in Chrome; X may need a different connected browser):\n   - LinkedIn `/in/<slug>/recent-activity/all/`: fire-and-forget scroll, wait ~10s, then run `scripts/lib/compiler/capture/linkedin-activity.js` logic. Key on `data-testid=\"expandable-text-box\"`; the text is complete behind \"… more\".\n   - X profile: `capture/x-profile.js` (parses article line layout + action-bar aria-label, collects per scroll tick).\n   - Reels: read the `/reels/` grid for outlier multipliers (>= 2x), then `vidiq_watch_shortform_content` (10 credits) for a timestamped transcript, overlays and cut rate. Videos are blob streams, so no download is needed.\n   - Extract out: JS results cap at ~1k chars. Accumulate in `sessionStorage`, dump into the page body, select all + copy, then `pbpaste` into `MIND/05-Content/Scraped-Inspiration/_dumps/`.\n3. **Compile**: `node scripts/inspo-compile.mjs --import <dump> --platform <p> --brands ...` or `--inbox`. Counting is deterministic; the LLM maps the post onto `config/formats.json` formulas.\n4. **Curate**: add a formula when several \"other\"s share a shape. Set `enabled:false` on news reactions and event posts (no transferable structure).\n5. **Remix**: drafters call `remixBlock(platform, { brandId, world })`. threads maps to x, instagram/tiktok/shorts map to reels. The spirit world gets nothing.\n\n## Operating it\n- Ian types `/refresh-inspo` (command in `~/.claude/commands/`). `npm run inspo` shows health. The weekly `inspo-health` routine pings only when a platform is thin (under 12 live) or stale (no capture in 10 days). Human playbook: `MIND/05-Content/Inspo-System.md`.\n\n## Rules\n- Never copy the creator's story, numbers or phrasing. Every slot is filled with the user's verified material.\n- Budget vidIQ credits. Say what you spent.\n- `node scripts/inspo-compile.mjs --preview <platform>` shows exactly what a drafter will see.\n"
+    }
+  ]
+}
