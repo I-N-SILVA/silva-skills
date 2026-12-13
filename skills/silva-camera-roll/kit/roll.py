@@ -155,6 +155,18 @@ def review(a):
     for i in a.ids: DB.execute('insert or replace into review values(?,?,?)', (one(i)['id'], a.ok, a.note))
     DB.commit(); print(len(a.ids), 'marked', a.ok)
 
+def strip(a):
+    """Nine frames of each clip with their times, to pick where a shot should start and to see who walks in."""
+    from PIL import Image, ImageDraw; w, h = 212, 380; S = Image.new('RGB', (9 * (w + 3), len(a.ids) * (h + 5)), '#111'); D = ImageDraw.Draw(S)
+    for y, i in enumerate(a.ids):
+        r = one(i)
+        if not r['seconds']: print(i, 'is not a video, skipped'); continue
+        for x in range(9):
+            t = r['seconds'] * (x + .3) / 9; f = WORK + '/out/.s.jpg'
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-hwaccel', 'videotoolbox', '-ss', f'{t:.2f}', '-i', path(r), '-frames:v', '1', '-vf', f'scale={w * 2}:-2', f], check=True)
+            m = Image.open(f); m.thumbnail((w, h)); S.paste(m, (x * (w + 3), y * (h + 5))); D.text((x * (w + 3) + 5, y * (h + 5) + 4), f"{r['id']} {t:.1f}", fill='yellow', font_size=18, stroke_width=2, stroke_fill='black')
+    S.save(LIB + '/strip.jpg', quality=86); print(LIB + '/strip.jpg')
+
 # ---------- make ----------
 def get(i, shape='reel', live=False):
     """Full-size copy ready to edit. Photos come out already cropped around the subject. Returns the work name."""
@@ -348,6 +360,7 @@ p = cmd('find', find, 'best shots that fit, as a contact sheet'); p.add_argument
 for o in ('solo', 'no-people', 'sound', 'used', 'by-date'): p.add_argument('--' + o, action='store_true')
 p.add_argument('-n', type=int, default=40); p.add_argument('--skip', type=int, default=0); p.add_argument('--per-hour', type=int, default=2)
 p = cmd('review', review, 'mark shots yes or no after looking at them'); p.add_argument('ok', choices=['yes', 'no']); p.add_argument('ids', nargs='+'); p.add_argument('--note', default='')
+p = cmd('strip', strip, 'nine frames of each clip with times'); p.add_argument('ids', nargs='+')
 p = cmd('make', make, 'render a spec and check it'); p.add_argument('spec')
 p = cmd('ship', ship, 'move rendered posts into the account folder'); p.add_argument('spec'); p.add_argument('--only', nargs='*')
 p = cmd('posted', posted, 'log a post (or drag the file into _posted)'); p.add_argument('lane', choices=LANES); p.add_argument('name'); p.add_argument('--url'); p.add_argument('--date')

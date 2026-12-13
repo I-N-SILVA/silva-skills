@@ -20,13 +20,14 @@ text, then folds near-duplicates and shows the sheet **already cropped**, so you
 
 1. `roll status`. Read the TODO lines. Any lane with numbers missing: get them first (ask, a screenshot, or the platform's insights), save with `roll result`.
 2. New photos. Google Photos album "Content" (link in `roll.json`, `google_album`) in the user's logged-in Chrome: Download all.
-   Ask before downloading. Then `roll import <zip>`. No album link yet: ask for one, carry on without it.
+   Ask before downloading, unless the user already approved that album. Then `roll import <zip>`. No album link yet: ask for one, carry on without it.
 3. `roll learn`. Make more of what beats the median, rest what doesn't.
 4. Research, 2 searches at most: vidIQ outliers with `embeddingType: "format"`, in the lane's language. Keep a format only when the account was
    small and the views were 10x or more its median. Add it to the PLAYBOOK formats table with the post id.
 5. `roll find` per idea. **Open the sheet image every time.** Mark what you see: `roll review no <ids>` for anyone the
    people rule excludes, `roll review yes <ids>` for the owner and allowed friends.
 6. Write `specs/<date>.json`, 6 to 10 posts, filling the emptiest lanes first. At most half may lean on one trip.
+   For clips, `roll strip <ids>` shows nine frames with times: pick the start, catch anyone walking in.
 7. `roll make <spec>`, open `work/check.jpg`, fix, repeat. Then `roll ship <spec>`.
 8. `open` the ready folder. Tell the user what's new and the one to post first. Never post.
 
