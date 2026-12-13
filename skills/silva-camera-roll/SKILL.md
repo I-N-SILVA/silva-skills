@@ -29,6 +29,10 @@ text, then folds near-duplicates and shows the sheet **already cropped**, so you
 6. Write `specs/<date>.json`, 6 to 10 posts, filling the emptiest lanes first. At most half may lean on one trip.
    For clips, `roll strip <ids>` shows nine frames with times: pick the start, catch anyone walking in.
 7. `roll make <spec>`, open `work/check.jpg`, fix, repeat. Then `roll ship <spec>`.
+   Optional finish in Instagram Edits (Mac app open, `edits` MCP connected), for reels that need a trending song: `newProject`, copy
+   the `work/sdr` clips to `~/Movies/camera-roll-edits/<name>/` (the app can read nothing else), `addMedia` in order, `applyEdits` to trim,
+   `addText` + SF Pro Display bold + `outline` emphasis (size 19 to 20, y 0.17), `listMusicTracks tab=trending`, `addMusicTrack`, `frameSheet`, `saveProject`.
+   Editor tools only appear once a project is open. There is no publish tool: the owner posts from Edits.
 8. `open` the ready folder. Tell the user what's new and the one to post first. Never post.
 
 "I posted the cat one": `roll posted <lane> <name>`. Dragging the file into `_posted` does the same thing.
