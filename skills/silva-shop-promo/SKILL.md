@@ -36,6 +36,11 @@ Strategy and evidence: `~/Documents/MIND/06-Business/TR3DX/Growth-Plan-2026-12.m
    record reactions/comments and eBay views for that item (Seller Hub, Performance, Traffic).
 8. **Reply** to every comment on Ian's posts within the run, drafts approved by Ian.
 
+## Gotchas
+- Facebook group 'Sell something' forms take currency from the account setting; check it before posting.
+- AI-generated media gets Facebook's 'AI content' tag; groups that ban AI art need real photos.
+- Entry questions asking location are the owner's to answer, never fill personal data.
+
 ## Hard limits
 - Ian approves every post, every join, every Marketplace listing. A past approval never carries over.
 - Max `groupPostsPerRun` group posts a run. One run every 2 days.
