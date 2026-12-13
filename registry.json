@@ -618,6 +618,14 @@
       "pairsWith": [
         "silva-post"
       ]
+    },
+    {
+      "name": "silva-shop-promo",
+      "category": "growth",
+      "description": "Approval-gated free shop promo: product rotation, Facebook group rule checks, per-group drafts, spaced posting, tracker.",
+      "pairsWith": [
+        "silva-li-warmup"
+      ]
     }
   ],
   "externalDeps": {
