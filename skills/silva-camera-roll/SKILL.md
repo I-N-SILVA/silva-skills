@@ -35,7 +35,7 @@ text, then folds near-duplicates and shows the sheet **already cropped**, so you
    Editor tools only appear once a project is open. No publish tool in the MCP. With the owner's
    OK for that reel and account, post by computer use: Export, Share to Instagram (opens its own window), check "Sharing as", caption,
    Trial reel on, Share once, wait for "Shared successfully" (about a minute). Then `roll posted`.
-8. `open` the ready folder. Tell the user what's new and the one to post first. Never post.
+8. `open` the ready folder. Tell the user what's new and the one to post first. Never post on your own: posting only happens through `/reel post` (standing trial-only approval from the owner).
 
 "I posted the cat one": `roll posted <lane> <name>`. Dragging the file into `_posted` does the same thing.
 
