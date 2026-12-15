@@ -29,7 +29,9 @@ for r in json.load(open(J)):
             c,st=nm.split('@'); a+=['-ss',st,'-t',str(d+.2),'-i',f'{W}/sdr/{c}.mov']
             f.append(f'[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1,format=yuv420p,trim=end_frame={fr},setpts=PTS-STARTPTS[v{i}]')
         lab+=f'[v{i}]'
-    f.append(f'{lab}concat=n={m}:v=1:a=0[b0]'); cur='b0'; D=sum(round((s[1] if isinstance(s,list) else r["cut"])*30) for s in r['shots'])/30
+    f.append(f'{lab}concat=n={m}:v=1:a=0[b0]'); cur='b0'
+    if (lk:=r.get('look')) and lk.get('lut'): f.append(f"[b0]split[la][lb];[lb]lut3d=file='{lk['lut']}':interp=tetrahedral[lc];[la][lc]blend=all_mode=normal:all_opacity={lk.get('strength',.5)}[bl]"); cur='bl'
+    D=sum(round((s[1] if isinstance(s,list) else r["cut"])*30) for s in r['shots'])/30
     T=[]
     for t in r['text']:
         b,e,w=t.get('from',0),t.get('to',D),t['t']

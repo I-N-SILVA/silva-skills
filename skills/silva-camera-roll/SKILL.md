@@ -61,6 +61,17 @@ Write a `roll.json` (`root`, `ready`, `sources.backup`, `sources.google`, `lanes
 `places` as `[lat min, lat max, lon min, lon max]`, first match wins), link it to `~/.camera-roll.json`, link `kit/roll.py` to `~/.local/bin/roll`, run `roll scan`.
 Needs macOS 15+, `uv`, `ffmpeg`, Chrome, and `libimobiledevice` (`afcclient`) for cable backup.
 
+## Upgrades (15 Dec 2026)
+
+- **House look.** `look` in roll.json: Apple auto-enhance on every photo (`kit/polish.swift`), then a film LUT at a set strength over each
+  whole reel and each carousel slide. Per post: `"look": false` to opt out (use that when testing the look itself). LUTs: G'MIC Film-Luts (MIT).
+- **`roll clean <ids>`** erases people with IOPaint (LaMa) using a Vision person mask plus body boxes, then re-checks and throws the result
+  away if anyone is still visible. Erases the owner too. Works on one figure over water, sky or sand. A big figure on foliage smears and crowds
+  leave tiny people behind, so look at every before/after pair, then `roll review yes`.
+- **`"bpm"` in a reel spec** puts every cut on the beat, placed on the 30fps grid so cuts don't drift. Pick the song in Edits at that tempo.
+- **Action-cam sources.** A source named `osmo*` is read as DJI footage: dates from the file name, clips converted at 1920 tall so a 9:16 crop of 4K stays sharp.
+- **`roll adopt <lane> <video> <name>`** brings a finished video (a YouTube Short) into a ready folder. First run shows 12 frames, `--looked` after checking.
+
 ## Gotchas
 
 1. **Google Photos has no library API any more.** Read scopes went on 31 March 2025, calls return 403. Album download is the road.

@@ -11,6 +11,7 @@ X = os.path.expanduser
 ROOT = X(CFG['root']); LIB = ROOT + '/library'; WORK = ROOT + '/work'; READY = ROOT + '/' + CFG.get('ready', 'READY-TO-POST')
 SRC = {k: X(v) for k, v in CFG['sources'].items()}; LANES = CFG['lanes']
 SHAPE = {'reel': 9 / 16, 'carousel': 4 / 5}
+LOOK = CFG.get('look'); LOOK = dict(LOOK, lut=os.path.join(X(CFG['root']), LOOK['lut'])) if LOOK and LOOK.get('lut') else LOOK
 TODAY = datetime.date.today().isoformat()
 for d in (LIB, WORK + '/ph', WORK + '/sdr', WORK + '/out'): os.makedirs(d, exist_ok=True)
 DB = sqlite3.connect(LIB + '/library.db'); DB.row_factory = sqlite3.Row
@@ -48,6 +49,7 @@ def rate(r, shape):
     return round(.6 * (r.get('score') or 0) + .28 * keep + .12 * min(room / .2, 1) - (.08 if 2.5 < t < 15 else 0) - (.15 if (r.get('px') or 2000) < 1500 and r['kind'] == 'photo' else 0), 3)
 def aid(source, f):
     d, n = f.split('/')[-2:]; n = os.path.splitext(n)[0]; m = re.match(r'(\d{3})\w+$', d)
+    if source.startswith('osmo') and (o := re.match(r'DJI_(\d{14})', n)): return 'o' + o[1]  # DJI names carry the time: o20261004075749
     return (m[1] if m and source == 'backup' else d) + '-' + re.sub(r'^IMG_', '', n).replace('~', 'v')
 def index():
     import numpy as np
@@ -56,6 +58,8 @@ def index():
         p = f'{LIB}/{"scan" if s == "backup" else "scan-" + s}.jsonl'
         if os.path.exists(p): rows += [dict(json.loads(l), source=s) for l in open(p)]
     rows = [r for r in rows if 'error' not in r]; ids = set()
+    for r in rows:  # Osmo clips carry no capture date the scanner can read, but the camera writes local time into the name
+        if not r.get('taken') and (o := re.search(r'DJI_(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)', r['file'])): r['taken'] = '{}-{}-{} {}:{}:{}'.format(*o.groups())
     for r in rows:
         i = aid(r['source'], r['file']); r['id'] = i if i not in ids else i + os.path.splitext(r['file'])[1].lower(); ids.add(r['id'])
         r['place'] = place(r.get('lat'), r.get('lon')); r['dup'] = None
@@ -105,6 +109,7 @@ def one(i, kind=None):
     if not r: die(f'no photo or clip called {i}. IDs come from `roll find`.')
     return r[0]
 def path(r):
+    if r['kind'] == 'photo' and os.path.exists(c := f"{LIB}/clean/{r['id']}.jpg"): return c
     p = f"{SRC[r['source']]}/{r['file']}"
     if not os.path.exists(p): die(f"{r['id']} is on '{r['source']}' ({SRC[r['source']]}), which is not connected.")
     return p
@@ -168,7 +173,7 @@ def strip(a):
     S.save(LIB + '/strip.jpg', quality=86); print(LIB + '/strip.jpg')
 
 # ---------- make ----------
-def get(i, shape='reel', live=False):
+def get(i, shape='reel', live=False, polish=True):
     """Full-size copy ready to edit. Photos come out already cropped around the subject. Returns the work name."""
     from PIL import Image, ImageOps; import pillow_heif; pillow_heif.register_heif_opener()
     r = one(i)
@@ -177,14 +182,38 @@ def get(i, shape='reel', live=False):
         if live:
             if not r['live']: die(f"{r['id']} is not a Live Photo")
             s = next(p for e in ('.MOV', '.mov', '.MP4', '.mp4') if os.path.exists(p := os.path.splitext(s)[0] + e))
-        if not os.path.exists(o): subprocess.run(['avconvert', '--preset', 'Preset1920x1080', '--source', s, '--output', o], check=True, capture_output=True)
+        if not os.path.exists(o):
+            if r['source'].startswith('osmo'):  # 4K SDR already: keep enough pixels for a 9:16 crop of a landscape clip
+                subprocess.run(['ffmpeg', '-y', '-v', 'error', '-hwaccel', 'videotoolbox', '-i', s, '-vf', "scale='if(gt(iw,ih),-2,1080)':'if(gt(iw,ih),1920,-2)',fps=30", '-c:v', 'h264_videotoolbox', '-b:v', '24M', '-c:a', 'aac', o + '.part.mov'], check=True); os.replace(o + '.part.mov', o)
+            else: subprocess.run(['avconvert', '--preset', 'Preset1920x1080', '--source', s, '--output', o], check=True, capture_output=True)
         return n
-    o = f"{WORK}/ph/{r['id']}.{shape}.jpg"
-    if not os.path.exists(o): crop(ImageOps.exif_transpose(Image.open(path(r))).convert('RGB'), r, SHAPE[shape]).save(o, quality=95)
+    lk = LOOK if polish else None; o = f"{WORK}/ph/{r['id']}.{shape}{'p' if lk else ''}.jpg"
+    if not os.path.exists(o):
+        t = o + '.part.jpg'; crop(ImageOps.exif_transpose(Image.open(path(r))).convert('RGB'), r, SHAPE[shape]).save(t, quality=95)
+        if lk: look_photo(t, lk, shape == 'carousel')
+        os.replace(t, o)
     return os.path.basename(o)[:-4]
+def look_photo(o, lk, lut):
+    """House look on a photo: Apple's auto-enhance, then (carousels only, reels get it on the whole video) the film LUT."""
+    b = KIT + '/.bin/polish'
+    if not os.path.exists(b): subprocess.run(['swiftc', '-O', KIT + '/polish.swift', '-o', b], check=True)
+    if lk.get('auto'): subprocess.run([b, o, o, str(lk['auto'])], check=True)
+    if lut and lk.get('lut'):
+        t = o + '.t.jpg'; subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', o, '-filter_complex', lut_filter('0', 'mid', lk) + ';[mid]format=yuvj444p[out]', '-map', '[out]', '-q:v', '2', t], check=True); os.replace(t, o)
+def lut_filter(i, o, lk):
+    return f"[{i}]split[la{o}][lb{o}];[lb{o}]lut3d=file='{lk['lut']}':interp=tetrahedral[lc{o}];[la{o}][lc{o}]blend=all_mode=normal:all_opacity={lk.get('strength', .5)}[{o}]"
 def ids_in(p):
     """Every library item a spec uses: reels use shots + sound, carousels use slides."""
     return [re.split(r'[@~]', s[0] if isinstance(s, list) else s)[0] for s in p.get('shots', [])] + [s['ph'] for s in p.get('slides', [])] + ([p['sound']] if p.get('sound') else [])
+def beats(p):
+    """"bpm": cuts land on the beat. A shot without its own length gets the cut rounded to whole beats (one beat, or two when one
+    beat is under 0.45s); a shot with a length keeps the nearest whole number of beats. Ends are placed on the 30fps grid from the start,
+    so 0.5s at 117 BPM doesn't drift a frame per cut."""
+    b = 60 / float(p['bpm']); n = max(1, round(p.get('cut', .7) / b)) if p.get('cut') else (1 if b >= .45 else 2); t = 0; out = []
+    for s in p['shots']:
+        k = max(1, round(s[1] / b)) if isinstance(s, list) and len(s) > 1 else n
+        e = t + k * b; out.append((round(e * 30) - round(t * 30)) / 30); t = e
+    return out
 def make(a):
     P = json.load(open(a.spec)); out = f'{WORK}/out'; R = []; C = {}
     for p in P:
@@ -196,19 +225,21 @@ def make(a):
             r = one(i); v = q('select ok from review where id=?', r['id'])
             if r['people'] and not (v and v[0]['ok'] == 'yes'): die(f"{r['id']} has people in it and nobody has checked it. Look at it, then `roll review yes {r['id']}`.")
             if v and v[0]['ok'] == 'no': die(f"{r['id']} was rejected in review.")
+        pl = p.get('look', True) is not False
         if p.get('shots'):
-            S = []
-            for s in p['shots']:
+            S = []; BD = beats(p) if p.get('bpm') else None
+            for k, s in enumerate(p['shots']):
                 nm, rest = (s[0], s[1:]) if isinstance(s, list) else (s, []); i, mv = (nm.split('~') + [None])[:2]
+                if BD: rest = [BD[k]]
                 if '@' in i: c, t = i.split('@'); z = f'{get(c)}@{t}'
                 elif mv == 'live': z = get(i, live=True) + '@0.2'; mv = None
                 elif one(i)['kind'] == 'video': z = f"{get(i)}@{max(0, (one(i)['best_at'] or 0) - .4):.2f}"
-                else: z = get(i) + '.jpg'
+                else: z = get(i, polish=pl) + '.jpg'
                 d = (rest or [p.get('cut', .7)])[0]
                 if '@' in z and (r := one(i.split('@')[0]))['kind'] == 'video' and float(z.split('@')[1]) + d > r['seconds'] + .02: die(f"{p['name']}: {r['id']} is {r['seconds']:.1f}s long, can't play {d}s from {z.split('@')[1]}")
                 S.append([z + (f'~{mv}' if mv else ''), d])
-            R.append(dict(p, shots=S, cut=p.get('cut', .7), text=p.get('text', []), **({'sound': get(p['sound'])} if p.get('sound') else {})))
-        else: C[p['name']] = [dict(s, ph=get(s['ph'], 'carousel')) for s in p['slides']]
+            R.append(dict(p, look=LOOK if pl else None, shots=S, cut=p.get('cut', .7), text=p.get('text', []), **({'sound': get(p['sound'])} if p.get('sound') else {})))
+        else: C[p['name']] = [dict(s, ph=get(s['ph'], 'carousel', polish=pl)) for s in p['slides']]
     if R: json.dump(R, open(WORK + '/reels.json', 'w'), ensure_ascii=False); subprocess.run([sys.executable, KIT + '/viral.py', WORK + '/reels.json', WORK, out], check=True)
     if C: json.dump(C, open(WORK + '/car.json', 'w'), ensure_ascii=False); subprocess.run([sys.executable, KIT + '/carousel.py', WORK + '/car.json', WORK, out], check=True)
     check([p['name'] for p in P]); print('LOOK at the sheet above before you ship. Then: roll ship', a.spec)
@@ -249,6 +280,25 @@ def ship(a):
         c = DB.execute('insert into post(lane,name,kind,format,caption,made) values(?,?,?,?,?,?)', (p['lane'], p['name'], kind, p['format'], p['caption'], TODAY)).lastrowid
         for i in set(ids_in(p)): DB.execute('insert or ignore into used values(?,?)', (c, one(i)['id']))
         DB.commit(); print('ready:', f'{L}/{kind}/{b}')
+
+def adopt(a):
+    """Bring a finished video made elsewhere (a YouTube Short, an episode cut) into an account's ready folder, logged like any post.
+    Shows 12 frames first: nothing goes in until someone has looked (--looked after you have)."""
+    from PIL import Image
+    v = X(a.video); D = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', v], capture_output=True, text=True, check=True).stdout)
+    if not a.looked:
+        F = []; t = f'{WORK}/out/.a.jpg'
+        for k in range(12):
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{D * (k + .5) / 12:.2f}', '-i', v, '-frames:v', '1', '-vf', 'scale=240:-2', t], check=True); F.append(Image.open(t).copy())
+        S = Image.new('RGB', (240 * 12, max(f.height for f in F)), '#111')
+        for k, f in enumerate(F): S.paste(f, (240 * k, 0))
+        S.save(f'{WORK}/adopt.jpg', quality=85); print(f'{WORK}/adopt.jpg  {D:.0f}s. Look for the people rule, then run again with --looked.'); return
+    cap = a.caption or (json.load(open(X(a.meta))).get('ig', '') if a.meta else '') or die('a caption is needed: --caption or --meta')
+    L = f"{READY}/{LANES[a.lane]['folder']}"; os.makedirs(L + '/reels', exist_ok=True); os.makedirs(L + '/_posted', exist_ok=True)
+    if q('select 1 from post where lane=? and name=? and kind=?', a.lane, a.name, 'reels'): die(f'{a.name} is already in {a.lane}')
+    n = max([int(m[1]) for f in os.listdir(L + '/reels') + os.listdir(L + '/_posted') if (m := re.match(r'(\d\d)-', f))] or [0]) + 1; b = f'{n:02d}-{a.name}'
+    shutil.copy(v, f'{L}/reels/{b}.mp4'); open(L + '/CAPTIONS.md', 'a').write(f"\n**reels/{b}** (from {os.path.basename(v)}, {D:.0f}s)\n{cap}\n")
+    DB.execute('insert into post(lane,name,kind,format,caption,made) values(?,?,?,?,?,?)', (a.lane, a.name, 'reels', a.format, cap, TODAY)); DB.commit(); print('ready:', f'{L}/reels/{b}.mp4')
 
 # ---------- post and learn ----------
 def key(f): return re.sub(r'^\d\d-', '', re.sub(r'\.(mp4|pdf)$', '', f)), 'reels' if f.endswith('.mp4') else 'carousels'
@@ -305,6 +355,32 @@ def status(a):
     print(f"\nlibrary: {t['n']} items ({t['v']} videos, {t['lv']} Live Photos), {u} used, {f} strong shots never used. newest {t['last']}"); print('\n'.join('TODO ' + x for x in out['todo']))
 
 # ---------- new photos in ----------
+def clean(a):
+    """Erase people from photos where they are small (strangers in the background). It erases EVERY person, the owner too: only run it on shots where nobody should stay. The cleaned file replaces the original in every
+    later render. It still needs eyes: `roll review yes` after looking. A person bigger than --max of the frame is skipped. Proven 15 Dec: works for one figure on water, sky or sand; a big figure on foliage turns into a smear and a crowd leaves tiny people behind, so look at every pair."""
+    from PIL import Image, ImageOps; import pillow_heif; pillow_heif.register_heif_opener()
+    d = f'{LIB}/clean'; t = f'{WORK}/clean'; os.makedirs(d, exist_ok=True); os.makedirs(t, exist_ok=True); B = KIT + '/.bin/personmask'; done = []
+    if not os.path.exists(B): subprocess.run(['swiftc', '-O', KIT + '/personmask.swift', '-o', B], check=True)
+    for i in a.ids:
+        r = one(i)
+        if r['kind'] != 'photo': print(f"{r['id']}: only photos, skipped"); continue
+        if os.path.exists(f"{d}/{r['id']}.jpg") and not a.redo: print(f"{r['id']}: already clean"); done.append(r); continue
+        m = ImageOps.exif_transpose(Image.open(f"{SRC[r['source']]}/{r['file']}")).convert('RGB'); m.thumbnail((3000, 3000)); src = f"{t}/{r['id']}.jpg"; m.save(src, quality=95)
+        cov = float(subprocess.run([B, src, f"{t}/{r['id']}.png", str(a.grow)], capture_output=True, text=True, check=True).stdout.strip() or 0)
+        if cov == 0: print(f"{r['id']}: no person found"); continue
+        if cov > a.max: print(f"{r['id']}: person is {cov:.0%} of the frame, that is the photo, skipped"); continue
+        subprocess.run(['iopaint', 'run', '--model=lama', '--device=mps', '--image', src, '--mask', f"{t}/{r['id']}.png", '--output', f"{t}/out"], check=True, capture_output=True); subprocess.run(['sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', '95', f"{t}/out/{r['id']}.png", '--out', f"{d}/{r['id']}.jpg"], check=True, capture_output=True); shutil.rmtree(f"{t}/out")
+        left = float(subprocess.run([B, f"{d}/{r['id']}.jpg", f"{t}/{r['id']}.left.png", '0'], capture_output=True, text=True, check=True).stdout.strip() or 0)
+        if left > .002: os.remove(f"{d}/{r['id']}.jpg"); print(f"{r['id']}: a person is still visible after erasing ({left:.1%}), thrown away"); continue
+        for c in [f"{LIB}/thumbs/{r['id']}.jpg", *glob.glob(f"{WORK}/ph/{r['id']}.*")]:
+            if os.path.exists(c): os.remove(c)
+        print(f"{r['id']}: cleaned ({cov:.1%} of the frame)"); done.append(r)
+    if done:
+        S = [Image.open(f"{t}/{r['id']}.jpg") if os.path.exists(f"{t}/{r['id']}.jpg") else img(r) for r in done]
+        rows = [x for r, b in zip(done, S) for x in (b, Image.open(f"{d}/{r['id']}.jpg"))]; w = 300
+        sh = Image.new('RGB', (w * 2 * min(4, len(done)), w * 2 * ((len(done) + 3) // 4)), '#111')
+        for k, x in enumerate(rows): x = x.copy(); x.thumbnail((w, w * 2)); sh.paste(x, ((k % 8) * w, (k // 8) * w * 2))
+        sh.save(f'{LIB}/clean.jpg', quality=85); print(f'{LIB}/clean.jpg  (before | after pairs). Look, then `roll review yes <ids>` for the ones that pass.')
 def import_(a):
     """Google Photos download (zip or folder) into the local source. Skips anything already in the library."""
     import hashlib; base = f"{SRC['google']}/DCIM"; os.makedirs(base, exist_ok=True); n = 1
@@ -361,8 +437,10 @@ for o in ('solo', 'no-people', 'sound', 'used', 'by-date'): p.add_argument('--' 
 p.add_argument('-n', type=int, default=40); p.add_argument('--skip', type=int, default=0); p.add_argument('--per-hour', type=int, default=2)
 p = cmd('review', review, 'mark shots yes or no after looking at them'); p.add_argument('ok', choices=['yes', 'no']); p.add_argument('ids', nargs='+'); p.add_argument('--note', default='')
 p = cmd('strip', strip, 'nine frames of each clip with times'); p.add_argument('ids', nargs='+')
+p = cmd('clean', clean, 'erase small background people from photos (IOPaint)'); p.add_argument('ids', nargs='+'); p.add_argument('--max', type=float, default=.06); p.add_argument('--grow', type=float, default=18); p.add_argument('--redo', action='store_true')
 p = cmd('make', make, 'render a spec and check it'); p.add_argument('spec')
 p = cmd('ship', ship, 'move rendered posts into the account folder'); p.add_argument('spec'); p.add_argument('--only', nargs='*')
+p = cmd('adopt', adopt, 'bring a finished video (a Short) into a ready folder'); p.add_argument('lane', choices=LANES); p.add_argument('video'); p.add_argument('name'); p.add_argument('--format', default='story'); p.add_argument('--caption'); p.add_argument('--meta'); p.add_argument('--looked', action='store_true')
 p = cmd('posted', posted, 'log a post (or drag the file into _posted)'); p.add_argument('lane', choices=LANES); p.add_argument('name'); p.add_argument('--url'); p.add_argument('--date')
 p = cmd('result', result, 'save the numbers of a post'); p.add_argument('lane', choices=LANES); p.add_argument('name')
 for o in ('views', 'likes', 'comments', 'shares', 'saves'): p.add_argument('--' + o, type=int)
