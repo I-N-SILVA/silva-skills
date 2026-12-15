@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>silva-reveal · launch</title>
+<link rel="stylesheet" href="../../kit/reveal.css">
+<link rel="stylesheet" href="../../kit/brands/iamnsilva.css">
+<style>
+  /* Only layout lives here. Colours and fonts come from the brand file.
+     Every product scene is the same shape: one-line headline, then the product surface owning the frame. */
+  .col { display: flex; flex-direction: column; gap: 28px; }
+  .shot { display: flex; flex-direction: column; gap: 48px; height: 100%; justify-content: center; }
+  .head { display: flex; flex-direction: column; gap: 18px; }
+  .shot .r-title { font-size: 76px; }
+  .surface { flex: 0 0 auto; }
+
+  .term { font-family: var(--r-font-label); font-size: 40px; line-height: 1.6; padding-bottom: 40px; }
+  .term-bar { display: flex; gap: 12px; padding: 24px 30px; border-bottom: 1px solid color-mix(in srgb, var(--r-ink) 10%, transparent); }
+  .term-bar i { width: 15px; height: 15px; border-radius: 50%; background: color-mix(in srgb, var(--r-ink) 22%, transparent); }
+  .term-body { padding: 30px 48px 0; }
+  .prompt { color: var(--r-muted); margin-right: 22px; }
+  .gates { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 34px; }
+  .gate { padding: 22px 24px; border-radius: 10px; background: color-mix(in srgb, var(--r-ink) 5%, transparent); display: flex; flex-direction: column; gap: 6px; }
+  .gate .ok { color: var(--r-muted); font-size: 24px; }
+  .gate b { font-weight: 500; color: var(--r-ink); }
+
+  .report { position: relative; font-family: var(--r-font-label); font-size: 40px; padding: 30px 48px; min-height: 560px; }
+  .report-line { display: grid; grid-template-columns: 190px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid color-mix(in srgb, var(--r-ink) 8%, transparent); }
+  .tag { color: var(--r-accent); font-weight: 600; }
+  .report-pass { position: absolute; left: 48px; right: 48px; top: 50%; transform-origin: 0 50%; font-size: 64px; color: var(--r-ink); margin-top: -40px; }
+  .report-pass .tag { color: var(--r-ink); margin-right: 28px; }
+
+  .sheet { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .frame { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; background: var(--r-surface); overflow: hidden; border: 1px solid color-mix(in srgb, var(--r-ink) 8%, transparent); }
+  .frame::before { content: ""; position: absolute; left: 9%; right: 30%; top: 34%; height: 10%; background: color-mix(in srgb, var(--r-ink) 70%, transparent); border-radius: 3px; }
+  .frame::after { content: ""; position: absolute; left: 9%; right: 50%; top: 52%; height: 6%; background: color-mix(in srgb, var(--r-ink) 28%, transparent); border-radius: 3px; }
+  .frame.hot { outline: 3px solid var(--r-accent); outline-offset: -3px; }
+  .frame.hot::before { background: var(--r-accent); }
+  .frame span { position: absolute; left: 8%; bottom: 8%; font-family: var(--r-font-label); font-size: 18px; color: var(--r-muted); }
+
+  .present { display: flex; gap: 48px; align-items: flex-end; }
+  .slide { width: 1120px; aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: center; padding: 80px; gap: 22px; }
+  .slide .r-title { font-size: 88px; }
+  .keys { display: grid; grid-template-columns: repeat(2, 120px); gap: 16px; }
+  .key { height: 120px; display: grid; place-items: center; border-radius: 16px; font-family: var(--r-font-label); font-size: 34px; color: var(--r-ink); border: 1px solid color-mix(in srgb, var(--r-ink) 24%, transparent); background: var(--r-surface); }
+  .key.wide { grid-column: span 2; }
+
+  .end .r-display { font-size: 200px; }
+  .end .r-lead { max-width: none; }
+  .rule { width: 120px; height: 2px; background: var(--r-accent); }
+
+  /* Vertical: same shapes, narrower. */
+  html[data-format="vertical"] .shot .r-title { font-size: 72px; }
+  html[data-format="vertical"] .term, html[data-format="vertical"] .report { font-size: 30px; }
+  html[data-format="vertical"] .gates { grid-template-columns: 1fr; gap: 10px; }
+  html[data-format="vertical"] .gate { flex-direction: row; gap: 24px; padding: 14px 20px; }
+  html[data-format="vertical"] .report { min-height: 520px; }
+  html[data-format="vertical"] .report-line { grid-template-columns: 140px 1fr; }
+  html[data-format="vertical"] .report-pass { font-size: 52px; }
+  html[data-format="vertical"] .sheet { grid-template-columns: repeat(3, 1fr); }
+  html[data-format="vertical"] .present { flex-direction: column; align-items: flex-start; }
+  html[data-format="vertical"] .slide { width: 840px; padding: 56px; }
+  html[data-format="vertical"] .slide .r-title { font-size: 64px; }
+  html[data-format="vertical"] .keys { grid-template-columns: repeat(4, auto); }
+  html[data-format="vertical"] .key { width: 120px; }
+  html[data-format="vertical"] .key.wide { width: 240px; grid-column: auto; }
+  html[data-format="vertical"] .end .r-display { font-size: 132px; }
+  html[data-format="vertical"] .end .r-lead { max-width: 16ch; }
+</style>
+</head>
+<body>
+<main class="stage" data-formats="landscape,vertical">
+
+  <!-- 1 · Hook: the pain, in his voice -->
+  <section class="scene" data-at="0" data-dur="3.6" data-label="hook" data-enter="cut">
+    <div class="col">
+      <div class="r-kicker" data-move="fade" data-in="0.1">silva-reveal</div>
+      <h1 class="r-display" data-move="mask" data-in="0.25">Your product is good.</h1>
+      <h1 class="r-display r-italic r-accent" data-move="mask" data-in="1.05">Your demo isn't.</h1>
+    </div>
+  </section>
+
+  <!-- 2 · The product in use: one command, five gates -->
+  <section class="scene" data-at="3.6" data-dur="5" data-label="command">
+    <div class="shot">
+      <div class="head">
+        <div class="r-kicker" data-move="fade" data-in="0.1">One command</div>
+        <h2 class="r-title" data-move="rise" data-in="0.2">Brief to film, through five gates.</h2>
+      </div>
+      <div class="r-screen term surface" data-move="scale" data-in="0.35">
+        <div class="term-bar"><i></i><i></i><i></i></div>
+        <div class="term-body">
+          <div><span class="prompt">~</span><span data-move="type" data-in="0.7" data-dur-in="1.1">/reveal plyaz.com --format all</span></div>
+          <div class="gates" data-stagger="0.16" data-move="rise" data-in="1.9">
+            <div class="gate"><span class="ok">01</span><b>brief</b></div>
+            <div class="gate"><span class="ok">02</span><b>story</b></div>
+            <div class="gate"><span class="ok">03</span><b>build</b></div>
+            <div class="gate"><span class="ok">04</span><b>look</b></div>
+            <div class="gate"><span class="ok">05</span><b>render</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · The gate: it catches slop before a frame is rendered -->
+  <section class="scene" data-at="8.6" data-dur="6.6" data-label="gate">
+    <div class="shot">
+      <div class="head">
+        <div class="r-kicker" data-move="fade" data-in="0.1">The look gate</div>
+        <h2 class="r-title" data-move="rise" data-in="0.2">It refuses to ship <span class="r-italic r-accent">slop.</span></h2>
+      </div>
+      <div class="r-screen report surface" data-move="scale" data-in="0.35">
+        <div data-stagger="0.3" data-move="slide-r" data-in="0.7" data-out="4.2">
+          <div class="report-line"><span class="tag">ERROR</span><span>em dash <span data-quoted>&ldquo;Fast &#8212; fair&rdquo;</span></span></div>
+          <div class="report-line"><span class="tag">ERROR</span><span data-quoted>&ldquo;seamless&rdquo;</span></div>
+          <div class="report-line"><span class="tag">ERROR</span><span>unreadable pace</span></div>
+          <div class="report-line"><span class="tag">ERROR</span><span>unsourced number</span></div>
+        </div>
+        <div class="report-pass" data-move="scale" data-in="4.05"><span class="tag">PASS</span>Render it.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Contact sheet: every settle point and every cut, at a glance -->
+  <section class="scene" data-at="15.2" data-dur="3.8" data-label="sheet">
+    <div class="shot">
+      <div class="head">
+        <div class="r-kicker" data-move="fade" data-in="0.1">Before it renders</div>
+        <h2 class="r-title" data-move="rise" data-in="0.2">Every frame that matters, on one sheet.</h2>
+      </div>
+      <div class="sheet surface" data-stagger="0.04" data-move="scale" data-in="0.4" data-decor>
+        <div class="frame"><span>1 settled</span></div><div class="frame"><span>1 in-flight</span></div><div class="frame"><span>2 settled</span></div><div class="frame"><span>2 in-flight</span></div><div class="frame hot"><span>3 settled</span></div><div class="frame"><span>3 in-flight</span></div>
+        <div class="frame"><span>4 settled</span></div><div class="frame"><span>4 in-flight</span></div><div class="frame"><span>5 settled</span></div><div class="frame"><span>5 in-flight</span></div><div class="frame"><span>6 settled</span></div><div class="frame"><span>poster</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Present: the same file is a keynote -->
+  <section class="scene" data-at="19" data-dur="4.4" data-label="present">
+    <div class="shot">
+      <div class="head">
+        <div class="r-kicker" data-move="fade" data-in="0.1">Same file</div>
+        <h2 class="r-title" data-move="rise" data-in="0.2">Open it in a browser. Now it's a keynote.</h2>
+      </div>
+      <div class="present surface">
+        <div class="r-screen slide" data-move="scale" data-in="0.4">
+          <div class="r-kicker" data-move="fade" data-in="0.8">PLYAZ · Partners</div>
+          <div class="r-title" data-move="mask" data-in="0.95">Keep football dreams alive.</div>
+        </div>
+        <div class="keys" data-stagger="0.1" data-move="rise" data-in="1.4" data-decor>
+          <div class="key">←</div><div class="key">→</div><div class="key wide">space</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Name, promise, who made it -->
+  <section class="scene end" data-at="23.4" data-dur="4.6" data-label="end" data-exit="cut">
+    <div class="col">
+      <div class="rule" data-move="slide-l" data-in="0.1" data-decor></div>
+      <h1 class="r-display" data-move="mask" data-in="0.2">silva-reveal</h1>
+      <p class="r-lead" data-move="rise" data-in="0.75">Film and keynote from one file.&nbsp;No&nbsp;slop.</p>
+      <div class="r-kicker" data-move="fade" data-in="1.3">Ian Silva · iamnsilva.me</div>
+    </div>
+  </section>
+
+</main>
+<script src="../../kit/runtime.js"></script>
+</body>
+</html>

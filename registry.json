@@ -204,7 +204,20 @@
       "pairsWith": [
         "studio-ui",
         "demo-feature-video",
-        "silva-ship"
+        "silva-ship",
+        "silva-reveal"
+      ]
+    },
+    {
+      "name": "silva-reveal",
+      "category": "demo",
+      "adaptedFrom": "latent-spaces/brag (MIT), rebuilt 2026-12-15",
+      "blurb": "Product, URL or idea into one HTML reveal that renders to MP4 (16:9 + 9:16, poster) and also plays as a live keynote. Gated workflow (brief, story, build, look, render), deterministic timeline runtime with a fixed motion system, and an automated look gate that blocks slop before render: em dashes, hype phrases, reading pace, unsourced numbers, off-frame/overlap, contrast, vertical safe zones. iamnsilva + PLYAZ brand profiles.",
+      "pairsWith": [
+        "silva-demo",
+        "plyaz-design",
+        "silva-frontendmaster",
+        "silva-post"
       ]
     },
     {

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<link rel="stylesheet" href="reveal-kit/reveal.css">
+<link rel="stylesheet" href="reveal-kit/brand.css">
+<style>
+  /* Layout only. Colours, fonts and radius come from reveal-kit/brand.css: never write a hex code here.
+     The product scene shape: a one-line headline, then the real product owning the frame. */
+  .col { display: flex; flex-direction: column; gap: 28px; }
+  .shot { display: flex; flex-direction: column; gap: 48px; height: 100%; justify-content: center; }
+  .head { display: flex; flex-direction: column; gap: 18px; }
+  .shot .r-title { font-size: 76px; }
+  .shot .r-screen { width: 100%; }
+  html[data-format="vertical"] .shot .r-title { font-size: 72px; }
+</style>
+</head>
+<body>
+<!-- data-formats: the formats this reveal is designed for. "--format all" renders exactly these. -->
+<main class="stage" data-formats="landscape,vertical">
+
+  <!-- 1 · HOOK (2 to 4s). The pain or the tension, in the audience's words. Never the product name first. -->
+  <section class="scene" data-dur="3.6" data-label="hook" data-enter="cut">
+    <div class="col">
+      <div class="r-kicker" data-move="fade" data-in="0.1">{{KICKER}}</div>
+      <h1 class="r-display" data-move="mask" data-in="0.25">{{HOOK_LINE_1}}</h1>
+      <h1 class="r-display r-italic r-accent" data-move="mask" data-in="1.05">{{HOOK_LINE_2}}</h1>
+    </div>
+  </section>
+
+  <!-- 2 · THE PRODUCT IN USE. One moment, real UI, full frame. Copy one of these per beat in STORY.md.
+       Real screenshot: <img src="shots/x.png">. Rebuilt UI (idea mode): real HTML inside .r-screen plus
+       <span class="r-concept">Concept</span>. Camera: wrap the UI in <div class="cam" data-cam="0:0,0,1; 1.6:-300,-120,1.5">.
+       Pointer: <i class="cursor" data-path="0.6:900,700; 1.4:1210,412,click"></i> inside the same .r-screen. -->
+  <section class="scene" data-dur="5" data-label="use">
+    <div class="shot">
+      <div class="head">
+        <div class="r-kicker" data-move="fade" data-in="0.1">{{BEAT_KICKER}}</div>
+        <h2 class="r-title" data-move="rise" data-in="0.2">{{BEAT_LINE}}</h2>
+      </div>
+      <div class="r-screen" data-move="scale" data-in="0.35">
+        <!-- the product goes here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · PAYOFF + CTA. The changed life in one line, then who and where. -->
+  <section class="scene" data-dur="4.4" data-label="end" data-exit="cut">
+    <div class="col">
+      <h1 class="r-display" data-move="mask" data-in="0.2">{{NAME}}</h1>
+      <p class="r-lead" data-move="rise" data-in="0.75">{{PROMISE}}</p>
+      <div class="r-kicker" data-move="fade" data-in="1.3">{{CTA}}</div>
+    </div>
+  </section>
+
+</main>
+<script src="reveal-kit/runtime.js"></script>
+</body>
+</html>

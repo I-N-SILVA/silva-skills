@@ -1,0 +1,5 @@
+# check.mjs / render.mjs output. Only the launch proof film and its posters are committed.
+**/out/*
+!examples/launch/out/reveal-landscape.mp4
+!examples/launch/out/reveal-vertical.mp4
+!examples/launch/out/reveal-*-poster.jpg

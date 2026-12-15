@@ -1,0 +1,23 @@
+/* iamnsilva.me, read live 15 Nov 2026: ink, cream, sand, signal red. Newsreader display, Geist body, Geist Mono labels. */
+@font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; }
+@font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin-opsz-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; }
+@font-face { font-family: "Geist"; src: url("fonts/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+:root {
+  --r-bg: #080808;
+  --r-surface: #121212;
+  --r-ink: #F0EAD6;
+  --r-ink-2: #D9D2BC;
+  --r-muted: #AFA898;
+  --r-accent: #CC1122;
+  --r-font-display: "Newsreader", Georgia, serif;
+  --r-display-weight: 400;
+  --r-font-body: "Geist", system-ui, sans-serif;
+  --r-font-label: "Geist Mono", ui-monospace, monospace;
+  --r-radius: 14px;
+  --r-margin: 128px;
+}
+/* Signature: red corner ticks on the stage. */
+.stage::before, .stage::after { content: ""; position: absolute; z-index: 40; width: 28px; height: 28px; border: 0 solid var(--r-accent); pointer-events: none; }
+.stage::before { top: 40px; left: 40px; border-top-width: 2px; border-left-width: 2px; }
+.stage::after { bottom: 40px; right: 40px; border-bottom-width: 2px; border-right-width: 2px; }

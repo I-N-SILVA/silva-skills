@@ -6,7 +6,8 @@
   "pairsWith": [
     "studio-ui",
     "demo-feature-video",
-    "silva-ship"
+    "silva-ship",
+    "silva-reveal"
   ],
   "lastVerified": null,
   "verifiedBy": null,
