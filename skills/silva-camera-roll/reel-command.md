@@ -11,12 +11,12 @@ Background: `~/Projects/active/silva-skills/skills/silva-camera-roll/SKILL.md` (
 Read `$ARGUMENTS` and do ONE of these:
 
 ## (nothing) · what's next
-`roll status`, then one short list: reels ready in `READY-TO-POST/1-bhu-journey-PT/reels` not yet posted, how many went out today (target 3 a day),
+`roll status`, then one short list: reels ready in `READY-TO-POST/1-bhu-journey-PT/reels` not yet posted, how many went out today (target 5 a day, Ian 17 Dec 2026),
 and any posted 72h+ ago with no numbers. Suggest the next one to post.
 
 ## make <idea | number>
 Follow "The content run" steps 5 to 7 of the skill (find, look at every sheet, spec in `specs/<date>-*.json`, make, look at check.jpg, ship).
-Default 4 reels, PT lane, formats from the PLAYBOOK table, preferring ones with no numbers yet. Never reuse an overused shot.
+Default 5 reels (one day of posting), PT lane, formats from the PLAYBOOK table, preferring ones with no numbers yet. Never reuse an overused shot.
 
 ## post <name | next> [n]
 **Standing approval (Ian, 15 Dec 2026):** asking `/reel post` IS the OK to publish those reels to @bhu_joy_ as TRIAL reels. No extra confirm.
@@ -29,7 +29,7 @@ For each reel (n defaults to 1, `next` = lowest number not posted):
 3. Post by computer use: Export, Share to Instagram, check "Sharing as" says bhu_joy_, caption from `CAPTIONS.md`, **Trial reel ON**, Share once, wait for "Shared successfully".
 4. `roll posted bhu-journey <name>`, add a line to STATUS.md with the song and the time in Brazil.
 Timing: best is Brazil evening, 18:00 to 22:00 BRT = 04:00 to 08:00 Bangkok. If it's outside that, say so in one line and post anyway unless Ian said to wait.
-Space several posts at least 20 minutes apart.
+Space posts at least 20 minutes apart. 5 a day = the 18:00 to 22:00 BRT window at 45 min gaps when the session is up then, else spread across the day. Skip anything named PEDIR-OK until Ian says yes.
 
 ## numbers
 For reels posted 72h+ ago: newest Muse JSON in `~/Downloads` if there is one, else ask Ian for an Insights screenshot.

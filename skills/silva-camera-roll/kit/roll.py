@@ -191,7 +191,9 @@ def get(i, shape='reel', live=False, polish=True):
         return n
     lk = LOOK if polish else None; o = f"{WORK}/ph/{r['id']}.{shape}{'p' if lk else ''}.jpg"
     if not os.path.exists(o):
-        t = o + '.part.jpg'; crop(ImageOps.exif_transpose(Image.open(path(r))).convert('RGB'), r, SHAPE[shape]).save(t, quality=95)
+        c = f'{WORK}/ph/{i}.jpg'  # full-size copy cached under its alias: works with the drive unplugged
+        src = c if os.path.exists(c) and not os.path.exists(f"{SRC[r['source']]}/{r['file']}") else path(r)
+        t = o + '.part.jpg'; crop(ImageOps.exif_transpose(Image.open(src)).convert('RGB'), r, SHAPE[shape]).save(t, quality=95)
         if lk: look_photo(t, lk, shape == 'carousel')
         os.replace(t, o)
     return os.path.basename(o)[:-4]
