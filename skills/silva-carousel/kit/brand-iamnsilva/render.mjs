@@ -10,12 +10,6 @@ import { pathToFileURL, fileURLToPath } from "node:url";
 
 const { chromium } = createRequire(join(homedir(), "mission-control") + "/")("playwright");
 const HERE = dirname(fileURLToPath(import.meta.url));
-const deckFile = resolve(process.argv[2]);
-const deckDir = dirname(deckFile);
-const id = basename(deckFile, ".json");
-const deck = JSON.parse(readFileSync(deckFile, "utf8"));
-const OUT = join(HERE, "out");
-const U = (f) => pathToFileURL(isAbsolute(f) ? f : join(deckDir, f)).href;
 const A = (f) => pathToFileURL(join(HERE, "assets", f)).href;
 
 const css = `
@@ -53,6 +47,10 @@ h2 { font:400 80px/1.0 var(--display); letter-spacing:-.025em; color:var(--cream
 /* statement */
 .statement { justify-content:flex-start; }
 .statement h1 { margin-top:auto; font-size:124px; max-width:920px; }
+.statement h1.m { font-size:96px; } .statement h1.s { font-size:76px; }
+.statement .lede:empty { visibility:hidden; border-top-color:transparent; }
+.single h1::after { content:""; display:block; width:120px; height:4px; background:var(--signal); margin-top:64px; }
+.statement h1 .lbl { display:block; font:400 24px/1 var(--mono); letter-spacing:.2em; color:var(--signal); margin-bottom:40px; }
 .statement .lede { margin-top:44px; margin-bottom:auto; padding-top:44px; border-top:1px solid var(--line); max-width:820px; }
 /* stat */
 .stat .big { margin-top:auto; font:300 300px/0.85 var(--display); letter-spacing:-.05em; color:var(--cream); }
@@ -100,8 +98,13 @@ h2 { font:400 80px/1.0 var(--display); letter-spacing:-.025em; color:var(--cream
 .btn { margin-top:44px; display:flex; justify-content:space-between; align-items:center; background:var(--signal); color:#fff; padding:30px 36px; font:400 22px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; }
 `;
 
+// Exported 2026-12-17 so Mission Control renders post visuals with the same brand adapter
+// (scripts/lib/post-visual.mjs). The CLI below is unchanged.
+export async function renderDeck(deck, { id, outDir = join(HERE, "out"), deckDir = HERE, pdf = true } = {}) {
+const OUT = outDir;
+const U = (f) => pathToFileURL(isAbsolute(f) ? f : join(deckDir, f)).href;
 const n = deck.slides.length;
-const top = (i) => `<div class="top"><div class="who"><img src="${A("aa-mark.png")}"/>Ian N. Silva</div>
+const top = (i) => deck.single ? `<div class="top"><div class="who"><img src="${A("aa-mark.png")}"/>Ian N. Silva</div><span class="mono">iamnsilva.me</span></div>` : `<div class="top"><div class="who"><img src="${A("aa-mark.png")}"/>Ian N. Silva</div>
   <div class="prog"><span class="mono">${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</span><div class="bar"><i style="width:${((i + 1) / n) * 100}%"></i></div></div></div>`;
 const shot = (src, pos) => `<div class="shot ticks"><img src="${U(src)}" style="object-position:${pos || "top left"}"/></div>`;
 
@@ -110,7 +113,7 @@ const kinds = {
   code: (s) => `<h2>${s.title}</h2><div class="codebox ticks"><div class="file mono">${s.file}</div><pre>${s.code.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</pre></div><p class="foot">${s.body}</p>`,
   screen: (s) => `<h2>${s.title}</h2><p class="lede">${s.body}</p>${shot(s.img, s.pos)}<div class="figcap mono">${s.fig || ""}</div>`,
   phones: (s) => `<h2>${s.title}</h2><p class="lede">${s.body}</p><div class="row">${s.imgs.map((m, k) => `<div class="phone ${k === 1 ? "up" : ""}"><img src="${U(m)}"/></div>`).join("")}</div>`,
-  statement: (s) => `<h1>${s.title}</h1><p class="lede">${s.body}</p>`,
+  statement: (s) => { const L = String(s.title).replace(/<[^>]+>/g, "").length; return `<h1 class="${L > 95 ? "s" : L > 55 ? "m" : ""}">${s.label ? `<span class="lbl">${s.label}</span>` : ""}${s.title}</h1><p class="lede">${s.body || ""}</p>`; },
   stat: (s) => `<div class="big">${s.big}</div><h2>${s.title}</h2><p class="lede">${s.body}</p>`,
   list: (s) => `<h2>${s.title}</h2><div class="items">${s.items.map((t, k) => { const [a, b] = t.split(" | "); return `<div class="it"><span>${String(k + 1).padStart(2, "0")}</span><p>${a}${b ? `<em>${b}</em>` : ""}</p></div>`; }).join("")}</div>${s.foot ? `<p class="foot">${s.foot}</p>` : ""}`,
   diagram: (s) => { const [root, ...rest] = s.nodes; const nd = (x) => `<div class="node"><b>${x.label}</b>${x.sub ? `<span>${x.sub}</span>` : ""}</div>`;
@@ -120,7 +123,7 @@ const kinds = {
 };
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${pathToFileURL(join(HERE, "brand.css")).href}"><style>${css}</style></head><body>
-${deck.slides.map((s, i) => `<section class="s ${s.kind}">${top(i)}${kinds[s.kind](s)}</section>`).join("\n")}</body></html>`;
+${deck.slides.map((s, i) => `<section class="s ${s.kind}${deck.single ? " single" : ""}">${top(i)}${kinds[s.kind](s)}</section>`).join("\n")}</body></html>`;
 
 mkdirSync(join(OUT, id), { recursive: true });
 const htmlPath = join(OUT, `${id}.html`);
@@ -131,7 +134,17 @@ await p.goto(pathToFileURL(htmlPath).href, { waitUntil: "networkidle" });
 await p.evaluate(() => document.fonts.ready);
 const secs = await p.$$("section");
 for (let i = 0; i < secs.length; i++) await secs[i].screenshot({ path: join(OUT, id, `${String(i + 1).padStart(2, "0")}.png`) });
-await p.addStyleTag({ content: "@page{size:1080px 1350px;margin:0} section{break-after:page}" });
-await p.pdf({ path: join(OUT, `${id}.pdf`), width: "1080px", height: "1350px", printBackground: true });
+if (pdf) {
+  await p.addStyleTag({ content: "@page{size:1080px 1350px;margin:0} section{break-after:page}" });
+  await p.pdf({ path: join(OUT, `${id}.pdf`), width: "1080px", height: "1350px", printBackground: true });
+}
 await b.close();
-console.log(`${id}: ${secs.length} slides -> ${OUT}/${id}.pdf`);
+return { slides: secs.length, pngDir: join(OUT, id), pdf: pdf ? join(OUT, `${id}.pdf`) : null };
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
+  const deckFile = resolve(process.argv[2]);
+  const id = basename(deckFile, ".json");
+  const r = await renderDeck(JSON.parse(readFileSync(deckFile, "utf8")), { id, deckDir: dirname(deckFile) });
+  console.log(`${id}: ${r.slides} slides -> ${r.pdf}`);
+}
