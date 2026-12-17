@@ -14,6 +14,8 @@
  *       <span data-move="count" data-to="1200" data-source="Stripe dashboard, Nov 2026">
  *       <div class="cam" data-cam="0:0,0,1; 1.5:-120,40,1.6; 3:-120,40,1.6">  x,y,scale keyframes
  *       <i class="cursor" data-path="0.4:900,700; 1.2:1210,412,click">        pointer + click rings
+ *       <video src="footage/a.mp4" data-from="2.1" data-rate="0.5">           real footage, frame-exact
+ *                (encode all-intra for fast exact seeks: ffmpeg -i in.mp4 -g 1 -crf 14 -an clip.mp4)
  *
  * Moves: fade rise drop mask slide-l slide-r scale blur type count draw
  * Easing tokens: --ease-out (default in), --ease-in (default out), --ease-io (cam, cursor)
@@ -71,12 +73,12 @@
     }),
   };
 
-  const state = { t: 0, duration: 0, scenes: [], items: [], cams: [], cursors: [], format: "landscape" };
+  const state = { t: 0, duration: 0, scenes: [], items: [], cams: [], cursors: [], videos: [], format: "landscape", render: false, playing: false };
 
   function readFormat(stage) {
     const q = new URLSearchParams(location.search);
     const f = q.get("format") || "landscape";
-    const sizes = { landscape: [1920, 1080], vertical: [1080, 1920], square: [1080, 1080] };
+    const sizes = { landscape: [1920, 1080], vertical: [1080, 1920], square: [1080, 1080], portrait: [1080, 1350] };
     const [w, h] = sizes[f] || sizes.landscape;
     stage.dataset.w = w;
     stage.dataset.h = h;
@@ -141,6 +143,11 @@
     state.cursors = [...stage.querySelectorAll("[data-path]")].map((el) => ({
       el, scene: sceneOf(el), keys: parseKeys(el.dataset.path),
     }));
+    // Real footage: <video src data-from="2.1" data-rate="0.5">. Its time is derived from the timeline, never free-running.
+    state.videos = [...stage.querySelectorAll("video")].map((el) => {
+      el.muted = true; el.playsInline = true; el.preload = "auto"; el.loop = false;
+      return { el, scene: sceneOf(el), from: num(el.dataset.from, 0), rate: num(el.dataset.rate, 1) };
+    });
   }
 
   const sceneOf = (el) => state.scenes.find((s) => s.el.contains(el));
@@ -239,9 +246,30 @@
       c.el.style.setProperty("--press", ring && ring < 0.3 ? "0.88" : "1");
       c.el.style.opacity = local >= c.keys[0].t ? "" : "0";
     }
+    const waits = [];
+    for (const v of state.videos) {
+      const on = v.scene && v.scene.el.style.display !== "none";
+      const dur = isFinite(v.el.duration) ? v.el.duration : Infinity;
+      const target = Math.max(0, Math.min(v.from + (t - (v.scene ? v.scene.at : 0)) * v.rate, dur - 0.04));
+      if (state.render) {
+        if (!on) continue;
+        if (Math.abs(v.el.currentTime - target) > 0.001) {
+          waits.push(new Promise((ok) => { v.el.addEventListener("seeked", ok, { once: true }); setTimeout(ok, 3000); }));
+          v.el.currentTime = target;
+        }
+      } else if (!on) {
+        if (!v.el.paused) v.el.pause();
+      } else {
+        v.el.playbackRate = v.rate || 1;
+        if (Math.abs(v.el.currentTime - target) > 0.25 || !state.playing) v.el.currentTime = target;
+        if (state.playing && v.el.paused && v.rate > 0) v.el.play().catch(() => {});
+        if (!state.playing && !v.el.paused) v.el.pause();
+      }
+    }
     const bar = document.querySelector(".reveal-progress > i");
     if (bar) bar.style.transform = `scaleX(${state.duration ? t / state.duration : 0})`;
     document.dispatchEvent(new CustomEvent("reveal:seek", { detail: { t } }));
+    return Promise.all(waits);
   }
 
   // The QA script reads this: every timed element, when it is fully settled, and its words.
@@ -299,6 +327,7 @@
       if (playing) t += (now - last) / 1000;
       last = now;
       if (t >= state.duration) { t = state.duration; playing = false; }
+      state.playing = playing;
       seek(t);
       requestAnimationFrame(loop);
     };
@@ -318,12 +347,14 @@
     const stage = document.querySelector(".stage");
     if (!stage) return;
     const { w, h, render, t } = readFormat(stage);
+    state.render = render;
     collect(stage);
     window.__reveal = { seek, timeline, get duration() { return state.duration; }, ready: false };
     seek(0);
-    Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => {}))]).then(() => {
+    const videoReady = state.videos.map((v) => v.el.readyState >= 2 ? null : new Promise((ok) => { v.el.addEventListener("loadeddata", ok, { once: true }); v.el.addEventListener("error", ok, { once: true }); }));
+    Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => {})), ...videoReady]).then(async () => {
       window.__reveal.ready = true;
-      if (render) seek(num(t, 0));
+      if (render) await seek(num(t, 0));
       else present(stage, w, h, num(t, 0));
     });
   }

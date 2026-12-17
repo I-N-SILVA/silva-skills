@@ -29,7 +29,7 @@ Kit (zero install: system Chrome, `puppeteer-core` from the project or `~`, ffmp
 | `kit/render.mjs reveal.html --format all --poster 1.8 [--audio bed.mp3]` | MP4 per format, poster baked into frame 0 |
 | `kit/runtime.js` | the timeline: scenes, 10 moves, camera, pointer, present mode |
 | `kit/slop.json` | banned phrases and marks. Every time Ian calls something slop, the lesson goes here |
-| `examples/launch/` | the proof: silva-reveal's own launch film, gate-clean in both formats |
+| `examples/launch/` | runtime test film (type-only, NOT a model to copy: Ian called this style slop) |
 
 ## The workflow. Five gates, each writes a file. Do not skip one.
 
@@ -42,7 +42,10 @@ Shape: hook (tension, no product name) → the product in use, full frame → pa
 for a film. Read the beats aloud against a stopwatch before building anything. Ian rejected explainer
 cuts on 18 Nov 2026: no stack, no diagrams, no code, no feature lists. One person, one moment, the change.
 
-**2. Build** (`reveal.html`). Real product first: screenshots or silva-demo footage inside `.r-screen`.
+**2. Build** (`reveal.html`). Real product first, always: real footage (`<video data-from data-rate>`, see
+Markup) or real screenshots, filling the frame. On 16 Dec 2026 Ian rejected a reveal made of headlines and
+grey placeholder boxes as "ai slop so bad": a reveal with no real product on screen is not a demo. If no
+footage exists, film it first (silva-demo `capture.mjs` for web apps, a screen recording for native apps).
 For `idea` mode, rebuild the UI as real HTML, inside the frame, with `<span class="r-concept">Concept</span>`
 on it. Honesty is part of the look. Layout only in the file, every colour and font from the brand.
 
@@ -51,8 +54,9 @@ a designer: peak frame and in-flight frame per scene. The script catches the rul
 fix anything that looks templated, cramped, empty or small, and re-run. Zero errors is the bar to pass,
 not the bar to ship.
 
-**4. Render.** `node kit/render.mjs reveal.html --format all --poster <a strong settled second>`. Then pull
-3 or 4 frames from the MP4 mid-motion with ffmpeg and look at them. Deliver: MP4s, posters, share copy
+**4. Render.** `node kit/render.mjs reveal.html --format all --poster <a strong settled second> --audio bed.wav`.
+Then pull frames from the MP4 at the END of every camera move and mid-move, and look at them: the gate
+cannot see a camera that crops the product (it passed two such moves on 17 Dec). Loudness about -14 LUFS. Deliver: MP4s, posters, share copy
 from STORY.md, and the path to `reveal.html` for presenting. Publishing or deploying it anywhere is
 outbound, so it goes through Ian.
 
@@ -71,6 +75,12 @@ outbound, so it goes through Ian.
 <script src="reveal-kit/runtime.js"></script>
 ```
 
+- **Real footage:** `<video src="footage/a.mp4" data-from="2.1" data-rate="0.5">` inside a `.cam`. Its time
+  is derived from the timeline, so renders are frame-exact. Encode all-intra first for fast exact seeks:
+  `ffmpeg -i in.mp4 -g 1 -crf 14 -an footage/a.mp4`. Camera keyframes are in footage pixels:
+  to centre point (cx,cy) at scale s in a W x H view, x = W/2 - cx*s, y = H/2 - cy*s, clamped so no edge shows.
+- **Formats:** landscape 1920x1080, vertical 1080x1920, square 1080x1080, portrait 1080x1350 (the LinkedIn
+  and Instagram feed cut). Declare them on the stage with `data-formats`.
 - Scenes play end to end (or set `data-at`). Times inside a scene are relative to its start.
 - **Moves:** `fade rise drop mask slide-l slide-r scale blur type count draw`. `mask` is the headline move,
   `type` the terminal move, `count` for numbers, `draw` for SVG strokes. `data-out` exits early,

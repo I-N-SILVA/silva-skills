@@ -5,7 +5,7 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-export const FORMATS = { landscape: [1920, 1080], vertical: [1080, 1920], square: [1080, 1080] };
+export const FORMATS = { landscape: [1920, 1080], vertical: [1080, 1920], square: [1080, 1080], portrait: [1080, 1350] };
 
 const CHROME = [
   process.env.CHROME_PATH,
@@ -42,7 +42,7 @@ export function formatsFrom(flag, file) {
   let all = Object.keys(FORMATS);
   if (file) { const m = readFileSync(file, "utf8").match(/class="stage"[^>]*data-formats="([^"]+)"|data-formats="([^"]+)"[^>]*class="stage"/); if (m) all = (m[1] || m[2]).split(",").map((x) => x.trim()); }
   const list = flag === "all" ? all : String(flag).split(",");
-  for (const f of list) if (!FORMATS[f]) throw new Error(`unknown format "${f}" (landscape, vertical, square, all)`);
+  for (const f of list) if (!FORMATS[f]) throw new Error(`unknown format "${f}" (landscape, vertical, square, portrait, all)`);
   return list;
 }
 
@@ -52,14 +52,15 @@ export async function openReveal(file, format) {
   const browser = await puppeteer().launch({
     executablePath: exe,
     headless: true,
-    args: ["--allow-file-access-from-files", "--disable-web-security", "--font-render-hinting=none", "--hide-scrollbars", "--force-color-profile=srgb"],
+    args: ["--allow-file-access-from-files", "--disable-web-security", "--font-render-hinting=none", "--hide-scrollbars", "--force-color-profile=srgb", "--autoplay-policy=no-user-gesture-required", "--mute-audio"],
   });
   const [w, h] = FORMATS[format];
   const page = await browser.newPage();
   await page.setViewport({ width: w, height: h, deviceScaleFactor: 1 });
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e.message || e)));
-  page.on("requestfailed", (r) => errors.push(`failed to load ${r.url()}`));
+  // Media elements abort their own range requests while seeking: that is not a missing file.
+  page.on("requestfailed", (r) => { if (r.resourceType() === "media" && /ABORTED/.test(r.failure()?.errorText || "")) return; errors.push(`failed to load ${r.url()} (${r.failure()?.errorText})`); });
   const url = pathToFileURL(resolve(file)).href + `?render&format=${format}`;
   await page.goto(url, { waitUntil: "networkidle0", timeout: 60000 });
   await page.waitForFunction(() => window.__reveal && window.__reveal.ready, { timeout: 30000 });

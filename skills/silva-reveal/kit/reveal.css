@@ -90,3 +90,4 @@ html[data-format="vertical"] .r-lead { font-size: 44px; }
 html:not(.reveal-present) .reveal-progress { display: none; }
 
 @media (prefers-reduced-motion: reduce) { html.reveal-present .cam { transform: none !important; } }
+html[data-format="portrait"] .scene { padding: 96px; }
