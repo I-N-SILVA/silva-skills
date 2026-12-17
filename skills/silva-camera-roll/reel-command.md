@@ -15,7 +15,7 @@ Read `$ARGUMENTS` and do ONE of these:
 and any posted 72h+ ago with no numbers. Suggest the next one to post.
 
 ## make <idea | number>
-Follow "The content run" steps 5 to 7 of the skill (find, look at every sheet, people rule, spec in `specs/<date>-*.json`, make, look at check.jpg, ship).
+Follow "The content run" steps 5 to 7 of the skill (find, look at every sheet, spec in `specs/<date>-*.json`, make, look at check.jpg, ship).
 Default 4 reels, PT lane, formats from the PLAYBOOK table, preferring ones with no numbers yet. Never reuse an overused shot.
 
 ## post <name | next> [n]
@@ -34,3 +34,11 @@ Space several posts at least 20 minutes apart.
 ## numbers
 For reels posted 72h+ ago: newest Muse JSON in `~/Downloads` if there is one, else ask Ian for an Insights screenshot.
 `roll result` for each, then `roll learn`, then one line: what to make more of, and the ONE thing to change next round.
+
+## trends · weekly research + repurpose (Mission Control `reel-trends`, Mondays 10:00, or by hand)
+Ian's standing ask (17 Dec 2026): every week find what travel reels and songs are breaking out, and repurpose our footage for them. People in shots are fine. Aesthetics and virality first. Never posts.
+1. vidIQ, 4 calls max (about 20 credits, Ian approved weekly): `vidiq_instagram_tiktok_outlier_search` three times (PT-BR travel `format` with descriptionLanguage pt, global aesthetic travel montage `format`, PT-BR travel `hook`; outlierScoreMin 5, last 7 days) and `vidiq_tiktok_trending_sound_search` "travel videos". Skip any reel already in the PLAYBOOK formats table.
+2. Write `TRENDS-<date>.md` here: each new format (post link, views, x median, the hook line, template, song), the songs with BPM if known, and which of our formats it maps to. Add proven ones to the PLAYBOOK formats table with the post id.
+3. Repurpose: 4 reels in `specs/<date>-trends.json`, one per strongest format, our own words (never copy a hook word for word), every claim true. Pull shots with `roll find`; if the SanDisk is unplugged, use what is cached in `work/sdr` and `work/ph`. Put the song idea and BPM in `note`, `bpm` when cutting to a song.
+4. `roll make`, look at `work/check.jpg` (text clear of faces, look applied, no repeated shot back to back), fix, `roll ship`.
+5. End with 5 lines max: formats found, reels shipped, songs to add in Edits.

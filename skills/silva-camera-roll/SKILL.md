@@ -25,7 +25,7 @@ text, then folds near-duplicates and shows the sheet **already cropped**, so you
 4. Research, 2 searches at most: vidIQ outliers with `embeddingType: "format"`, in the lane's language. Keep a format only when the account was
    small and the views were 10x or more its median. Add it to the PLAYBOOK formats table with the post id.
 5. `roll find` per idea. **Open the sheet image every time.** Mark what you see: `roll review no <ids>` for anyone the
-   people rule excludes, `roll review yes <ids>` for the owner and allowed friends.
+   people rule excludes, `roll review yes <ids>` for the owner and allowed friends. An owner who is fine with anyone in shots sets `"people_gate": false` in roll.json and skips this.
 6. Write `specs/<date>.json`, 6 to 10 posts, filling the emptiest lanes first. At most half may lean on one trip.
    For clips, `roll strip <ids>` shows nine frames with times: pick the start, catch anyone walking in.
 7. `roll make <spec>`, open `work/check.jpg`, fix, repeat. Then `roll ship <spec>`.
@@ -92,6 +92,6 @@ Needs macOS 15+, `uv`, `ffmpeg`, Chrome, and `libimobiledevice` (`afcclient`) fo
 ## Done looks like
 
 - `roll make` prints `ok` for every post and you have looked at `check.jpg`.
-- No text on a face, nothing in the people rule, every claim true, no em dashes.
+- No text on a face, the people rule respected if the owner has one, every claim true, no em dashes.
 - `roll status` shows each lane at or above its weekly number.
 - The user was told what to post first, and nothing was published.

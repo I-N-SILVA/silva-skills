@@ -178,7 +178,9 @@ def get(i, shape='reel', live=False, polish=True):
     from PIL import Image, ImageOps; import pillow_heif; pillow_heif.register_heif_opener()
     r = one(i)
     if r['kind'] == 'video' or live:
-        n = r['id'] + ('L' if live else ''); o = f'{WORK}/sdr/{n}.mov'; s = path(r)
+        n = r['id'] + ('L' if live else ''); o = f'{WORK}/sdr/{n}.mov'
+        if os.path.exists(o): return n  # already converted: works with the drive unplugged
+        s = path(r)
         if live:
             if not r['live']: die(f"{r['id']} is not a Live Photo")
             s = next(p for e in ('.MOV', '.mov', '.MP4', '.mp4') if os.path.exists(p := os.path.splitext(s)[0] + e))
@@ -223,6 +225,7 @@ def make(a):
         if chr(8212) in json.dumps(p, ensure_ascii=False): die(f"{p['name']}: em dash in the text")
         for i in ids_in(p):
             r = one(i); v = q('select ok from review where id=?', r['id'])
+            if not CFG.get('people_gate', True): continue  # owner's call: people in shots are fine
             if r['people'] and not (v and v[0]['ok'] == 'yes'): die(f"{r['id']} has people in it and nobody has checked it. Look at it, then `roll review yes {r['id']}`.")
             if v and v[0]['ok'] == 'no': die(f"{r['id']} was rejected in review.")
         pl = p.get('look', True) is not False
