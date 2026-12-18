@@ -60,7 +60,7 @@ Run `node install.mjs cost` before and after. On this machine the global set was
 ## What makes a skill "silva"
 
 Every skill bundles [`CONVENTIONS.md`](CONVENTIONS.md) (the spice): Rex voice, no em dashes, PT-BR,
-two-worlds wall, default stack (Next 14 + studio-ui + Vercel + Apify/Scrapling + One CLI + Mission
+two-worlds wall, default stack (Next 14 + studio-ui + Vercel + Apify/Scrapling + Composio + Mission
 Control), and cross-links to existing skills instead of reinventing them. That file is why a
 generic skill becomes one of Ian's.
 

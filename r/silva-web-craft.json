@@ -1,0 +1,15 @@
+{
+  "name": "silva-web-craft",
+  "category": "build",
+  "blurb": "Project-scoped website craft: real briefs and product material, distinctive direction, honest copy, accessible motion, visual QA and a reproducible specialist source kit.",
+  "adaptedFrom": "Original synthesis with pinned references to Hallmark, UI/UX Pro Max, Taste, Scroll World, Jakub, Frontend Slides, Diagram Design, Archify, Website Cloner and Stitch; see references/sources.md",
+  "pairsWith": [
+    "silva-frontendmaster",
+    "silva-qa",
+    "studio-ui"
+  ],
+  "lastVerified": null,
+  "verifiedBy": null,
+  "fileCount": 0,
+  "files": []
+}

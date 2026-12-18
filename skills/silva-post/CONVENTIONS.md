@@ -23,7 +23,7 @@ this file wins.
 - New app: the **Silva App Starter** template (bundles studio-ui + effects + CLAUDE.md/MCP).
 - Deploy: Vercel. Local rebuilds use `npm run deploy:local` (never a bare `next build` against a running `next start`).
 - Data/scraping: Apify actors first, **Scrapling lab** for stealth sites Apify can't crack (Cloudflare etc).
-- Integrations: the **One CLI** (`one --agent ...`) for any 3rd-party platform. Search to knowledge to execute, never guess params.
+- Integrations: **Composio** for any 3rd-party platform (Mission Control facade `scripts/lib/connectors.mjs`, accounts in `config/connectors.json`). Read the tool's input schema before executing, never guess params. One CLI was removed on 18 Dec 2026.
 - Cockpit: **Mission Control** (~/mission-control, :4321) is home for routines, collectors, the cowork board.
 - Quality ratchet: every fix feeds `docs/LEARNINGS.md` + the weekly self-improve routine. Vitest is the lock.
 - New reusable component: also add it to the studio-ui registry and push (hard rule).

@@ -375,8 +375,8 @@
     {
       "name": "silva-post",
       "category": "ship",
-      "adaptedFrom": "Mission Control approval gate + One CLI + Claude-in-Chrome (built 2026-06-26)",
-      "blurb": "Posts to a channel via the best path (One CLI / Zapier / native MCP) and falls back to browser automation when the API is blocked (X credits depleted, no API tier, quota). Knows the channel playbook. Confirms every public post.",
+      "adaptedFrom": "Mission Control approval gate + Composio + Claude-in-Chrome (built 2026-06-26)",
+      "blurb": "Posts to a channel via the best path (Composio / Zapier / native MCP) and falls back to browser automation when the API is blocked (X credits depleted, no API tier, quota). Knows the channel playbook. Confirms every public post.",
       "pairsWith": [
         "content-studio",
         "social-media-carousel",
@@ -648,6 +648,17 @@
         "silva-carousel",
         "silva-post",
         "silva-radar"
+      ]
+    },
+    {
+      "name": "silva-web-craft",
+      "category": "build",
+      "adaptedFrom": "Original synthesis with pinned references to Hallmark, UI/UX Pro Max, Taste, Scroll World, Jakub, Frontend Slides, Diagram Design, Archify, Website Cloner and Stitch; see references/sources.md",
+      "blurb": "Project-scoped website craft: real briefs and product material, distinctive direction, honest copy, accessible motion, visual QA and a reproducible specialist source kit.",
+      "pairsWith": [
+        "silva-frontendmaster",
+        "silva-qa",
+        "studio-ui"
       ]
     }
   ],
