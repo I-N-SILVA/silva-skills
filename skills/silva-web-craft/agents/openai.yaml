@@ -1,0 +1,4 @@
+interface:
+  display_name: "Silva Web Craft"
+  short_description: "Build distinctive websites with evidence and reusable rules"
+  default_prompt: "Use $silva-web-craft to audit this page and build a distinctive, usable website."

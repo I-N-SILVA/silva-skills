@@ -111,8 +111,22 @@ def one(i, kind=None):
 def path(r):
     if r['kind'] == 'photo' and os.path.exists(c := f"{LIB}/clean/{r['id']}.jpg"): return c
     p = f"{SRC[r['source']]}/{r['file']}"
-    if not os.path.exists(p): die(f"{r['id']} is on '{r['source']}' ({SRC[r['source']]}), which is not connected.")
+    if not os.path.exists(p):
+        if r['kind'] == 'video' and os.path.exists(c := f"{WORK}/sdr/{r['id']}.mov"): return c  # cached copy: drive can stay in the drawer
+        die(f"{r['id']} is on '{r['source']}' ({SRC[r['source']]}), which is not connected. `roll cache` next time it is plugged in.")
     return p
+def cache(a):
+    """Copy the best unused clips onto the Mac as 1080p SDR, so reels can be made with the drive unplugged."""
+    have = {os.path.basename(f)[:-4] for f in glob.glob(WORK + '/sdr/*.mov')}
+    on = {s for s, p in SRC.items() if os.path.isdir(p)}
+    if not on: die('no source drive connected. Plug in the SanDisk, then run `roll cache`.')
+    R = q("select * from asset where kind='video' and dup_of is null and utility=0 and seconds>=1.5 order by reel desc")
+    todo = [r for r in R if r['source'] in on and r['id'] not in have][:a.n]
+    print(f'{len(have)} clips already cached, caching {len(todo)} more from {", ".join(sorted(on))}')
+    for k, r in enumerate(todo, 1):
+        try: get(r['id']); print(f'  {k}/{len(todo)} {r["id"]}')
+        except (SystemExit, subprocess.CalledProcessError) as e: print(f'  skip {r["id"]}: {e}')
+    print(f'done. {len(glob.glob(WORK + "/sdr/*.mov"))} clips usable offline')
 
 # ---------- look ----------
 def img(r, size=600):
@@ -332,6 +346,31 @@ def posted(a):
 def result(a):
     DB.execute('update post set views=coalesce(?,views),likes=coalesce(?,likes),comments=coalesce(?,comments),shares=coalesce(?,shares),saves=coalesce(?,saves),checked=? where id=?', (a.views, a.likes, a.comments, a.shares, a.saves, TODAY, post(a.lane, a.name)['id']))
     DB.commit(); print('saved')
+def ingest(a):
+    """Numbers from an Instagram insights export (Muse's weekly JSON, or any JSON/CSV with caption + date + counts).
+    Matches each row to a logged post by URL, else by caption within 3 days of the posted date. Never invents a match."""
+    for c in ('follows', 'reach'):
+        if c not in [r[1] for r in DB.execute('pragma table_info(post)')]: DB.execute(f'alter table post add column {c} int')
+    p = X(a.file); raw = json.load(open(p)) if p.endswith('.json') else list(csv.DictReader(open(p)))
+    rows = raw.get('items') or raw.get('media') or raw.get('data') or [] if isinstance(raw, dict) else raw
+    pick = lambda d, *k: next((d[x] for x in k if d.get(x) not in (None, '')), None)
+    num = lambda v: int(float(v)) if v not in (None, '') else None
+    words = lambda s: set(re.findall(r'\w{3,}', (s or '').lower()))
+    P = q('select * from post where posted is not null'); hit = miss = 0
+    for d in rows:
+        cap = pick(d, 'caption', 'text'); url = pick(d, 'permalink', 'url', 'link'); day = str(pick(d, 'timestamp', 'date', 'posted', 'taken_at') or '')[:10]
+        best = next((r for r in P if url and r['url'] and r['url'].rstrip('/') == url.rstrip('/')), None)
+        if not best and day:
+            near = [r for r in P if abs((datetime.date.fromisoformat(r['posted'][:10]) - datetime.date.fromisoformat(day)).days) <= 3]
+            sc = sorted(((len(words(cap) & words(r['caption'])) / max(1, len(words(r['caption']))), r) for r in near), key=lambda t: -t[0])
+            if sc and sc[0][0] >= .5: best = sc[0][1]
+        if not best: miss += 1; print(f'  no match: {day} {(cap or "")[:50]!r}'); continue
+        v = dict(views=num(pick(d, 'views', 'plays', 'video_views', 'ig_reels_aggregated_all_plays_count')), likes=num(pick(d, 'likes', 'like_count')),
+                 comments=num(pick(d, 'comments', 'comments_count')), shares=num(pick(d, 'shares')), saves=num(pick(d, 'saves', 'saved')),
+                 reach=num(pick(d, 'reach')), follows=num(pick(d, 'follows', 'follows_count')))
+        DB.execute('update post set ' + ','.join(f'{k}=coalesce(?,{k})' for k in v) + ', checked=?, url=coalesce(url,?) where id=?', (*v.values(), TODAY, url, best['id']))
+        hit += 1; print(f"  {best['name']}: {v['views']} views, {v['shares']} shares, {v['saves']} saves, {v['follows']} follows")
+    DB.commit(); print(f'{hit} matched, {miss} not in the post log'); learn()
 def learn(a=None):
     import statistics as st; any_ = 0
     for l in LANES:
@@ -450,8 +489,10 @@ p = cmd('posted', posted, 'log a post (or drag the file into _posted)'); p.add_a
 p = cmd('result', result, 'save the numbers of a post'); p.add_argument('lane', choices=LANES); p.add_argument('name')
 for o in ('views', 'likes', 'comments', 'shares', 'saves'): p.add_argument('--' + o, type=int)
 cmd('learn', learn, 'which formats beat your own median')
+p = cmd('ingest', ingest, 'load post numbers from an insights export (Muse JSON or CSV)'); p.add_argument('file')
 p = cmd('import', import_, 'add a Google Photos download (zip or folder)'); p.add_argument('paths', nargs='+')
 cmd('backup', backup, 'copy new files from the iPhone by cable')
+p = cmd('cache', cache, 'copy the best clips onto the Mac so the drive can stay unplugged'); p.add_argument('-n', type=int, default=400)
 cmd('scan', lambda a: scan(), 'look at new files and rebuild the library'); cmd('index', lambda a: index(), 'rebuild the library from existing scans')
 p = cmd('alias', alias, 'link old names: csv of name,photo|video,file'); p.add_argument('csv')
 cmd('help', lambda a: A.print_help(), 'this list')

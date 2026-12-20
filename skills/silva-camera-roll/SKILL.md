@@ -18,7 +18,7 @@ text, then folds near-duplicates and shows the sheet **already cropped**, so you
 
 ## The content run (do this, in order)
 
-1. `roll status`. Read the TODO lines. Any lane with numbers missing: get them first (ask, a screenshot, or the platform's insights), save with `roll result`.
+1. `roll status`. Read the TODO lines. Any lane with numbers missing: get them first (ask, a screenshot, or the platform's insights), save with `roll result`, or load a whole insights export at once with `roll ingest <file.json|csv>` (matches by permalink, else caption within 3 days; unmatched rows are listed, never guessed).
 2. New photos. Google Photos album "Content" (link in `roll.json`, `google_album`) in the user's logged-in Chrome: Download all.
    Ask before downloading, unless the user already approved that album. Then `roll import <zip>`. No album link yet: ask for one, carry on without it.
 3. `roll learn`. Make more of what beats the median, rest what doesn't.

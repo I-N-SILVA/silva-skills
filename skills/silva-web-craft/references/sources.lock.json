@@ -1,0 +1,233 @@
+{
+  "checkedAt": "2026-12-18",
+  "sources": [
+    {
+      "repo": "Nutlope/hallmark",
+      "url": "https://github.com/Nutlope/hallmark",
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "branch": "main",
+      "license": "MIT",
+      "checkout": "Nutlope--hallmark",
+      "skills": [
+        "skills/hallmark/SKILL.md"
+      ],
+      "scope": "Pinned reference checkout, not an activated plugin. Scripts are not executed by fetching.",
+      "skillPaths": [
+        "skills/hallmark"
+      ],
+      "id": "hallmark"
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "33026f90ac8b5f9953d8e4c8c33c7c695b072d1e",
+      "branch": "main",
+      "license": "MIT",
+      "checkout": "nextlevelbuilder--ui-ux-pro-max-skill",
+      "skills": [
+        ".claude/skills/banner-design/SKILL.md",
+        ".claude/skills/brand/SKILL.md",
+        ".claude/skills/design-system/SKILL.md",
+        ".claude/skills/design/SKILL.md",
+        ".claude/skills/slides/SKILL.md",
+        ".claude/skills/ui-styling/SKILL.md",
+        ".claude/skills/ui-ux-pro-max/SKILL.md",
+        "cli/assets/skills/banner-design/SKILL.md",
+        "cli/assets/skills/brand/SKILL.md",
+        "cli/assets/skills/design-system/SKILL.md",
+        "cli/assets/skills/design/SKILL.md",
+        "cli/assets/skills/slides/SKILL.md",
+        "cli/assets/skills/ui-styling/SKILL.md"
+      ],
+      "scope": "Pinned reference checkout, not an activated plugin. Scripts are not executed by fetching.",
+      "skillPaths": [
+        ".claude/skills/ui-ux-pro-max",
+        "src/ui-ux-pro-max"
+      ],
+      "id": "ui-ux-pro-max-skill"
+    },
+    {
+      "repo": "Leonxlnx/taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "branch": "main",
+      "license": "MIT",
+      "checkout": "Leonxlnx--taste-skill",
+      "skills": [
+        "skills/taste-copywriting/SKILL.md",
+        "skills/taste-skill/SKILL.md",
+        "skills/taste-skill/subskills/brand-mark/SKILL.md",
+        "skills/taste-skill/subskills/character/SKILL.md",
+        "skills/taste-skill/subskills/data-picture/SKILL.md",
+        "skills/taste-skill/subskills/illustrate/SKILL.md",
+        "skills/taste-skill/subskills/image-direction/SKILL.md",
+        "skills/taste-skill/subskills/index/SKILL.md",
+        "skills/taste-skill/subskills/mascot/SKILL.md",
+        "skills/taste-skill/subskills/objects/SKILL.md",
+        "skills/taste-skill/subskills/operations/SKILL.md",
+        "skills/taste-skill/subskills/photographic/SKILL.md",
+        "skills/taste-skill/subskills/print/SKILL.md",
+        "skills/taste-skill/subskills/signal/SKILL.md",
+        "skills/taste-skill/subskills/space/SKILL.md",
+        "skills/taste-skill/subskills/type/SKILL.md",
+        "skills/taste-skill/subskills/workspace/SKILL.md"
+      ],
+      "scope": "Pinned reference checkout, not an activated plugin. Scripts are not executed by fetching.",
+      "skillPaths": [
+        "skills/taste-skill",
+        "skills/taste-copywriting"
+      ],
+      "id": "taste-skill"
+    },
+    {
+      "repo": "oso95/scroll-world",
+      "url": "https://github.com/oso95/scroll-world",
+      "commit": "71cc36d3bb150248ae36a2c552f9cbf88802a79c",
+      "branch": "main",
+      "license": "MIT",
+      "checkout": "oso95--scroll-world",
+      "skills": [
+        "skills/scroll-world/SKILL.md"
+      ],
+      "scope": "Pinned reference checkout, not an activated plugin. Scripts are not executed by fetching.",
+      "skillPaths": [
+        "skills/scroll-world"
+      ],
+      "id": "scroll-world"
+    },
+    {
+      "repo": "jakubkrehel/skills",
+      "url": "https://github.com/jakubkrehel/skills",
+      "commit": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+      "branch": "main",
+      "license": "MIT",
+      "checkout": "jakubkrehel--skills",
+      "skills": [
+        "skills/afk/SKILL.md",
+        "skills/better-accessibility/SKILL.md",
+        "skills/better-colors/SKILL.md",
+        "skills/better-interface/SKILL.md",
+        "skills/better-layout/SKILL.md",
+        "skills/better-motion/SKILL.md",
+        "skills/better-typography/SKILL.md",
+        "skills/better-ui/SKILL.md",
+        "skills/better-writing/SKILL.md",
+        "skills/break/SKILL.md",
+        "skills/build-design/SKILL.md",
+        "skills/explain-interface/SKILL.md",
+        "skills/interface-review/SKILL.md",
+        "skills/state-machine/SKILL.md",
+        "skills/upskill/SKILL.md",
+        "skills/variant/SKILL.md",
+        "skills/viewport-audit/SKILL.md"
+      ],
+      "scope": "Pinned reference checkout, not an activated plugin. Scripts are not executed by fetching.",
+      "skillPaths": [
+        "skills"
+      ],
+      "id": "skills"
+    },
+    {
+      "repo": "zarazhangrui/frontend-slides",
+      "url": "https://github.com/zarazhangrui/frontend-slides",
+      "commit": "9906a34d640d2111f724544cbc50f7f130569ae1",
+      "branch": "main",
+      "license": "MIT",
+      "checkout": "zarazhangrui--frontend-slides",
+      "skills": [
+        "SKILL.md",
+        "plugins/frontend-slides/skills/frontend-slides/SKILL.md"
+      ],
+      "scope": "Pinned reference checkout, not an activated plugin. Scripts are not executed by fetching.",
+      "skillPaths": [
+        "plugins/frontend-slides/skills/frontend-slides"
+      ],
+      "id": "frontend-slides"
+    },
+    {
+      "repo": "cathrynlavery/diagram-design",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "commit": "f2013f5efdaedc65706aaf4fecedce7687c1223e",
+      "branch": "main",
+      "license": "MIT",
+      "checkout": "cathrynlavery--diagram-design",
+      "skills": [
+        "skills/diagram-design/SKILL.md"
+      ],
+      "scope": "Pinned reference checkout, not an activated plugin. Scripts are not executed by fetching.",
+      "skillPaths": [
+        "skills/diagram-design"
+      ],
+      "id": "diagram-design"
+    },
+    {
+      "repo": "tt-a1i/archify",
+      "url": "https://github.com/tt-a1i/archify",
+      "commit": "37d174b93361eb1a90db1e454a6eab946ddf1bb7",
+      "branch": "main",
+      "license": "Apache-2.0",
+      "checkout": "tt-a1i--archify",
+      "skills": [
+        ".agents/skills/archify-review/SKILL.md",
+        ".agents/skills/archify-tuning/SKILL.md",
+        ".agents/skills/simplify-codebase/SKILL.md",
+        ".agents/skills/test-value/SKILL.md",
+        "archify-pr/SKILL.md",
+        "archify/SKILL.md"
+      ],
+      "scope": "Pinned reference checkout, not an activated plugin. Scripts are not executed by fetching.",
+      "skillPaths": [
+        "archify"
+      ],
+      "id": "archify",
+      "licenseNote": "Root LICENSE is Apache-2.0; LICENSE-MIT is also retained. Preserve file-level and third-party notices."
+    },
+    {
+      "repo": "JCodesMore/ai-website-cloner-template",
+      "url": "https://github.com/JCodesMore/ai-website-cloner-template",
+      "commit": "d0aa509f43e6f73a06ec391f88f8ab4c2a8aa79c",
+      "branch": "master",
+      "license": "MIT",
+      "checkout": "JCodesMore--ai-website-cloner-template",
+      "skills": [
+        ".agents/skills/clone-website/SKILL.md"
+      ],
+      "scope": "Pinned reference checkout, not an activated plugin. Scripts are not executed by fetching.",
+      "skillPaths": [
+        ".agents/skills/clone-website"
+      ],
+      "id": "ai-website-cloner-template"
+    },
+    {
+      "repo": "google-labs-code/stitch-skills",
+      "url": "https://github.com/google-labs-code/stitch-skills",
+      "commit": "10b1e077b1f59054af29a3bce87988741f4784e3",
+      "branch": "main",
+      "license": "Apache-2.0",
+      "checkout": "google-labs-code--stitch-skills",
+      "skills": [
+        "plugins/stitch-build/skills/react-components/SKILL.md",
+        "plugins/stitch-build/skills/react-native/SKILL.md",
+        "plugins/stitch-build/skills/react-vite-dashboard/SKILL.md",
+        "plugins/stitch-build/skills/remotion/SKILL.md",
+        "plugins/stitch-build/skills/shadcn-ui/SKILL.md",
+        "plugins/stitch-design/skills/code-to-design/SKILL.md",
+        "plugins/stitch-design/skills/extract-design-md/SKILL.md",
+        "plugins/stitch-design/skills/extract-static-html/SKILL.md",
+        "plugins/stitch-design/skills/generate-design/SKILL.md",
+        "plugins/stitch-design/skills/manage-design-system/SKILL.md",
+        "plugins/stitch-design/skills/upload-to-stitch/SKILL.md",
+        "plugins/stitch-utilities/skills/design-md/SKILL.md",
+        "plugins/stitch-utilities/skills/enhance-prompt/SKILL.md",
+        "plugins/stitch-utilities/skills/site-md/SKILL.md",
+        "plugins/stitch-utilities/skills/stitch-loop/SKILL.md",
+        "plugins/stitch-utilities/skills/taste-design/SKILL.md"
+      ],
+      "scope": "Pinned reference checkout, not an activated plugin. Scripts are not executed by fetching.",
+      "skillPaths": [
+        "plugins"
+      ],
+      "id": "stitch-skills"
+    }
+  ]
+}
