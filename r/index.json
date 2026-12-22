@@ -58,6 +58,14 @@
         "silva-handoff",
         "silva-debug"
       ]
+    },
+    "apple": {
+      "blurb": "Native Mac, iPhone and iPad design, shipped-app references, and first-run verification.",
+      "skills": [
+        "silva-apple-design",
+        "silva-mobbin",
+        "silva-og"
+      ]
     }
   },
   "skills": [
@@ -382,11 +390,19 @@
       "url": "r/silva-prove.json"
     },
     {
+      "name": "silva-apple-design",
+      "category": "design",
+      "blurb": "Research and archive shipped Mobbin references, adapt the design to Apple platforms, and verify the native workflow.",
+      "lastVerified": null,
+      "fileCount": 2,
+      "url": "r/silva-apple-design.json"
+    },
+    {
       "name": "silva-carousel",
       "category": "ship",
       "blurb": "Turn a product or build into a LinkedIn document carousel from real screenshots. Ships a scroll-reveal-safe screenshot helper (desktop + phone) and a deck-JSON renderer (cover, shot, list, stat, flow diagram, code, keyword CTA) that outputs a 1080x1350 PDF plus PNGs via system Chrome. Bakes in the shot-cleaning rules: no third-party copyrighted content, nothing that promotes piracy, no unbackable claims.",
       "lastVerified": null,
-      "fileCount": 0,
+      "fileCount": 4,
       "url": "r/silva-carousel.json"
     }
   ],

@@ -59,6 +59,14 @@
         "silva-handoff",
         "silva-debug"
       ]
+    },
+    "apple": {
+      "blurb": "Native Mac, iPhone and iPad design, shipped-app references, and first-run verification.",
+      "skills": [
+        "silva-apple-design",
+        "silva-mobbin",
+        "silva-og"
+      ]
     }
   },
   "skills": [
@@ -544,6 +552,16 @@
       ],
       "lastVerified": "2026-09-14",
       "verifiedBy": "scaffold-verify.mjs interviewed mission-control (flagged the port as a guess, correctly) and wrote a full skill on a scratch repo"
+    },
+    {
+      "name": "silva-apple-design",
+      "category": "design",
+      "adaptedFrom": "Gumpli native macOS, iPhone and iPad design workflow",
+      "blurb": "Research and archive shipped Mobbin references, adapt the design to Apple platforms, and verify the native workflow.",
+      "pairsWith": [
+        "silva-mobbin",
+        "silva-og"
+      ]
     },
     {
       "name": "silva-carousel",
