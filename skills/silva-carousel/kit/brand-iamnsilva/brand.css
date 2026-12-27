@@ -1,0 +1,28 @@
+/* iamnsilva brand adapter. Values read from the live site (iamnsilva.me, 15 Nov 2026):
+   computed styles of h1/h2/labels/buttons, not guessed. Reused by carousels, banner, cards. */
+@font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; }
+@font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin-opsz-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+
+:root {
+  --ink: #080808;        /* page */
+  --surface: #0E0E0E;    /* cards */
+  --line: #262626;       /* hairlines */
+  --cream: #F0EAD6;      /* display + headings */
+  --text: #E5F0FF;       /* body on the site is a cool white */
+  --sand: #AFA898;       /* secondary copy */
+  --dim: #828282;        /* mono labels */
+  --signal: #CC1122;     /* the one action */
+  --display: "Newsreader", Georgia, serif;
+  --body: "Inter", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--ink); color: var(--cream); -webkit-font-smoothing: antialiased; }
+.mono { font-family: var(--mono); font-size: 18px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
+/* card corner ticks, as on the site's lab cards */
+.ticks { position: relative; }
+.ticks::before, .ticks::after { content: ""; position: absolute; width: 22px; height: 22px; border-color: var(--signal); border-style: solid; z-index: 3; pointer-events: none; }
+.ticks::before { left: -1px; top: -1px; border-width: 2px 0 0 2px; }
+.ticks::after { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; }

@@ -1,0 +1,21 @@
+/* PLYAZ "Kinetic Order": obsidian + paper + flame gradient, General Sans + Playfair italic, square corners, no emoji.
+   General Sans is NOT redistributable (Fontshare EULA): new.mjs copies it from the installed plyaz-design skill, it is never committed. */
+@font-face { font-family: "General Sans"; src: url("fonts/GeneralSans-Variable.ttf") format("truetype"); font-weight: 200 700; }
+@font-face { font-family: "Playfair Display"; src: url("fonts/PlayfairDisplay-Italic-VariableFont_wght.ttf") format("truetype"); font-weight: 400 900; font-style: italic; }
+:root {
+  --r-bg: #000000;
+  --r-surface: #161616;
+  --r-ink: #FBFAF7;
+  --r-ink-2: #ECE7DD;
+  --r-muted: #9A958C;
+  --r-accent: #FF4D00;
+  --r-flame: linear-gradient(100deg, #FFA132 0%, #FF4D00 55%, #E62E00 100%);
+  --r-font-display: "General Sans", system-ui, sans-serif;
+  --r-display-weight: 600;
+  --r-font-body: "General Sans", system-ui, sans-serif;
+  --r-font-label: "General Sans", system-ui, sans-serif;
+  --r-radius: 0px;
+  --r-margin: 120px;
+}
+.r-italic { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 500; }
+.r-flame { background: var(--r-flame); -webkit-background-clip: text; background-clip: text; color: transparent; }

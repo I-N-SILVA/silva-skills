@@ -1,0 +1,52 @@
+/* silva-immersive base CSS. Import once. Token names are generic: map them to the brand. */
+:root {
+  --im-ease: cubic-bezier(0.19, 1, 0.22, 1);
+  --im-fast: 180ms;
+  --im-base: 320ms;
+  --im-slow: 800ms;
+  --im-accent: currentColor;
+}
+
+/* Hero pre-state: only hidden when JS + motion exist. Pair with the inline head script in SKILL.md. */
+html.js-motion [data-hero-item] { visibility: hidden; }
+
+/* Masked line: the inner span travels, the mask clips. Padding saves descenders. */
+.line-mask { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.line-mask > span { display: block; will-change: transform; }
+
+/* Outlined type. NEVER `color: transparent` here: currentColor would make the stroke vanish too. */
+.outline-type { -webkit-text-fill-color: transparent; -webkit-text-stroke: 1px currentColor; }
+
+/* Gradient-clipped words lose their descenders without bottom padding. */
+.text-gradient { -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 0.06em 0.12em 0; }
+/* Split text wraps words in mask divs: the clip must be repeated on them or the words vanish. */
+.text-gradient * { background-image: inherit; -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Arrow loop: exits along its direction, re-enters from the opposite side.
+   Markup: <span class="arrow" aria-hidden="true"><span>→</span><span>→</span></span> */
+.arrow { position: relative; display: inline-block; overflow: hidden; width: 1em; height: 1em; line-height: 1; }
+.arrow > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transition: transform var(--im-base) var(--im-ease); }
+.arrow > span + span { transform: translate(-110%, 0); }
+a:hover .arrow > span:first-child, button:hover .arrow > span:first-child { transform: translate(110%, 0); }
+a:hover .arrow > span + span, button:hover .arrow > span + span { transform: translate(0, 0); }
+
+/* Underline that slides in from the left and leaves to the right */
+.ulink { position: relative; display: inline-block; }
+.ulink::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: var(--im-accent); transform: scaleX(0); transform-origin: right; transition: transform var(--im-base) var(--im-ease); }
+.ulink:hover::after, .ulink:focus-visible::after, .ulink[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
+
+/* Image scales inside a fixed frame, the frame never moves */
+.frame { position: relative; overflow: hidden; }
+.frame img { transition: transform var(--im-slow) var(--im-ease); }
+.frame-hover:hover img { transform: scale(1.04); }
+
+/* Difference-blended grid lines stay visible on light, dark and photos */
+.im-grid { position: fixed; inset: 0; z-index: 40; pointer-events: none; mix-blend-mode: difference; }
+.im-grid > i { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, 0.075); transform-origin: top; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Native page transitions, zero JS */
+@view-transition { navigation: auto; }

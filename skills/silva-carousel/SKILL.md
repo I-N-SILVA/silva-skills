@@ -32,6 +32,14 @@ MUSKI and Satori decks in `~/Documents/MIND/05-Content/LinkedIn-BIP/decks/`.
 6. **Review every slide PNG.** Make a montage (`magick out/<id>/0*.png -resize 300x +append sheet.png`)
    and look for text colliding with images, cut-off headlines, footers covered.
 
+**Field Notes look (Ian's pick, 17 Dec 2026, the default for his own posts).** Photo-led: his own
+travel shots full bleed with a film grade and grain, Instrument Serif headlines, Instrument Sans body.
+`kit/field-notes/render.mjs` exports `renderDeck(deck, { id, outDir, pdf, photo })` over the same
+`slides` schema (statement slides, `label` for numbered items, `kind: "cta"` with `keyword` + `offer`,
+`single: true` for a one-image card). Photos come from `FIELD_NOTES_POOL` (a folder of no-people
+JPEGs named `<place>-IMG_nnnn.jpg`), least recently used first. The dark iamnsilva.me kit and
+beige+maroon were both rejected: do not use them for Ian's feed.
+
 ## Deck JSON
 
 ```json

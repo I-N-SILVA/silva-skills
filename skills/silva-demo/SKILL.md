@@ -27,6 +27,38 @@ Pick the renderer that matches the ask. Do not build a hyperframes composition w
 hyperframes is a TS/JS CLI + engine (Puppeteer-driven Chrome + FFmpeg, Apache 2.0). Install per its repo
 (`heygen-com/hyperframes`), confirm FFmpeg is present. Local render or AWS Lambda for distributed.
 
+## The story method (default, since Ian rejected explainer cuts on 18 Nov 2026)
+A demo shows a person using the product in one real moment. It never shows the stack, diagrams or
+code. Shape: the pain (one line) -> the product used to fix it (real footage, full frame) -> the payoff
+-> one CTA. Captions tell the story ("Sofia can't eat gluten.") instead of naming features.
+
+Kit in `kit/` (copy into the content folder, edit the CLIPS and STORIES objects):
+1. `capture.mjs`: films a live web app in system Chrome through a CDP screencast at 3x phone resolution,
+   with visible tap rings. It logs every tap with its timestamp and footage coordinates to
+   `footage/<clip>.json`. Steps that start with `_` are setup and run before recording starts.
+   `safe: true` blocks every non-GET request and serves listed endpoints from `fixtures/`. Use it for
+   any app with real side effects or private data (Mission Control approvals push to Buffer).
+2. `story.mjs` (v2 production layer): one HyperFrames project per story and size (v 1080x1920,
+   sq 1080x1080, yt 1920x1080). The footage sits on a studio canvas: a rounded, shadowed screen over
+   drifting brand-light blobs, a vignette and film grain. Phone footage gets a phone-shaped screen on
+   16:9. The camera eases (expo) onto each keyframe and holds, with motion blur scaled to the travel
+   and a press-in on taps. Gaps over 2.5s become a slow drift. Captions land word by word: Inter 600
+   for normal words, Newsreader italic at about 1.5x for the `<em>` emphasis. The first beat is fully
+   on screen at frame 0, for the thumbnail.
+   Music: a loudness-normalised bed (-16 LUFS) that fades in and out. Source it from ElevenLabs Music
+   through the Higgsfield CLI (about 3 credits per 22s, instrumental), or from the HeyGen catalog
+   after `npx hyperframes auth login`.
+3. `sfx.mjs`: synthesised tap, click, whoosh and chime. Seeded, license-free, byte-identical.
+   Platform music gets added on top in-app.
+
+Paths: `story.mjs` reads brand fonts from `../v2/fonts` and the mark from `../v2/assets/aa-mark.png`
+(the iamnsilva kit, also in `silva-carousel/kit/brand-iamnsilva`). Repoint `FONTS` for another brand,
+and never mix brands from the matrix in one video.
+
+Workflow: probe the app (screenshots of each step) -> find the emotional flow already in the product
+-> capture -> contact-sheet the footage -> write the story and camera -> `hyperframes check` -> snapshot at
+every beat and fix what you see -> render with `-q delivery`.
+
 ## Build a demo
 1. **Pull the look from studio-ui.** Reuse the real components and tokens. The demo should look like the
    product because it is the product. No bespoke one-off styling unless the demo needs a camera-only flourish.
@@ -45,6 +77,12 @@ Outbound posting goes through the approval gate, never auto-posted. Hand to silv
 as part of a release.
 
 ## Gotchas
+
+00. **Animate transforms only.** letter-spacing and other layout properties snap to whole pixels
+   and stutter under seek-by-frame capture (`gsap_non_transform_motion`).
+0. **Privacy before pixels.** Never screen-capture the live desktop: it showed private WhatsApp and
+   LINE messages. Film in a separate headless browser. Swap real third parties (leads, emails, client
+   names) for fixtures, and check every recording for account emails before using it.
 
 1. **Deterministic means no wall clock and no randomness.** `Date.now()`, `Math.random()` and
    anything driven by real elapsed time make the render differ every pass, which throws away the

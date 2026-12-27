@@ -8,7 +8,7 @@ description: >-
   section fed by a Spotify artist page. Ships a zero-dep Node script hitting Spotify's public
   embed pages (no login, no Developer app, no API key), hydrating each top track and grouping
   same-release tracks into one EP or album with cover art from Spotify's CDN. Same pattern as
-  silva-gram. NOT for playing music, playlists or your own listening history: that is the One CLI,
+  silva-gram. NOT for playing music, playlists or your own listening history: that is a Composio Spotify connection,
   where Spotify is a connected platform.
 ---
 
