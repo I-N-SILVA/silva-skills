@@ -246,7 +246,7 @@
       "name": "silva-gram",
       "category": "build",
       "adaptedFrom": "Ritual Archive Instagram import (built 2026-07-13)",
-      "blurb": "Import a client's Instagram photos into any app as local self-hosted assets with captions preserved. Zero-dep script hits IG's public web_profile_info endpoint (no login, no API key, ~12 recent posts), downloads images with the headers the CDN expects, writes a { src, alt, caption } manifest. Includes the escalation ladder (Apify, Scrapling, official IG Platform API) and the client permission checklist.",
+      "blurb": "Pull a client's Instagram photos into any app at FULL size. ig-originals.mjs (Playwright + local Chrome, no login) opens each public post, steps through carousel slides and saves the originals (1080 to 4032px, vs 480px on the grid) plus a manifest. The old web_profile_info endpoint died Dec 2026. Includes the escalation ladder and the client permission checklist.",
       "pairsWith": [
         "silva-storage",
         "silva-adapter",

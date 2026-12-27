@@ -14,6 +14,23 @@ description: >-
 
 # Instagram photos into any app
 
+> **27 Dec 2026: the `web_profile_info` endpoint below is DEAD** (404 from curl, node and even
+> same-origin fetch inside instagram.com). What still works, logged out: each post page
+> (`instagram.com/<handle>/p/<shortcode>/`) loads its images at full size (1080 to 4032px wide,
+> vs 480px on the profile grid). Read `img.naturalWidth > 900` on the post page to find them.
+> Getting the bytes out: Chrome blocks pages posting to localhost (Local Network Access) and
+> the extension redacts signed CDN URLs, so the working route is **`scripts/ig-originals.mjs`**:
+> Playwright drives local Chrome headless, opens every post, steps carousels with a DOM click
+> (the login overlay eats real clicks), and saves the bytes from node. Proven on @han_breathes:
+> 44 originals from 10 posts.
+>
+> ```bash
+> node scripts/ig-originals.mjs <handle> <outDir> [--max 12] [--min 900]
+> ```
+>
+> Logged out you only see the latest ~10 to 12 posts. Most wellness posts have caption text
+> burned in, so plan crops around it. In web-kit, `scripts/new-preview.mjs` runs this for you.
+
 Pull a client's Instagram photos into their app as **local, self-hosted files with captions
 preserved**. No login, no API key, no paid actor for the base case. Proven on the Ritual
 Archive build (2026-07-13): 12 posts fetched, downloaded, and wired into a Next.js gallery

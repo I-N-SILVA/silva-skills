@@ -5,7 +5,7 @@ description: >-
   from their own profile, and a public Vercel link. Use when the user says "build the preview for",
   "they said yes to the preview", "make a preview from their Instagram", "redo the preview", "make the
   hero better", "review the page", "the section is not good", or names a wellness practitioner lead
-  from the Instagram lane. Runs web-studio/preview-kit: 5+ researched references, a written mobile-first plan, pick a design and section
+  from the Instagram lane. Runs ~/Projects/active/web-kit (clients/<slug>/ + niches/preview-kit): 5+ researched references, a written mobile-first plan, pick a design and section
   layouts, write one JSON, build, deploy to silva-preview-<slug>.vercel.app, run review.mjs, show Ian
   before any DM. NOT for local trades sites from the web-studio niches (that is silva-site), and NOT
   for sending outreach.
@@ -13,14 +13,14 @@ description: >-
 
 # Instagram yes → premium preview
 
-The full runbook is `~/web-studio/preview-kit/PLAYBOOK.md`. Read it first, especially 0a (taste bar)
+Start with `node scripts/new-preview.mjs <slug> --name "<Name>" --ig <handle>` in web-kit: it scaffolds `clients/<slug>/`, pulls full-size photos and a contact sheet. Flow: `web-kit/CLAUDE.md`. The full runbook is `web-kit/niches/preview-kit/PLAYBOOK.md`. Read it first, especially 0a (taste bar)
 and 5c (visual checklist). The short version:
 
 1. Open five specific inspirations, including Ian's supplied example and Awwwards work. In a dated
-   brief under `preview-kit/plans/`, record each URL, one observed detail and how it fits the client.
+   brief in `clients/<slug>/PLAN.md`, record each URL, one observed detail and how it fits the client.
 2. Read the profile in the logged-in Chrome: bio line, highlights, venues, numbers, their own phrases,
    logo (check collab-post collaborator lists before using a mark).
-3. Scroll the WHOLE grid and capture enough photos for every slot: `computer zoom` + `save_to_disk`
+3. Get FULL-SIZE photos from each post page, not the grid (grid is 480px, post pages serve 1080 to 4032px; see silva-gram). Grid `computer zoom` + `save_to_disk` is the last resort only
    (IG endpoints and image URLs are blocked here). Never children. Count slots: each photo once.
 4. Finish the written plan before building. Specify the first three mobile screens, desktop hero,
    real photo crops, type, palette, purposeful motion and reduced-motion fallback, section order,
