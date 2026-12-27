@@ -24,6 +24,8 @@ create table if not exists post(id integer primary key, lane text, name text, ki
  views int, likes int, comments int, shares int, saves int, checked text, unique(lane,name,kind));
 create table if not exists used(post int, id text, primary key(post,id));
 ''')
+for c in ('posted_at', 'song'):  # added 27 Dec 2026: `roll next` needs the hour, not only the day
+    if c not in [r[1] for r in DB.execute('pragma table_info(post)')]: DB.execute(f'alter table post add column {c} text')
 def q(s, *a): return DB.execute(s, a).fetchall()
 def die(m): sys.exit('STOPPED: ' + m)
 
@@ -148,7 +150,7 @@ def sheet(rows, out, shape=None, cols=8):
         x, y = i % cols * (w + 5), i // cols * (h + 34)
         try:
             m = img(r); m = crop(m, r, SHAPE[shape]) if shape else m; m.thumbnail((w, h)); S.paste(m, (x, y))
-        except Exception as e: print('could not draw', r['id'], e)
+        except (Exception, SystemExit) as e: print('could not draw', r['id'], e)  # die() on an unplugged drive: blank tile, not a crash
         D.text((x + 4, y + h + 3), f"{r['id']}" + (f" {r['seconds']:.0f}s" if r['seconds'] else ' live' if r['live'] else '') + f"  {(r['taken'] or '')[5:10]}", fill='white', font_size=19)
     S.save(out, quality=86); print(out)
 def find(a):
@@ -164,7 +166,14 @@ def find(a):
     if a.sound: w.append('sound=1')
     if not a.used: w.append('coalesce(dup_of,asset.id) not in (select coalesce(dup_of,asset.id) from used join asset on asset.id=used.id)')
     by = a.shape or 'reel'
-    R = q(f"select asset.* from asset left join review on review.id=asset.id where {' and '.join(w)} order by {'taken' if a.by_date else by + ' desc'}", *v); n = len(R); seen = collections.Counter(); P = []
+    def usable(r):  # can it be rendered right now, drive or no drive
+        if os.path.exists(f"{SRC[r['source']]}/{r['file']}"): return True
+        if r['kind'] == 'video': return os.path.exists(f"{WORK}/sdr/{r['id']}.mov")
+        if a.kind == 'live': return os.path.exists(f"{WORK}/sdr/{r['id']}L.mov")
+        return os.path.exists(f"{LIB}/clean/{r['id']}.jpg") or bool(glob.glob(f"{WORK}/ph/{r['id']}.*jpg"))
+    R = q(f"select asset.* from asset left join review on review.id=asset.id where {' and '.join(w)} order by {'taken' if a.by_date else by + ' desc'}", *v)
+    if a.offline: R = [r for r in R if usable(r)]
+    n = len(R); seen = collections.Counter(); P = []
     for r in R:  # spread: no more than --per-hour from the same hour
         k = (r['taken'] or r['id'])[:13]
         if seen[k] < a.per_hour: seen[k] += 1; P.append(r)
@@ -342,7 +351,35 @@ def posted(a):
         for f in glob.glob(f"{L}/{r['kind']}/{glob.escape(re.sub(r'.mp4$', '', live[n]))}*"):
             shutil.move(f, L + '/_posted/')
     DB.execute('update post set posted=coalesce(?,posted,?), url=coalesce(?,url) where id=?', (a.date, TODAY, a.url, r['id']))
+    if not a.date: DB.execute('update post set posted_at=coalesce(posted_at,?) where id=?', (datetime.datetime.now().astimezone().isoformat(timespec='seconds'), r['id']))
+    if a.song: DB.execute('update post set song=? where id=?', (a.song, r['id']))
     DB.commit(); print('posted:', a.lane, *n)
+def windows():
+    """Posting windows from the specs: {name: (first day, last day)} for posts that only make sense around a date."""
+    W = {}
+    for f in sorted(glob.glob(os.path.dirname(os.path.realpath(X(os.environ.get('ROLL_CONFIG', '~/.camera-roll.json')))) + '/specs/*.json')):
+        for p in json.load(open(f)):
+            if isinstance(p, dict) and p.get('window'): W[(p.get('lane'), p['name'])] = tuple(p['window'])
+    return W
+def rank(R, multiple, W, lane, today):
+    """Order what to post: dated posts inside their window first, then formats that beat the median, then the newest. Outside the window = held back."""
+    ok = [r for r in R if (w := W.get((lane, r['name']))) is None or w[0] <= today <= w[1]]
+    return sorted(ok, key=lambda r: ((lane, r['name']) not in W, -multiple.get(r['format'], 1), -r['id']))
+def next_(a):
+    """One answer before posting: GO or WAIT, and exactly which file, caption and song idea."""
+    import statistics as st
+    sync(); live, _ = lane_files(a.lane); now = datetime.datetime.now().astimezone()
+    N = q('select format,views from post where lane=? and views is not null', a.lane); med = st.median(r['views'] for r in N) or 1 if len(N) >= 3 else None; F = collections.defaultdict(list)
+    for r in N: F[r['format']].append(r['views'])
+    mult = {f: st.median(v) / med for f, v in F.items()} if med else {}
+    R = [r for r in q("select * from post where lane=? and kind='reels' and posted is null", a.lane) if (r['name'], 'reels') in live and 'PEDIR-OK' not in live[(r['name'], 'reels')]]
+    L = f"{READY}/{LANES[a.lane]['folder']}/reels/"; P = rank(R, mult, windows(), a.lane, TODAY)[:a.n]
+    last = q('select name,posted_at from post where lane=? and posted_at is not null order by posted_at desc limit 1', a.lane); today = q('select count(*) n from post where lane=? and posted=?', a.lane, TODAY)[0]['n']
+    gap = (now - datetime.datetime.fromisoformat(last[0]['posted_at'])).total_seconds() / 60 if last else 9999
+    locked = b'"CGSSessionScreenIsLocked"=Yes' in subprocess.run(['ioreg', '-n', 'Root', '-d1'], capture_output=True).stdout
+    why = [m for m in ('the Mac is locked: Edits cannot be driven, ask the owner to unlock it' if locked else '', f'{a.gap - gap:.0f} min left of the {a.gap} min gap after {last[0]["name"]}' if gap < a.gap else '', f'{today} already posted today, the cap is {a.cap}' if today >= a.cap else '') if m]
+    print(('WAIT: ' + '; '.join(why)) if why else 'GO'); print(f'posted today: {today} of {a.cap}')
+    for r in P: print(f"\n{live[(r['name'], 'reels')]}   [{r['format']}, {mult.get(r['format'], 0):.1f}x median]" .replace('0.0x median', 'no numbers yet') + f"\n  file:    {L}{live[(r['name'], 'reels')]}\n  caption: {r['caption']}")
 def result(a):
     DB.execute('update post set views=coalesce(?,views),likes=coalesce(?,likes),comments=coalesce(?,comments),shares=coalesce(?,shares),saves=coalesce(?,saves),checked=? where id=?', (a.views, a.likes, a.comments, a.shares, a.saves, TODAY, post(a.lane, a.name)['id']))
     DB.commit(); print('saved')
@@ -477,7 +514,7 @@ A = argparse.ArgumentParser(prog='roll', description=__doc__); s = A.add_subpars
 def cmd(n, f, h): p = s.add_parser(n, help=h); p.set_defaults(f=f); return p
 p = cmd('status', status, 'what is ready per account, what to do next'); p.add_argument('--json', action='store_true')
 p = cmd('find', find, 'best shots that fit, as a contact sheet'); p.add_argument('tags', nargs='*'); p.add_argument('--shape', choices=SHAPE); p.add_argument('--place'); p.add_argument('--since'); p.add_argument('--until'); p.add_argument('--kind', choices=['photo', 'video', 'live'])
-for o in ('solo', 'no-people', 'sound', 'used', 'by-date'): p.add_argument('--' + o, action='store_true')
+for o in ('solo', 'no-people', 'sound', 'used', 'by-date', 'offline'): p.add_argument('--' + o, action='store_true')
 p.add_argument('-n', type=int, default=40); p.add_argument('--skip', type=int, default=0); p.add_argument('--per-hour', type=int, default=2)
 p = cmd('review', review, 'mark shots yes or no after looking at them'); p.add_argument('ok', choices=['yes', 'no']); p.add_argument('ids', nargs='+'); p.add_argument('--note', default='')
 p = cmd('strip', strip, 'nine frames of each clip with times'); p.add_argument('ids', nargs='+')
@@ -485,7 +522,8 @@ p = cmd('clean', clean, 'erase small background people from photos (IOPaint)'); 
 p = cmd('make', make, 'render a spec and check it'); p.add_argument('spec')
 p = cmd('ship', ship, 'move rendered posts into the account folder'); p.add_argument('spec'); p.add_argument('--only', nargs='*')
 p = cmd('adopt', adopt, 'bring a finished video (a Short) into a ready folder'); p.add_argument('lane', choices=LANES); p.add_argument('video'); p.add_argument('name'); p.add_argument('--format', default='story'); p.add_argument('--caption'); p.add_argument('--meta'); p.add_argument('--looked', action='store_true')
-p = cmd('posted', posted, 'log a post (or drag the file into _posted)'); p.add_argument('lane', choices=LANES); p.add_argument('name'); p.add_argument('--url'); p.add_argument('--date')
+p = cmd('posted', posted, 'log a post (or drag the file into _posted)'); p.add_argument('lane', choices=LANES); p.add_argument('name'); p.add_argument('--url'); p.add_argument('--date'); p.add_argument('--song')
+p = cmd('next', next_, 'GO or WAIT, and which reel to post now'); p.add_argument('lane', nargs='?', choices=LANES, default=next(iter(LANES))); p.add_argument('-n', type=int, default=3); p.add_argument('--gap', type=int, default=20); p.add_argument('--cap', type=int, default=5)
 p = cmd('result', result, 'save the numbers of a post'); p.add_argument('lane', choices=LANES); p.add_argument('name')
 for o in ('views', 'likes', 'comments', 'shares', 'saves'): p.add_argument('--' + o, type=int)
 cmd('learn', learn, 'which formats beat your own median')

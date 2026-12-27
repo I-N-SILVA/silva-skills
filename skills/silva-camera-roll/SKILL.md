@@ -37,7 +37,10 @@ text, then folds near-duplicates and shows the sheet **already cropped**, so you
    Trial reel on, Share once, wait for "Shared successfully" (about a minute). Then `roll posted`.
 8. `open` the ready folder. Tell the user what's new and the one to post first. Never post on your own: posting only happens through `/reel post` (standing trial-only approval from the owner).
 
-"I posted the cat one": `roll posted <lane> <name>`. Dragging the file into `_posted` does the same thing.
+**What to post now: `roll next`.** GO or WAIT (screen locked, gap since the last post, daily cap) plus the file and caption, best formats first.
+A spec with `"window": ["2026-12-27", "2026-12-31"]` is posted first inside those days and held back outside them. The posting steps live in `reel-command.md`.
+
+"I posted the cat one": `roll posted <lane> <name> [--song "..."]`. Dragging the file into `_posted` does the same thing.
 
 ## Spec
 
