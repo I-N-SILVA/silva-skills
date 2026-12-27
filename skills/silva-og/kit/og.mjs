@@ -13,6 +13,8 @@
 //
 // Sizes: --size og (1200x630, link previews and LinkedIn Featured) | square (1200x1200)
 //        | portrait (1080x1350) | custom WxH
+import { pathToFileURL } from "node:url";
+import { realpathSync } from "node:fs";
 import { execFile, execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -239,7 +241,7 @@ export function toDrive(file, folder, name) {
 }
 
 // ─── cli ─────────────────────────────────────────────────────────────────────
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > -1 ? process.argv[i + 1] : d; };
   const has = (k) => process.argv.includes(`--${k}`);
 

@@ -3,7 +3,7 @@
 //   node render.mjs decks/heart.json        -> out/heart.pdf + out/heart/NN.png
 // Image paths resolve relative to the deck file. Needs Playwright (resolved from ~/mission-control) + system Chrome.
 import { createRequire } from "node:module";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync, realpathSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { homedir } from "node:os";
 import { pathToFileURL, fileURLToPath } from "node:url";
@@ -142,7 +142,7 @@ await b.close();
 return { slides: secs.length, pngDir: join(OUT, id), pdf: pdf ? join(OUT, `${id}.pdf`) : null };
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const deckFile = resolve(process.argv[2]);
   const id = basename(deckFile, ".json");
   const r = await renderDeck(JSON.parse(readFileSync(deckFile, "utf8")), { id, deckDir: dirname(deckFile) });

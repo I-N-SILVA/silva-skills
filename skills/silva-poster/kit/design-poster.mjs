@@ -15,6 +15,8 @@
 // browser. Chrome headless is enough: we build a tiny host document, point <base> at the skill
 // directory so every relative asset path resolves, call PP.bootPoster at native size, and
 // screenshot the viewport.
+import { pathToFileURL } from "node:url";
+import { realpathSync } from "node:fs";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -240,7 +242,7 @@ export function pickTemplate(intent, { hasPhoto = false, format = "1:1" } = {}) 
 
 // ─── CLI ────────────────────────────────────────────────────────────────────
 // node scripts/lib/plyaz-poster.mjs --template pull-quote --format 1:1 --post post.json --out out.png
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const arg = (k, d) => {
     const i = process.argv.indexOf(`--${k}`);
     return i > -1 ? process.argv[i + 1] : d;

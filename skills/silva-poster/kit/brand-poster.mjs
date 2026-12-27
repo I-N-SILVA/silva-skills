@@ -8,9 +8,10 @@
 // PLYAZ is the first adapter. It has an actual design system (the `plyaz-design` skill) with six
 // poster templates, its own type scale and a locked palette, so its images should be RENDERED from
 // that system rather than described to an image model. Deterministic, on-brand, zero credits.
+import { realpathSync } from "node:fs";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { renderPoster, pickTemplate, skillInstalled, headlineForNewsprint, TEMPLATES } from "./plyaz-poster.mjs";
 import { brandDir, brandWebPath, recordAsset } from "../brand-assets.mjs";
 import { runWithFallback } from "../routines/_providers.mjs";
@@ -153,7 +154,7 @@ export async function posterForDraft({ brandId, platform, text, format }) {
 
 // ─── CLI ────────────────────────────────────────────────────────────────────
 // node scripts/lib/brand-poster.mjs --brand plyaz --platform linkedin --text "..."
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const arg = (k, d) => {
     const i = process.argv.indexOf(`--${k}`);
     return i > -1 ? process.argv[i + 1] : d;
