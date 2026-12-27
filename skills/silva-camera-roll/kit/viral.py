@@ -3,7 +3,8 @@ Photo moves: "photo.jpg~in" (default), ~out, ~left, ~right, ~up, ~hold, ~punch (
 Text "anim": "pop" (springs in), "type" (typed out), default is none, which is what most winners use.
 work dir holds sdr/<clip>.mov and ph/<photo>.jpg. Shot = "clip@start", or "photo.jpg" (slow push-in).
 Timing copied from measured winners: 0.5s cuts (2M views) or 0.8s cuts (1.3M), about 11s, no fades so it loops."""
-import json,os,subprocess,sys
+import json,os,shutil,subprocess,sys,tempfile,time
+from concurrent.futures import ThreadPoolExecutor
 CH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 J,W,O=sys.argv[1:4]; W=os.path.abspath(W); os.makedirs(O,exist_ok=True); tmp=W+'/tmp'; os.makedirs(tmp,exist_ok=True)
 def move(m,fr):
@@ -16,8 +17,20 @@ STY={'plain':'font:600 {s}px/1.22 SF;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.
 'stroke':'font:700 {s}px/1.2 SF;color:#fff;-webkit-text-stroke:10px #000;paint-order:stroke fill;stroke-linejoin:round'}
 def text(t,style,size,top,out,scale=1):
     h=f'''<meta charset=utf8><style>@font-face{{font-family:SF;src:url(file:///System/Library/Fonts/SFNS.ttf);font-weight:100 900}}*{{margin:0}}body{{width:1080px;height:1920px;position:relative}}div{{position:absolute;left:90px;right:90px;top:{top}px;text-align:center;white-space:pre-line;text-wrap:balance;transform:scale({scale});{STY[style].replace("{s}",str(size))}}}</style><div>{t}</div>'''
-    p=tmp+'/t.html'; open(p,'w').write(h)
-    subprocess.run([CH,'--headless=new','--allow-file-access-from-files','--virtual-time-budget=3000','--hide-scrollbars','--default-background-color=00000000','--force-device-scale-factor=1','--window-size=1080,1920','--screenshot='+out,'file://'+p],capture_output=True,timeout=60,check=True)
+    p=out+'.html'; open(p,'w').write(h)
+    for _ in range(2):  # Chrome can save the picture and then hang while closing, so take the picture and close it ourselves
+        if os.path.exists(out): os.remove(out)
+        prof=tempfile.mkdtemp(prefix='roll-chrome-')
+        c=subprocess.Popen([CH,'--headless=new','--user-data-dir='+prof,'--no-first-run','--allow-file-access-from-files','--virtual-time-budget=3000','--hide-scrollbars','--default-background-color=00000000','--force-device-scale-factor=1','--window-size=1080,1920','--screenshot='+out,'file://'+p],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        try:
+            end=time.time()+60
+            while time.time()<end:
+                if os.path.exists(out) and open(out,'rb').read()[-8:-4]==b'IEND': return  # a finished PNG always ends in IEND
+                if c.poll() is not None and not os.path.exists(out): break
+                time.sleep(.1)
+        finally:
+            c.kill(); c.wait(); shutil.rmtree(prof,ignore_errors=True)
+    sys.exit(f'Chrome could not draw the text for {out}')
 for r in json.load(open(J)):
     a=['ffmpeg','-y','-v','error']; f=[]; n=0; m=len(r['shots']); lab=''
     for i,s in enumerate(r['shots']):
@@ -40,8 +53,10 @@ for r in json.load(open(J)):
             T+=[dict(t,t=w[:c]+(f'<span style="opacity:0">{w[c:]}</span>' if c<n_ else ''),**{'from':round(b+i*g_*st_,3),'to':round(b+(i+1)*g_*st_,3) if c<n_ else e}) for i,c in enumerate(cuts)]
         elif t.get('anim')=='pop': T+=[dict(t,scale=x,**{'from':round(b+i/30,3),'to':round(b+(i+1)/30,3)}) for i,x in enumerate((.6,.85,1.06,1.03))]+[dict(t,**{'from':round(b+4/30,3)})]
         else: T.append(t)
+    pic=lambda k:f"{tmp}/{r['name']}-{k}.png"
+    with ThreadPoolExecutor(4) as ex: list(ex.map(lambda k:text(T[k]['t'],T[k].get('style','plain'),T[k].get('size',54),T[k].get('top',780),pic(k),T[k].get('scale',1)),range(len(T))))
     for k,t in enumerate(T):
-        o=f"{tmp}/{r['name']}-{k}.png"; text(t['t'],t.get('style','plain'),t.get('size',54),t.get('top',780),o,t.get('scale',1)); a+=['-i',o]
+        a+=['-i',pic(k)]
         f.append(f"[{cur}][{m+k}:v]overlay=0:0:enable='between(t,{t.get('from',0)},{t.get('to',D)}-0.001)'[o{k}]"); cur=f'o{k}'
     ai=m+len(T); a+=['-ss','0.5','-t',str(D),'-i',f"{W}/sdr/{r['sound']}.mov"] if r.get('sound') else ['-f','lavfi','-t',str(D),'-i','anullsrc=r=48000:cl=stereo']
     f.append(f'[{ai}:a]aresample=48000,apad,atrim=duration={D}[aa]')

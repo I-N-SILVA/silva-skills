@@ -126,6 +126,7 @@ def cache(a):
     todo = [r for r in R if r['source'] in on and r['id'] not in have][:a.n]
     print(f'{len(have)} clips already cached, caching {len(todo)} more from {", ".join(sorted(on))}')
     for k, r in enumerate(todo, 1):
+        if shutil.disk_usage(WORK).free < 8e9: print('  stopped: under 8 GB free on this Mac'); break
         try: get(r['id']); print(f'  {k}/{len(todo)} {r["id"]}')
         except (SystemExit, subprocess.CalledProcessError) as e: print(f'  skip {r["id"]}: {e}')
     print(f'done. {len(glob.glob(WORK + "/sdr/*.mov"))} clips usable offline')
@@ -185,14 +186,17 @@ def review(a):
 
 def strip(a):
     """Nine frames of each clip with their times, to pick where a shot should start and to see who walks in."""
-    from PIL import Image, ImageDraw; w, h = 212, 380; S = Image.new('RGB', (9 * (w + 3), len(a.ids) * (h + 5)), '#111'); D = ImageDraw.Draw(S)
+    from PIL import Image, ImageDraw; from concurrent.futures import ThreadPoolExecutor; w, h = 212, 380; S = Image.new('RGB', (9 * (w + 3), len(a.ids) * (h + 5)), '#111'); D = ImageDraw.Draw(S)
     for y, i in enumerate(a.ids):
         r = one(i)
         if not r['seconds']: print(i, 'is not a video, skipped'); continue
-        for x in range(9):
-            t = r['seconds'] * (x + .3) / 9; f = WORK + '/out/.s.jpg'
+        def grab(x):
+            t = r['seconds'] * (x + .3) / 9; f = f"{WORK}/out/.s-{r['id']}-{x}.jpg"
             subprocess.run(['ffmpeg', '-y', '-v', 'error', '-hwaccel', 'videotoolbox', '-ss', f'{t:.2f}', '-i', path(r), '-frames:v', '1', '-vf', f'scale={w * 2}:-2', f], check=True)
-            m = Image.open(f); m.thumbnail((w, h)); S.paste(m, (x * (w + 3), y * (h + 5))); D.text((x * (w + 3) + 5, y * (h + 5) + 4), f"{r['id']} {t:.1f}", fill='yellow', font_size=18, stroke_width=2, stroke_fill='black')
+            m = Image.open(f); m.thumbnail((w, h)); os.remove(f); return x, t, m
+        with ThreadPoolExecutor(4) as ex:  # four frames at a time: the drive is the slow part
+            for x, t, m in ex.map(grab, range(9)):
+                S.paste(m, (x * (w + 3), y * (h + 5))); D.text((x * (w + 3) + 5, y * (h + 5) + 4), f"{r['id']} {t:.1f}", fill='yellow', font_size=18, stroke_width=2, stroke_fill='black')
     S.save(LIB + '/strip.jpg', quality=86); print(LIB + '/strip.jpg')
 
 # ---------- make ----------
