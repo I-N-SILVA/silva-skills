@@ -1,0 +1,14 @@
+{
+  "name": "silva-sitecheck",
+  "category": "growth",
+  "blurb": "Zero-dep site check: search basics, share previews, broken links, AI search access. Plain fixes, no fake score.",
+  "adaptedFrom": "PhialsBasement/LibreCrawl + zubair-trabzada/geo-seo-claude",
+  "pairsWith": [
+    "silva-maps-local",
+    "silva-ship"
+  ],
+  "lastVerified": null,
+  "verifiedBy": null,
+  "fileCount": 0,
+  "files": []
+}

@@ -1,0 +1,15 @@
+{
+  "name": "silva-first-customers",
+  "category": "sales",
+  "blurb": "Finds and ranks first customers from public signals with evidence, drafts openers, never sends.",
+  "adaptedFrom": "Kappaemme-git/codex-first-customer-finder-skill",
+  "pairsWith": [
+    "silva-radar",
+    "silva-maps-local",
+    "silva-sitecheck"
+  ],
+  "lastVerified": null,
+  "verifiedBy": null,
+  "fileCount": 0,
+  "files": []
+}
