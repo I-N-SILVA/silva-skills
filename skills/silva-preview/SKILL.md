@@ -13,7 +13,7 @@ description: >-
 
 # Instagram yes → premium preview
 
-Start with `node scripts/new-preview.mjs <slug> --name "<Name>" --ig <handle>` in web-kit: it scaffolds `clients/<slug>/`, pulls full-size photos and a contact sheet. Flow: `web-kit/CLAUDE.md`. The full runbook is `web-kit/niches/preview-kit/PLAYBOOK.md`. Read it first, especially 0a (taste bar)
+Start with `node scripts/new-preview.mjs <slug> --name "<Name>" --ig <handle>` in web-kit: it scaffolds `clients/<slug>/`, pulls full-size photos and a contact sheet, and draws 3 random curated type + palette + move directions (`scripts/pick-direction.mjs`, never repeating another client). Write our own page from 5+ references (Mobbin, Awwwards, Pinterest); the dark forest look is the niche cliche, avoid it by default. Flow: `web-kit/CLAUDE.md`. The full runbook is `web-kit/niches/preview-kit/PLAYBOOK.md`. Read it first, especially 0a (taste bar)
 and 5c (visual checklist). The short version:
 
 1. Open five specific inspirations, including Ian's supplied example and Awwwards work. In a dated
