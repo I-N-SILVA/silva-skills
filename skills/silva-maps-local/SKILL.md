@@ -1,6 +1,6 @@
 ---
 name: silva-maps-local
-description: Scrape Google Maps businesses for free on this machine, with phone, website, rating and optional emails, in the same fields the agency lead pipeline already reads. Use when the user says "scrape Google Maps", "find businesses in this town", "get me leads in X", "who has no website in X", "free Maps scraper", "the Apify budget is gone", or wants one town and niche checked quickly. Runs a pinned open source scraper in a throwaway container with telemetry off. NOT for the big England sweep, which stays on Apify through ai-agency sweep.mjs. NOT for finding people who asked for help in public, which is silva-first-customers.
+description: Scrape Google Maps businesses for free on this machine, with phone, website, rating and optional emails, in the same fields the agency lead pipeline already reads. Use when the user says "scrape Google Maps", "find businesses in this town", "get me leads in X", "who has no website in X", "free Maps scraper", "the Apify budget is gone", or wants one town and niche checked quickly. Runs a pinned open source scraper in a throwaway container with telemetry off. For many towns use ai-agency sweep.mjs --engine local, which calls this and drops anything over 10 km away. NOT for finding people who asked for help in public, which is silva-first-customers.
 ---
 
 # silva-maps-local
@@ -29,6 +29,7 @@ It prints the count, how many have no website, how many have an email, and the t
 - A Google search link in the website field counts as no website. Raw, that hides a High lead.
 - Placeholder emails (`example@gmail.com`, image file names) are dropped.
 - Permanently closed places and repeats across niches are dropped.
+- Not fixed here: Google fills a small town's list with places 20 km away. Filter by distance before calling a lead local.
 - Zero results is an error, not an empty town. Never mark a town done on zero.
 
 ## Measured, 27 Dec 2026
