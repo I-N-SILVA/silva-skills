@@ -2,7 +2,7 @@
 // Turns researched signals into a ranked shortlist. No network, sends nothing.
 //   node rank.mjs prospects.json [--days 90] [--seen seen.json] [--out folder]
 // Scoring weights and evidence caps adapted from Kappaemme-git/codex-first-customer-finder-skill (MIT).
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync, realpathSync } from "node:fs";
 import { join } from "node:path"; import { pathToFileURL } from "node:url";
 
 const WEIGHT = { pain: 25, fit: 25, timing: 20, reach: 15, evidence: 15 };
@@ -47,7 +47,7 @@ export const csv = (k) => ["Rank,Score,Name,Town,Signal,Signal Date,Signal URL,C
 export const md = ({ kept, out }) => [`# First customers: ${kept.length} worth a message`, "", "Potential customers based on public signals. None has said they want to buy. Nothing was sent.", "",
   ...kept.flatMap((p, i) => [`## ${i + 1}. ${p.name} (${p.score})`, `- Why now: ${p.signal} ([source](${p.signalUrl}), ${p.signalDate || "no date"})`, `- Reach them: ${isUrl(p.contactUrl) ? p.contactUrl : "no public route found"}`, ...(p.opener ? [`- Opener: ${p.opener}`] : []), ...([p.caution, ...p.notes].filter(Boolean).length ? [`- Careful: ${[p.caution, ...p.notes].filter(Boolean).join("; ")}`] : []), ""]),
   ...(out.length ? ["## Left out", ...out.map((o) => `- ${o.name}: ${o.why}`)] : [])].join("\n") + "\n";
-if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const arg = (n) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : undefined; }, f = process.argv[2];
   if (!f || f.startsWith("--")) { console.error("usage: rank.mjs prospects.json [--days 90] [--seen seen.json] [--out folder]"); process.exit(1); }
   const read = (p) => JSON.parse(readFileSync(p, "utf8")), sf = arg("seen"), r = rank(read(f), { days: Number(arg("days") || 0), seen: sf && existsSync(sf) ? read(sf) : [] });

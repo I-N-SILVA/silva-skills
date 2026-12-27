@@ -17,7 +17,7 @@ node kit/sitecheck.mjs https://example.com --pages 15
 node kit/sitecheck.mjs https://example.com --json > check.json
 ```
 
-It reads up to 15 pages and tests up to 40 links, one at a time, obeying robots.txt. Usually under a minute.
+It reads up to 15 pages and tests up to 40 links, one at a time, obeying robots.txt. It stops itself at 55 seconds and says so if a slow site was only partly read.
 
 ## What it looks at
 

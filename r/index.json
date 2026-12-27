@@ -472,7 +472,7 @@
       "category": "sales",
       "blurb": "Finds and ranks first customers from public signals with evidence, drafts openers, never sends.",
       "lastVerified": null,
-      "fileCount": 0,
+      "fileCount": 5,
       "url": "r/silva-first-customers.json"
     },
     {
@@ -480,7 +480,7 @@
       "category": "sales",
       "blurb": "Free Google Maps leads for one town, in a pinned container, in the agency pipeline's own fields.",
       "lastVerified": null,
-      "fileCount": 0,
+      "fileCount": 4,
       "url": "r/silva-maps-local.json"
     },
     {
@@ -488,7 +488,7 @@
       "category": "growth",
       "blurb": "Zero-dep site check: search basics, share previews, broken links, AI search access. Plain fixes, no fake score.",
       "lastVerified": null,
-      "fileCount": 0,
+      "fileCount": 4,
       "url": "r/silva-sitecheck.json"
     }
   ],

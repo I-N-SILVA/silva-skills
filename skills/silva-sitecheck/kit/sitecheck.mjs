@@ -2,6 +2,7 @@
 // Checks a site for the things that cost it customers: search basics, share previews, broken links, AI search access.
 // Zero dependencies, read only, obeys robots.txt, one request at a time.
 //   node sitecheck.mjs https://example.com [--pages 15] [--json]
+import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const UA = "Mozilla/5.0 (compatible; SilvaSiteCheck/1.0)";
@@ -55,7 +56,8 @@ async function get(url, method = "GET") {
 }
 const BLOCKED = new Set([0, 401, 403, 405, 429, 503, 999]); // may only be refusing a script: report as unknown, never as broken
 
-export async function check(start, { pages = 15, links = 40, delay = 150 } = {}) {
+export async function check(start, { pages = 15, links = 40, delay = 150, seconds = 55 } = {}) {
+  const end = Date.now() + seconds * 1000, late = () => Date.now() > end; // slow sites get a partial answer, not a hang
   const issues = [], add = (level, what, where, fix) => issues.push({ level, what, where, fix }), nap = () => new Promise((r) => setTimeout(r, delay));
   const first = await get(start);
   if (first.status !== 200) return { url: first.url, reached: false, status: first.status, error: first.error, issues: [], pages: [] };
@@ -67,7 +69,7 @@ export async function check(start, { pages = 15, links = 40, delay = 150 } = {})
   if (!/^\s*sitemap\s*:/im.test(rb.body) && (await get(origin + "/sitemap.xml", "HEAD")).status !== 200) add("low", "No sitemap found", "/sitemap.xml", "Publish one and name it in robots.txt");
   if (home.startsWith("http:")) add("high", "Site is not on https", home, "Turn on a certificate and redirect");
   const out = [], seen = new Set([home]), queue = [home], from = new Map(); let skipped = 0;
-  while (queue.length && out.length < pages) {
+  while (queue.length && out.length < pages && !late()) {
     const u = queue.shift(); if (!allowed(groups, "SilvaSiteCheck", path(u))) { skipped++; continue; }
     const r = u === home ? first : (await nap(), await get(u)); if (r.status !== 200 || !/html/.test(r.type)) continue;
     const p = readPage(r.body, r.url); out.push(p); const w = path(r.url), noindex = /noindex|none/i.test(p.robots + r.xrobots);
@@ -87,6 +89,7 @@ export async function check(start, { pages = 15, links = 40, delay = 150 } = {})
   if (out.length && !out.some((p) => p.types.some((t) => /Organization|Business|Store|Restaurant|Person|Salon|Service|Dentist|Cafe|Barber/i.test(t)))) add("medium", "Nothing tells Google or AI who the business is (no Organization or LocalBusiness data)", "/", "Add LocalBusiness JSON-LD with name, address, phone, hours");
   let checked = 0; const unknown = [];
   for (const [l, w] of [...from].slice(0, links)) {
+    if (late()) break;
     if (new URL(l).origin === origin && !allowed(groups, "SilvaSiteCheck", path(l))) { skipped++; continue; }
     await nap(); checked++; let r = await get(l, "HEAD"); if (r.status !== 200) r = await get(l);
     if (r.error === "ENOTFOUND" || r.error === "REDIRECT_LOOP" || r.status === 404 || r.status === 410 || (r.status >= 500 && !BLOCKED.has(r.status))) add("high", `Broken link (${r.error || r.status}): ${l}`, w, "Fix or remove it");
@@ -94,18 +97,18 @@ export async function check(start, { pages = 15, links = 40, delay = 150 } = {})
     if (r.hops.length > 1) add("low", `Link goes through ${r.hops.length} redirects: ${l}`, w, `Link straight to ${r.url}`);
   }
   const rank = { high: 0, medium: 1, low: 2 }; issues.sort((a, b) => rank[a.level] - rank[b.level]);
-  return { url: home, reached: true, pages: out, issues, linksChecked: checked, linksFound: from.size, linksUnknown: unknown, skippedByRobots: skipped, trainingBotsBlocked: blocked("training"), llmsTxt: (await get(origin + "/llms.txt", "HEAD")).status === 200 };
+  return { url: home, reached: true, ranOutOfTime: late(), pages: out, issues, linksChecked: checked, linksFound: from.size, linksUnknown: unknown, skippedByRobots: skipped, trainingBotsBlocked: blocked("training"), llmsTxt: (await get(origin + "/llms.txt", "HEAD")).status === 200 };
 }
 export function report(r) {
   if (!r.reached) return `COULD NOT CHECK ${r.url}: ${r.error || "HTTP " + r.status}. This says nothing about the site's quality.`;
   const by = new Map(); for (const i of r.issues) { const k = `${i.level}|${i.what}`; by.set(k, { ...i, n: (by.get(k)?.n || 0) + 1 }); }
   const n = (l) => r.issues.filter((i) => i.level === l).length;
-  return [`${r.url}: ${n("high")} high, ${n("medium")} medium, ${n("low")} low`, `Read ${r.pages.length} pages, tested ${r.linksChecked} of ${r.linksFound} links${r.skippedByRobots ? `, skipped ${r.skippedByRobots} that robots.txt disallows` : ""}`, "",
+  return [`${r.url}: ${n("high")} high, ${n("medium")} medium, ${n("low")} low`, `Read ${r.pages.length} pages, tested ${r.linksChecked} of ${r.linksFound} links${r.skippedByRobots ? `, skipped ${r.skippedByRobots} that robots.txt disallows` : ""}${r.ranOutOfTime ? ". Slow site, stopped early, so this is partial" : ""}`, "",
     ...[...by.values()].map((i) => `[${i.level}] ${i.what}${i.n > 1 ? ` (${i.n} pages)` : ` (${i.where})`}. Fix: ${i.fix}`),
     ...(r.linksUnknown.length ? ["", `${r.linksUnknown.length} links refused the check, open them by hand: ${r.linksUnknown.slice(0, 5).join(" ")}`] : []),
     ...(r.trainingBotsBlocked.length ? ["", `AI training bots blocked: ${r.trainingBotsBlocked.join(", ")}. Owner's choice, not a fault.`] : [])].join("\n");
 }
-if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const url = process.argv[2], i = process.argv.indexOf("--pages");
   if (!url || url.startsWith("--")) { console.error("usage: sitecheck.mjs <url> [--pages 15] [--json]"); process.exit(1); }
   const r = await check(/^https?:/.test(url) ? url : "https://" + url, { pages: i > 0 ? Number(process.argv[i + 1]) : 15 });

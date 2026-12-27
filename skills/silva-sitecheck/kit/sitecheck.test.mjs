@@ -24,3 +24,8 @@ test("robots: the longest rule wins and a bot's own group replaces *", () => {
   assert.equal(allowed(g, "Googlebot", "/x"), false); assert.equal(allowed(g, "Bingbot", "/x"), true); assert.equal(allowed(g, "Bingbot", "/a/b/c"), true); assert.equal(allowed(g, "Bingbot", "/a/c"), false);
 });
 test("a site we can't reach is never reported as bad", async () => { const r = await check("http://127.0.0.1:1/"); assert.equal(r.reached, false); assert.match(report(r), /COULD NOT CHECK/); });
+test("runs when called through a symlinked folder", async () => {
+  const { spawnSync } = await import("node:child_process"), fs = await import("node:fs"), os = await import("node:os"), path = await import("node:path"), { fileURLToPath } = await import("node:url");
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "link-")), l = path.join(d, "kit"); fs.symlinkSync(path.dirname(fileURLToPath(import.meta.url)), l);
+  try { const r = spawnSync(process.execPath, [path.join(l, "sitecheck.mjs")], { encoding: "utf8" }); assert.equal(r.status, 1); assert.match(r.stderr, /usage/); } finally { fs.rmSync(d, { recursive: true }); }
+});

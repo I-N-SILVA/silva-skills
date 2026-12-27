@@ -7,3 +7,8 @@ test("no link, unopened source and old signals never make the list", () => { con
 test("already contacted stays out", () => assert.match(why("Cedar", rank([list[0]], { today: "2026-12-27", seen: [{ name: "cedar circle sound studio", town: "Leeds" }] })), /already/));
 test("same name in another town is another customer", () => assert.equal(same({ name: "Bella Hair Salon", town: "Leeds" }, { name: "Bella Hair Salon", town: "York" }), false));
 test("CSV can't smuggle a formula", () => assert.ok(csv([{ ...r.kept[0], name: "=HYPERLINK(1)" }]).includes(`"'=HYPERLINK(1)"`)));
+test("runs when called through a symlinked folder", async () => {
+  const { spawnSync } = await import("node:child_process"), fs = await import("node:fs"), os = await import("node:os"), path = await import("node:path"), { fileURLToPath } = await import("node:url");
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "link-")), l = path.join(d, "kit"); fs.symlinkSync(path.dirname(fileURLToPath(import.meta.url)), l);
+  try { const r = spawnSync(process.execPath, [path.join(l, "rank.mjs")], { encoding: "utf8" }); assert.equal(r.status, 1); assert.match(r.stderr, /usage/); } finally { fs.rmSync(d, { recursive: true }); }
+});

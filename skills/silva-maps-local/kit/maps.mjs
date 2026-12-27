@@ -5,7 +5,7 @@
 //   node maps.mjs --where "Whitstable, Kent, England" --what "barbers; cafes" [--depth 10] [--emails] [--out leads.json]
 //
 import { execFile } from "node:child_process";
-import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from "node:fs";
+import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -48,7 +48,7 @@ export async function scrapeLocal({ where, what, depth = 10, emails = true, conc
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : d; };
   const where = arg("where"), what = (arg("what", "") || "").split(";").map((s) => s.trim()).filter(Boolean);
   if (!where || !what.length) { console.error('usage: maps.mjs --where "Town, County, England" --what "barbers; cafes" [--depth 10] [--emails] [--out f.json]'); process.exit(1); }
