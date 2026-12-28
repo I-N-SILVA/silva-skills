@@ -302,7 +302,7 @@ def ship(a):
         if not stamp(p['name']) or passed().get(p['name']) != stamp(p['name']): die(f"{p['name']} has not passed the check. Run `roll make` again and look at the sheet.")
         kind = 'reels' if p.get('shots') else 'carousels'; L = f"{READY}/{LANES[p['lane']]['folder']}"; os.makedirs(f'{L}/{kind}', exist_ok=True); os.makedirs(L + '/_posted', exist_ok=True)
         if q('select 1 from post where lane=? and name=? and kind=?', p['lane'], p['name'], kind): die(f"{p['name']} is already in {p['lane']}")
-        n = max([int(m[1]) for f in os.listdir(f'{L}/{kind}') + os.listdir(L + '/_posted') if (m := re.match(r'(\d\d)-', f))] or [0]) + 1; b = f"{n:02d}-{p['name']}"; o = f"{WORK}/out/{p['name']}"
+        n = max([int(m[1]) for f in os.listdir(f'{L}/{kind}') + os.listdir(L + '/_posted') if (m := re.match(r'(\d{2,3})-', f))] or [0]) + 1; b = f"{n:02d}-{p['name']}"; o = f"{WORK}/out/{p['name']}"
         if kind == 'reels': shutil.copy(o + '.mp4', f'{L}/{kind}/{b}.mp4')
         else:
             shutil.copytree(o, f'{L}/{kind}/{b}')
@@ -328,17 +328,17 @@ def adopt(a):
     cap = a.caption or (json.load(open(X(a.meta))).get('ig', '') if a.meta else '') or die('a caption is needed: --caption or --meta')
     L = f"{READY}/{LANES[a.lane]['folder']}"; os.makedirs(L + '/reels', exist_ok=True); os.makedirs(L + '/_posted', exist_ok=True)
     if q('select 1 from post where lane=? and name=? and kind=?', a.lane, a.name, 'reels'): die(f'{a.name} is already in {a.lane}')
-    n = max([int(m[1]) for f in os.listdir(L + '/reels') + os.listdir(L + '/_posted') if (m := re.match(r'(\d\d)-', f))] or [0]) + 1; b = f'{n:02d}-{a.name}'
+    n = max([int(m[1]) for f in os.listdir(L + '/reels') + os.listdir(L + '/_posted') if (m := re.match(r'(\d{2,3})-', f))] or [0]) + 1; b = f'{n:02d}-{a.name}'
     shutil.copy(v, f'{L}/reels/{b}.mp4'); open(L + '/CAPTIONS.md', 'a').write(f"\n**reels/{b}** (from {os.path.basename(v)}, {D:.0f}s)\n{cap}\n")
     DB.execute('insert into post(lane,name,kind,format,caption,made) values(?,?,?,?,?,?)', (a.lane, a.name, 'reels', a.format, cap, TODAY)); DB.commit(); print('ready:', f'{L}/reels/{b}.mp4')
 
 # ---------- post and learn ----------
-def key(f): return re.sub(r'^\d\d-', '', re.sub(r'\.(mp4|pdf)$', '', f)), 'reels' if f.endswith('.mp4') else 'carousels'
+def key(f): return re.sub(r'^\d{2,3}-', '', re.sub(r'\.(mp4|pdf)$', '', f)), 'reels' if f.endswith('.mp4') else 'carousels'
 def lane_files(l):
     L = f"{READY}/{LANES[l]['folder']}"; g = lambda d: {key(f): f for f in (sorted(os.listdir(L + '/' + d)) if os.path.isdir(L + '/' + d) else []) if f[0] not in '._' and not f.endswith('.pdf')}
     return {**g('reels'), **g('carousels')}, g('_posted')
 def post(lane, name):
-    n = re.sub(r'^\d\d-', '', name.rstrip('/').split('/')[-1]); k, kind = key(n); R = q('select * from post where lane=? and name=?', lane, k)
+    n = re.sub(r'^\d{2,3}-', '', name.rstrip('/').split('/')[-1]); k, kind = key(n); R = q('select * from post where lane=? and name=?', lane, k)
     if len(R) > 1: R = [r for r in R if r['kind'] == (kind if name.endswith('.mp4') or 'carousels' in name else 'x')] or die(f'{k} is both a reel and a carousel: say reels/{k}.mp4 or carousels/{k}')
     return R[0] if R else die(f'no post called {k} in {lane}')
 def sync():
