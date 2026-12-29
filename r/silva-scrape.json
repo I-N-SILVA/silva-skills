@@ -1,0 +1,13 @@
+{
+  "name": "silva-scrape",
+  "category": "sales",
+  "blurb": "One front door for all scraping, free on this Mac: Maps, town sweeps, single websites, the lab, and a health check.",
+  "pairsWith": [
+    "silva-maps-local",
+    "silva-sitecheck"
+  ],
+  "lastVerified": null,
+  "verifiedBy": null,
+  "fileCount": 0,
+  "files": []
+}

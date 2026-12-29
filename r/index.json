@@ -502,6 +502,14 @@
       "url": "r/silva-first-customers.json"
     },
     {
+      "name": "silva-scrape",
+      "category": "sales",
+      "blurb": "One front door for all scraping, free on this Mac: Maps, town sweeps, single websites, the lab, and a health check.",
+      "lastVerified": null,
+      "fileCount": 0,
+      "url": "r/silva-scrape.json"
+    },
+    {
       "name": "silva-maps-local",
       "category": "sales",
       "blurb": "Free Google Maps leads for one town, in a pinned container, in the agency pipeline's own fields.",
@@ -522,7 +530,7 @@
       "category": "ship",
       "blurb": "Accessibility, Core Web Vitals, performance, SEO and best-practice audits and fixes, the way Lighthouse and the Awwwards Developer Award judge a site. Router over 6 vendored parts.",
       "lastVerified": "2026-12-29",
-      "fileCount": 0,
+      "fileCount": 17,
       "url": "r/silva-web-quality.json"
     },
     {
@@ -530,7 +538,7 @@
       "category": "ship",
       "blurb": "Conversion review of a one-page client site beat by beat, enquiry form rules, a word-count script for copy cuts, and schema.org JSON-LD.",
       "lastVerified": "2026-12-29",
-      "fileCount": 0,
+      "fileCount": 8,
       "url": "r/silva-cro.json"
     },
     {
@@ -538,7 +546,7 @@
       "category": "ship",
       "blurb": "Google Business Profile, NAP, citations, reviews and local schema for live client sites.",
       "lastVerified": "2026-12-29",
-      "fileCount": 0,
+      "fileCount": 4,
       "url": "r/silva-local-seo.json"
     },
     {
@@ -546,7 +554,7 @@
       "category": "ship",
       "blurb": "Find and fix janky, interrupted or excessive motion and layout shift on a built site.",
       "lastVerified": "2026-12-29",
-      "fileCount": 0,
+      "fileCount": 12,
       "url": "r/silva-motion-qa.json"
     }
   ],
