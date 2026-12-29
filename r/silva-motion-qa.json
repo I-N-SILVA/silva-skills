@@ -1,0 +1,14 @@
+{
+  "name": "silva-motion-qa",
+  "category": "ship",
+  "blurb": "Find and fix janky, interrupted or excessive motion and layout shift on a built site.",
+  "adaptedFrom": "emilkowalski/skills improve-animations + fix-layout-shift (MIT, 3ee2f06)",
+  "pairsWith": [
+    "silva-preview",
+    "silva-web-quality"
+  ],
+  "lastVerified": "2026-12-29",
+  "verifiedBy": "vendored and read in full; qa.mjs measures fps + CLS",
+  "fileCount": 0,
+  "files": []
+}

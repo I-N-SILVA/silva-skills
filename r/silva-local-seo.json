@@ -1,0 +1,14 @@
+{
+  "name": "silva-local-seo",
+  "category": "ship",
+  "blurb": "Google Business Profile, NAP, citations, reviews and local schema for live client sites.",
+  "adaptedFrom": "AgriciDaniel/claude-seo seo-local + seo-schema (MIT, 63e1a59)",
+  "pairsWith": [
+    "silva-cro",
+    "silva-sitecheck"
+  ],
+  "lastVerified": "2026-12-29",
+  "verifiedBy": "vendored and read in full",
+  "fileCount": 0,
+  "files": []
+}

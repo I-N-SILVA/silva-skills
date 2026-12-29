@@ -1,0 +1,14 @@
+{
+  "name": "silva-cro",
+  "category": "ship",
+  "blurb": "Conversion review of a one-page client site beat by beat, enquiry form rules, a word-count script for copy cuts, and schema.org JSON-LD.",
+  "adaptedFrom": "coreyhaines31/marketingskills cro + schema (MIT, 47035bb)",
+  "pairsWith": [
+    "silva-preview",
+    "silva-local-seo"
+  ],
+  "lastVerified": "2026-12-29",
+  "verifiedBy": "vendored and read in full",
+  "fileCount": 0,
+  "files": []
+}

@@ -1,0 +1,15 @@
+{
+  "name": "silva-web-quality",
+  "category": "ship",
+  "blurb": "Accessibility, Core Web Vitals, performance, SEO and best-practice audits and fixes, the way Lighthouse and the Awwwards Developer Award judge a site. Router over 6 vendored parts.",
+  "adaptedFrom": "addyosmani/web-quality-skills (MIT, afa8da9)",
+  "pairsWith": [
+    "silva-preview",
+    "silva-motion-qa",
+    "silva-qa"
+  ],
+  "lastVerified": "2026-12-29",
+  "verifiedBy": "vendored and read in full; Websites scripts/qa.mjs is the measuring half",
+  "fileCount": 0,
+  "files": []
+}

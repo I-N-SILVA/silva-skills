@@ -67,6 +67,16 @@
         "silva-mobbin",
         "silva-og"
       ]
+    },
+    "web": {
+      "blurb": "Client websites: build, measure, convert, get found. Install into ~/Projects/active/Websites.",
+      "skills": [
+        "silva-preview",
+        "silva-web-quality",
+        "silva-motion-qa",
+        "silva-cro",
+        "silva-local-seo"
+      ]
     }
   },
   "skills": [
@@ -709,6 +719,55 @@
         "silva-maps-local",
         "silva-ship"
       ]
+    },
+    {
+      "name": "silva-web-quality",
+      "category": "ship",
+      "adaptedFrom": "addyosmani/web-quality-skills (MIT, afa8da9)",
+      "blurb": "Accessibility, Core Web Vitals, performance, SEO and best-practice audits and fixes, the way Lighthouse and the Awwwards Developer Award judge a site. Router over 6 vendored parts.",
+      "pairsWith": [
+        "silva-preview",
+        "silva-motion-qa",
+        "silva-qa"
+      ],
+      "lastVerified": "2026-12-29",
+      "verifiedBy": "vendored and read in full; Websites scripts/qa.mjs is the measuring half"
+    },
+    {
+      "name": "silva-cro",
+      "category": "ship",
+      "adaptedFrom": "coreyhaines31/marketingskills cro + schema (MIT, 47035bb)",
+      "blurb": "Conversion review of a one-page client site beat by beat, enquiry form rules, a word-count script for copy cuts, and schema.org JSON-LD.",
+      "pairsWith": [
+        "silva-preview",
+        "silva-local-seo"
+      ],
+      "lastVerified": "2026-12-29",
+      "verifiedBy": "vendored and read in full"
+    },
+    {
+      "name": "silva-local-seo",
+      "category": "ship",
+      "adaptedFrom": "AgriciDaniel/claude-seo seo-local + seo-schema (MIT, 63e1a59)",
+      "blurb": "Google Business Profile, NAP, citations, reviews and local schema for live client sites.",
+      "pairsWith": [
+        "silva-cro",
+        "silva-sitecheck"
+      ],
+      "lastVerified": "2026-12-29",
+      "verifiedBy": "vendored and read in full"
+    },
+    {
+      "name": "silva-motion-qa",
+      "category": "ship",
+      "adaptedFrom": "emilkowalski/skills improve-animations + fix-layout-shift (MIT, 3ee2f06)",
+      "blurb": "Find and fix janky, interrupted or excessive motion and layout shift on a built site.",
+      "pairsWith": [
+        "silva-preview",
+        "silva-web-quality"
+      ],
+      "lastVerified": "2026-12-29",
+      "verifiedBy": "vendored and read in full; qa.mjs measures fps + CLS"
     }
   ],
   "externalDeps": {
