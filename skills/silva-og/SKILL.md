@@ -1,24 +1,64 @@
 ---
 name: silva-og
 description: >-
-  Render a professional OG card or social thumbnail from a live site, by screenshotting it and
-  composing a branded card around it, then optionally drop it straight into Google Drive. Use when
-  the user says "make an OG image", "the LinkedIn thumbnail is broken", "no image when I share the
-  link", "create a social card", "make a thumbnail for my site", "something for my LinkedIn
-  Featured section", "put it on my Drive", or is shipping a site that will get shared. Uses the
-  Chrome already on the machine: zero npm deps, zero image credits, byte-identical output for
-  identical input. Also diagnoses why a share card is not appearing, which is usually a wrong
-  domain, a missing og:image, a square image where a 1.91:1 one is needed, or a platform cache
-  that was never busted. NOT for generating illustrative imagery from a prompt (that is
-  higgsfield-generate) and NOT for brand-system social posts (that is silva-poster).
+  Make a share card (OG image, link preview, LinkedIn thumbnail) that looks designed, and prove it
+  works on LinkedIn, Facebook, WhatsApp, X, Slack, Discord and Telegram. Use when the user says
+  "make an OG image", "the LinkedIn thumbnail is broken", "I can't add my site on LinkedIn", "no
+  image when I share the link", "create a social card", "make a thumbnail for my site", "something
+  for my LinkedIn Featured section", or is shipping any site that will get shared. Builds the card
+  from the page's own idea with real type and real product, shows it at every platform's size
+  before it ships, then fetches the live page the way each platform's bot does and lists what to
+  fix. Uses the Chrome already on the machine: no npm packages, no image credits. NOT for
+  generating pictures from a prompt (higgsfield-generate) and NOT for brand social posts
+  (silva-poster).
 ---
 
 # silva-og
 
-Turns a live URL into a share card that does not look generated. Proven on notchylimit.com,
-plyaz.net and iamnsilva.me (21 Aug 2026). The kit is `kit/og.mjs`, one file, no dependencies.
+A share card that looks designed, and proof that it shows up everywhere. Three tools, no packages:
+
+| Tool | Job |
+|---|---|
+| `kit/card.mjs` | turns a page or an HTML card into the picture, plus a sheet of how each platform shows it |
+| `kit/check.mjs` | reads the live link as seven platforms do and says what to fix |
+| `kit/og.mjs` | the older screenshot-in-a-frame card, still good for LinkedIn Featured |
 
 **Read `CONVENTIONS.md` first.** Rex voice, no em dashes, outbound goes through a gate.
+
+## The flow
+
+1. **Find the idea.** One big line and one real thing from the page: the shirt line-up with a gap, the
+   book with your title on it, the magazine cover. Not a screenshot of the whole site, not a logo on a
+   gradient. If the page has a concept, the card is that concept standing still.
+2. **Make it from the page itself.** A small CSS file hides the menu and enlarges the hero:
+
+   ```bash
+   node kit/card.mjs https://localhost-or-live-page --css og.css --out site/og.jpg --title "Name. The line." --site name
+   ```
+
+   Or point it at your own `card.html`. Out comes `og.jpg` (1200x630, under 300 KB) and `og.proof.png`.
+3. **Look at the proof.** The small ones decide it. Can you read the line on the phone feed? Does the
+   square WhatsApp cuts from the middle still show something? Is anything on an edge?
+4. **Add the tags, publish, then check the live link:**
+
+   ```bash
+   node kit/check.mjs https://the-live-site.com
+   ```
+
+   Exit 1 means something is broken and it says what.
+5. **Clear the memory.** Platforms keep the old card for about a week. The check prints the LinkedIn and
+   Facebook refresh links. Open both. LinkedIn also refuses a link if the site was down the first time
+   it looked, so if a link "can't be added", run the check, then the refresh link, then try again.
+
+### The rules for a card
+
+- 8 words at most, 100px or bigger, 50px clear of every edge. No small print, no web address: the
+  platform writes that underneath.
+- One thing next to the words, cut big. Real product, real photo, the page's own colours and type.
+- Keep the thing near the middle third, because WhatsApp and small LinkedIn cards cut a square there.
+- JPG, 1200x630, under 300 KB (WhatsApp drops heavier ones). The address in the tag is absolute and https.
+- The address must be on a domain that works today. A card pointing at a domain you haven't moved yet is
+  the most common break (SNAQR and QLICO, Dec 2026).
 
 ## Diagnose before you build
 
@@ -35,11 +75,11 @@ each of these has actually been the cause:
 4. **Is it HTTPS and unblocked?** Check robots.txt and that the asset is not behind auth.
 5. **Has the platform cached the old one?** This is the step everyone misses. LinkedIn will not
    re-fetch on its own. Bust it in the
-   [Post Inspector](https://www.linkedin.com/post-inspector/). X has its own card validator.
+   [Post Inspector](https://www.linkedin.com/post-inspector/).
 
 Fixing the tag does nothing visible until the cache is busted. Say that out loud every time.
 
-## Build it
+## The older framed card
 
 ```bash
 node kit/og.mjs \
@@ -121,11 +161,11 @@ Do not spend more than three attempts on a capture. Switch approach or ask.
 The card is useless until the tag points at it and the cache is busted:
 
 ```html
-<meta property="og:image" content="https://SITE/og-image.png">
+<meta property="og:image" content="https://SITE/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://SITE/og-image.png">
+<meta property="og:image:alt" content="What the picture shows">
 ```
 
 Then Post Inspector. Deploying is outbound, so confirm before pushing.
