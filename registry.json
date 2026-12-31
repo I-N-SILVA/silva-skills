@@ -782,13 +782,25 @@
       "name": "silva-brand-kit",
       "category": "ship",
       "adaptedFrom": "original",
-      "blurb": "Logo files, Instagram set, card and brand sheet from a client's site.",
+      "blurb": "Brand identity from brief to handover: workflow, references, logo files, social set and web guide.",
       "pairsWith": [
         "silva-preview",
         "silva-poster"
       ],
-      "lastVerified": "2026-12-30",
-      "verifiedBy": "made one full kit, 22 pieces, sheet checked at 1440 and 390"
+      "lastVerified": "2026-12-31",
+      "verifiedBy": "made one full kit with handover, 28 pieces, size test and guide checked at 1440 and 390"
+    },
+    {
+      "name": "silva-login-panel",
+      "category": "ship",
+      "adaptedFrom": "original",
+      "blurb": "A database and private logins for any site or MVP in one command, on Supabase.",
+      "pairsWith": [
+        "silva-cso",
+        "silva-preview"
+      ],
+      "lastVerified": "2026-12-31",
+      "verifiedBy": "54 access checks and a 23 step click through on a local Postgres, setup run against a mock API, not yet a real Supabase project"
     }
   ],
   "externalDeps": {
