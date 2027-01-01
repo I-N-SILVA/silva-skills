@@ -1,6 +1,7 @@
 {
   "name": "silva-li-warmup",
   "category": "growth",
+  "blurb": "LinkedIn pre-post warm-up: fresh target posts, drafted comments, approval, spaced posting.",
   "pairsWith": [
     "silva-post"
   ],

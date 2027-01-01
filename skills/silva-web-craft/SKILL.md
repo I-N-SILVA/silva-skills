@@ -1,6 +1,6 @@
 ---
 name: silva-web-craft
-description: "Design, audit and build distinctive production websites from a real product brief. Use for landing pages, portfolios, website redesigns, generic AI-looking pages, design rules and reusable website workflows. Combines brand direction, honest copy, purposeful motion, accessible interactions and visual delivery checks; routes optional specialist skills without installing them globally."
+description: "Design, audit and build distinctive production websites from a real product brief. Use when the user says \"build a landing page\", \"redesign this website\", \"audit this page\", \"make this look less AI-generated\", or wants landing pages, portfolios, website redesigns, design rules and reusable website workflows. Combines brand direction, honest copy, purposeful motion, accessible interactions and visual delivery checks; routes optional specialist skills without installing them globally."
 ---
 
 # Silva Web Craft

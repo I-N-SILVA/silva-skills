@@ -73,11 +73,11 @@ if zone == 'top':
     y0, y1 = 0, int(th*0.46)
 elif zone == 'bottom':
     y0, y1 = int(th*0.54), th
-else:  # 'center' — no art, the block is optically centred
+else:  # 'center': no art, the block is optically centred
     y0, y1 = int(th*0.18), int(th*0.72)
 band = L[y0:y1, :]
 
-# Polarity is not knowable in advance — this catalogue has light type on dark
+# Polarity is not knowable in advance: this catalogue has light type on dark
 # art and dark type on cream. Take the dominant background as the median, then
 # treat whichever extreme lies further from it as the ink.
 ground = float(np.median(band))
@@ -147,18 +147,18 @@ function checkBook(slug) {
   info.titleSize = `${size}px (${titleAtThumb.toFixed(1)}px at ${THUMB_W}px thumb, ${lines.length} lines)`;
   if (titleAtThumb < MIN_TITLE_PX_AT_THUMB) {
     errors.push(`Title renders at ${titleAtThumb.toFixed(1)}px on an Amazon thumbnail ` +
-      `(need ≥${MIN_TITLE_PX_AT_THUMB}px) — shorten the title or set cover_title`);
+      `(need ≥${MIN_TITLE_PX_AT_THUMB}px): shorten the title or set cover_title`);
   }
 
   const sub = coverSubtitle(meta);
   const subWords = sub ? sub.split(/\s+/).length : 0;
   info.coverSubtitle = sub ? `${subWords} words` : '(none)';
   if (!meta.cover_subtitle && meta.subtitle && String(meta.subtitle).split(/\s+/).length > 11) {
-    warnings.push('No cover_subtitle set — falling back to a trim of the Amazon subtitle. ' +
+    warnings.push('No cover_subtitle set: falling back to a trim of the Amazon subtitle. ' +
       'Set a short one (≤11 words) in book.yaml');
   }
   if (subWords > 12) {
-    errors.push(`Cover subtitle is ${subWords} words — it will set too small to read. Cut to ≤11`);
+    errors.push(`Cover subtitle is ${subWords} words: it will set too small to read. Cut to ≤11`);
   }
 
   // --- pixel checks ---
@@ -168,7 +168,7 @@ function checkBook(slug) {
   try {
     const m = JSON.parse(fs.readFileSync(manPathEarly, 'utf8'));
     renderedWithArt = Boolean(m.art);
-  } catch { /* no manifest — fall back to the template's zone */ }
+  } catch { /* no manifest: fall back to the template's zone */ }
   const probeZone = renderedWithArt ? tpl.zone : 'center';
   let p;
   try { p = probe(cover, art, probeZone); }
@@ -181,32 +181,32 @@ function checkBook(slug) {
 
   // Letterbox detection only applies to covers this engine did not make. The
   // engine paints art with `center/cover` on a fixed 1600×2560 canvas, so a
-  // letterbox is structurally impossible in its output — whereas an even dark
+  // letterbox is structurally impossible in its output: whereas an even dark
   // margin above the first line of type looks exactly like a bar to any
   // flatness test, which made this fire on every dark cover.
   const engineRendered = fs.existsSync(path.join(dir, 'covers', 'assets', 'cover-manifest.json'));
   if (!engineRendered) {
     if (p.flat_top > p.height * 0.01) {
-      errors.push(`${p.flat_top}px flat band at the top — letterboxed render, not a full-bleed cover`);
+      errors.push(`${p.flat_top}px flat band at the top: letterboxed render, not a full-bleed cover`);
     }
     if (p.flat_bottom > p.height * 0.01) {
-      errors.push(`${p.flat_bottom}px flat band at the bottom — letterboxed render`);
+      errors.push(`${p.flat_bottom}px flat band at the bottom: letterboxed render`);
     }
   }
 
   info.zoneContrast = `${p.zone_contrast}:1 (ink ${p.zone_ink_frac * 100}% of zone)`;
   if (p.zone_contrast < MIN_CONTRAST) {
-    errors.push(`Type zone contrast is ${p.zone_contrast}:1, below ${MIN_CONTRAST}:1 — ` +
+    errors.push(`Type zone contrast is ${p.zone_contrast}:1, below ${MIN_CONTRAST}:1: ` +
       'the title will not read against the art');
   }
   if (p.zone_ink_frac < 0.004) {
-    errors.push('Almost no ink in the type zone — this cover appears to have no title on it');
+    errors.push('Almost no ink in the type zone: this cover appears to have no title on it');
   }
 
   if (p.art_delta !== null && p.art_delta !== undefined) {
     info.artDelta = String(p.art_delta);
     if (p.art_delta < 2.0) {
-      errors.push(`Cover is pixel-identical to the source art (delta ${p.art_delta}) — ` +
+      errors.push(`Cover is pixel-identical to the source art (delta ${p.art_delta}): ` +
         'raw art was promoted to kindle-cover.jpg with no typography applied');
     }
   }
@@ -214,14 +214,14 @@ function checkBook(slug) {
   // --- provenance: was this cover actually typeset, and is it current? ---
   const manPath = path.join(dir, 'covers', 'assets', 'cover-manifest.json');
   if (!fs.existsSync(manPath)) {
-    errors.push('No cover-manifest.json — this cover was not rendered by the ' +
+    errors.push('No cover-manifest.json: this cover was not rendered by the ' +
       'editorial engine, so nothing guarantees it carries a title. ' +
       `Run: node tools/cover-editorial.js ${slug}`);
   } else {
     let man = null;
     try { man = JSON.parse(fs.readFileSync(manPath, 'utf8')); } catch {}
     if (!man) {
-      errors.push('cover-manifest.json is unreadable — re-render the cover');
+      errors.push('cover-manifest.json is unreadable: re-render the cover');
     } else {
       info.rendered = `${man.template} · ${String(man.renderedAt).slice(0, 10)}`;
       const drift = [];
@@ -230,7 +230,7 @@ function checkBook(slug) {
       if (man.coverSubtitle !== sub) drift.push('cover_subtitle');
       if (man.author !== (meta.author || '')) drift.push('author');
       if (drift.length) {
-        errors.push(`Cover is stale — ${drift.join(', ')} changed in book.yaml since it ` +
+        errors.push(`Cover is stale: ${drift.join(', ')} changed in book.yaml since it ` +
           `was rendered. Run: node tools/cover-editorial.js ${slug}`);
       }
     }
@@ -249,7 +249,7 @@ function report(results) {
     for (const w of r.warnings) console.log(`   warn   ${w}`);
     if (r.errors.length) bad++;
   }
-  console.log(`\n${results.length} cover(s) checked — ${bad} with errors\n`);
+  console.log(`\n${results.length} cover(s) checked: ${bad} with errors\n`);
   return bad === 0;
 }
 

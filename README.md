@@ -1,169 +1,123 @@
+<div align="center">
+
 # silva-skills
 
-Ian's agent skill registry. The best ideas from the open-source skill repos
-(mattpocock/skills, garrytan/gstack, heygen/hyperframes, anthropics/skills and more), reskinned in
-the Rex voice, defaulted to Ian's stack, and wired into the workflows already running here. The
-skills version of [studio-ui](https://github.com/I-N-SILVA/studio-ui): one source of truth,
-installable anywhere.
+**62 opinionated, context-lean agent skills for Claude Code, Codex, Cursor, Cline, and 50+ `SKILL.md`-compatible coding agents.**
 
-`SKILL.md` is an open standard, not a Claude Code format. These skills install into any agent that
-reads it.
+<p>
+  <a href="#quickstart">30s Install</a> ·
+  <a href="#profiles-not-bloat">Context Budget</a> ·
+  <a href="#featured-skills">Catalogue</a> ·
+  <a href="GUIDE-FOR-HUMANS.md">Plain-English Guide</a> ·
+  <a href="#ci-gates">CI Gates</a>
+</p>
 
-> New here or want the plain-English version? Read **[GUIDE-FOR-HUMANS.md](GUIDE-FOR-HUMANS.md)**:
-> the whole Plyaz-stack (silva-platform/adapter/cms/storage/payments/notify + forge) explained
-> with analogies, use cases, and examples. No jargon without a translation.
+<p>
+  <a href="https://github.com/I-N-SILVA/silva-skills/actions/workflows/lint.yml"><img src="https://github.com/I-N-SILVA/silva-skills/actions/workflows/lint.yml/badge.svg" alt="Lint CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/skills-62%20registered-2ea44f?style=flat-square" alt="62 Skills">
+  <img src="https://img.shields.io/badge/standard-SKILL.md-black?style=flat-square" alt="SKILL.md Open Standard">
+</p>
 
-## Install
+</div>
 
-The standard path, works for anyone, no clone:
+---
+
+## Why silva-skills?
+
+Most public skill dumps tell you to install 400 markdown files globally. Every globally installed skill burns permanent context tokens in every session whether it fires or not, blows past the ~1% skill-listing budget, and silently truncates your trigger table.
+
+**silva-skills** takes the sharpest open-source workflows (`mattpocock/skills`, `garrytan/gstack`, `heygen/hyperframes`, `addyosmani/web-quality-skills`, `anthropics/skills`, and original runnable TypeScript/Node kits), strips corporate fluff, enforces CI lint gates on YAML frontmatter and script syntax, and defaults to **project-scoped lanes** with a built-in context-cost auditor.
+
+| | silva-skills | Typical "Awesome Skills" Dump |
+| :--- | :--- | :--- |
+| **Install scope** | Project-scoped by default (`--profile <lane>`) | Global `add all` that taxes every session |
+| **Context telemetry** | Built-in `node install.mjs cost` + `silva-lean` auditor | Blind token drain |
+| **Runnable kits** | Ships zero-dep Node/TS scripts, adapters, and verifiers | Prose-only prompt walls |
+| **Quality enforcement** | CI parses YAML frontmatter, AST-checks scripts, blocks drift | Broken YAML silently skipped by `npx skills` |
+
+> Want the zero-jargon walkthrough of how the architecture skills compose? Read **[GUIDE-FOR-HUMANS.md](GUIDE-FOR-HUMANS.md)**.
+
+## Quickstart
+
+`SKILL.md` is an open format. Install any skill directly with zero clone into `.agents/skills/` across 56+ agents (Claude Code, Codex, Cursor, Cline, Amp, Antigravity):
 
 ```bash
+npx skills add I-N-SILVA/silva-skills --list
 npx skills add I-N-SILVA/silva-skills --skill silva-grill
-npx skills add I-N-SILVA/silva-skills --skill silva-tdd,silva-debug
-npx skills add I-N-SILVA/silva-skills --list          # see everything available
-npx skills add I-N-SILVA/silva-skills --skill silva-qa --agent '*'
+npx skills add I-N-SILVA/silva-skills --skill silva-tdd,silva-debug,silva-qa --agent '*'
 ```
 
-Verified 2026-07-31: `--agent '*'` installs to `.agents/skills/` and symlinks into 56+ agents
-(Codex, Cline, Cursor, Amp, Antigravity, Eve and the rest). `CONVENTIONS.md` is committed into
-every skill folder specifically so it travels through this path too.
-
-Or clone and use the local installer, which adds profiles and a context-cost report:
+Or clone the registry to unlock **lane profiles** and the **context-cost calculator**:
 
 ```bash
-node install.mjs list                        # skills + profiles + verification status
-node install.mjs add silva-grill             # into ./.claude/skills (this project)
-node install.mjs add silva-grill --global    # into ~/.claude/skills (every session pays)
-node install.mjs add --profile ship          # install a whole lane
-node install.mjs cost                        # what your installed set costs in context
+git clone https://github.com/I-N-SILVA/silva-skills.git
+cd silva-skills
+
+node install.mjs list                        # all 62 skills + profiles + verification stamps
+node install.mjs add silva-grill             # install into THIS project (default)
+node install.mjs add --profile ship          # install a whole workflow lane
+node install.mjs add --profile core --global # the only 4 skills worth paying for globally
+node install.mjs cost                        # measure exact context token tax
 ```
 
-**Project-scoped is the default and `--global` is opt-in.** That is deliberate: every globally
-installed skill's description sits in the skill listing of every session whether it fires or not,
-and Claude Code budgets only ~1% of the context window for that listing. Blow past it and the
-listing truncates, so skills silently stop triggering.
+## Profiles, Not Bloat
 
-`add all` is gone for the same reason. Install a lane instead:
+`add all` was deleted on purpose. Install only the lane your current repo needs:
 
-| Profile | Skills |
-|---|---|
-| `core` | skillsmith, grill, frontendmaster, lean. The only set worth installing globally. |
-| `build` | platform, adapter, cms, storage, payments, notify |
-| `ship` | tdd, qa, cso, ship, post |
-| `research` | radar, grill |
-| `mobile` | android, android-scaffold, android-design, android-run, mobbin |
-| `context` | lean, handoff, debug |
+| Profile | Skills Included | When to Use |
+| :--- | :--- | :--- |
+| `core` | `skillsmith`, `grill`, `frontendmaster`, `lean` | The only set worth installing `--global` |
+| `build` | `platform`, `adapter`, `cms`, `storage`, `payments`, `notify` | Scaffolding SDK-first apps with swappable vendors |
+| `ship` | `tdd`, `qa`, `cso`, `ship`, `post` | Pre-release testing, security scan, canary deploy |
+| `research` | `radar`, `grill` | Live market/trend intel into a sharp PRD |
+| `mobile` | `android`, `android-scaffold`, `android-design`, `android-run`, `mobbin` | Native Compose apps from brief to emulator screenshots |
+| `context` | `lean`, `handoff`, `debug` | Keeping long multi-session builds cheap and sharp |
 
-Run `node install.mjs cost` before and after. On this machine the global set was **4454 tokens,
-223% of budget, with 14 skills that had never once fired**.
+## Featured Skills
 
-## What makes a skill "silva"
+All **62 skills** are indexed in [`registry.json`](registry.json) with honest `lastVerified` stamps (`28/62` verified in live sessions; unverified means untested, never faked). Highlights:
 
-Every skill bundles [`CONVENTIONS.md`](CONVENTIONS.md) (the spice): Rex voice, no em dashes, PT-BR,
-two-worlds wall, default stack (Next 14 + studio-ui + Vercel + Apify/Scrapling + Composio + Mission
-Control), and cross-links to existing skills instead of reinventing them. That file is why a
-generic skill becomes one of Ian's.
+| Skill | Category | What It Ships |
+| :--- | :--- | :--- |
+| `silva-grill` | Product | Interrogates a vague brief until sharp, then writes a build-ready PRD |
+| `silva-lean` | Context | Reads real agent telemetry, ranks installed skills by token cost vs. actual fires |
+| `silva-handoff` | Context | Scaffolds `docs/HANDOFF.md` from live git state + ruled-out paths before `/compact` |
+| `silva-tdd` | Quality | Enforces RED-GREEN-REFACTOR; blocks GREEN until a genuine RED failure is recorded |
+| `silva-debug` | Quality | Four-phase root-cause journal so the same wrong hypothesis is never tested twice |
+| `silva-qa` | Quality | Drives a real browser through every route/flow and writes Vitest/Playwright regressions |
+| `silva-cso` | Security | Runs `gitleaks`, `semgrep`, `npm audit`, plus a manual auth/tenant-isolation checklist |
+| `silva-arch` | Architecture | Finds the highest-leverage structural mess, makes one clean cut, proves tests hold |
+| `silva-platform` | Architecture | Scaffolds a thin-app + `@org/core` SDK monorepo with `forge` feature generators |
+| `silva-adapter` | Architecture | Zero-dep TS kit (circuit breaker, proxy, webhook verify) making any vendor swappable |
+| `silva-payments` / `cms` / `storage` / `notify` | Architecture | Production Stripe, Strapi/Sanity, R2/Supabase, and SendGrid/Twilio behind `Core.*` |
+| `silva-frontendmaster` / `web-craft` / `immersive` | Design & Web | Token-first design systems, self-contained `design-system.html` boards, GSAP/Motion budgets |
+| `silva-shopify` | Commerce | Shopify OS 2.0 theme-blocks patterns + custom verifier catching what `theme-check` misses |
+| `silva-skillsmith` | Meta | Forges finished work into a linted, registered skill and blocks registry drift |
 
-## Skills
+Run `node install.mjs list` or browse [`skills/`](skills/) for the full 62-skill catalogue (including book cover typography, SEO/CRO audits, local lead maps, Android Compose pipelines, and deterministic HTML-to-MP4 demos).
 
-Verification status is tracked per skill in [`registry.json`](registry.json) as `lastVerified` and
-`verifiedBy`. **Unverified means untested, not broken.** It is recorded honestly rather than
-assumed, and only `silva-skillsmith` may stamp it.
+## Install Over HTTP (Static Registry Endpoint)
 
-| Skill | Verified | Does |
-|---|---|---|
-| `silva-grill` | no | Grills a sprawling brief sharp, then writes a PRD in your voice |
-| `silva-skillsmith` | 2026-07-31 | Turns finished work into a registered skill, and keeps the registry honest |
-| `silva-lean` | 2026-07-31 | Audits what your setup costs in permanent context, using real usage telemetry |
-| `silva-handoff` | 2026-07-31 | Durable session handoff, because /compact drops the *why* |
-| `silva-tdd` | 2026-07-31 | Enforces RED-GREEN-REFACTOR, records the RED so GREEN cannot be faked |
-| `silva-debug` | 2026-07-31 | Four-phase root-cause tracing with falsifiable hypotheses |
-| `silva-cso` | 2026-07-31 | Security review, both scanners and the logic bugs they cannot see |
-| `silva-qa` | 2026-07-02 | Drives a real browser through every flow, auto-writes regression tests |
-| `silva-arch` | 2026-06-27 | One high-leverage, tested structural cut at a time |
-| `silva-adapter` | 2026-07-02 | Any vendor behind a swappable adapter + facade |
-| `silva-android-run` | 2026-07-25 | Boots an emulator, builds, installs, screenshots every screen |
-| `silva-ship` | no | Pre-flight (incl. silva-cso), Vercel deploy, canary verify, rollback plan |
-| `silva-frontendmaster` | no | Design director: vibe, tokens, brand board, then every screen against it |
-| `silva-platform` | no | Scaffolds a thin-app + core-SDK monorepo with a tested core kit + forge |
-| `silva-cms` | no | Headless CMS over HTTP, no lock-in |
-| `silva-storage` | no | Swappable file storage (Supabase/R2/S3) behind Core.storage |
-| `silva-payments` | no | Swappable payments with idempotency + webhook verify done right |
-| `silva-notify` | no | Swappable email/SMS/push behind Core.notifications |
-| `silva-cli` | no | Route prompts and image-gen to your installed AI CLIs, no API billing |
-| `silva-radar` | no | Free-first internet research, turned into content/trend/lead signal |
-| `silva-demo` | no | Authors a feature as HTML, renders a deterministic MP4 demo |
-| `silva-post` | no | Posts to a channel via the best path, browser fallback when the API is blocked |
-| `silva-gram` | no | Instagram photos into any app as self-hosted assets |
-| `silva-spotify` | no | Spotify discography into any app as structured releases |
-| `silva-motion` | no | A static image into a living, web-ready ambient hero video |
-| `silva-android` | no | Native Android end to end, idea to running APK |
-| `silva-android-scaffold` | no | Buildable Compose project from an app-manifest.json |
-| `silva-android-design` | no | Compose design system + branded art via Higgsfield |
-| `silva-mobbin` | no | Real shipped-app UI references mapped to named components |
-
-The Plyaz-stack build skills compose: **silva-platform** (foundation + forge generator) feeds
-**silva-adapter** (swappable vendors), which feeds **silva-cms / silva-storage / silva-payments /
-silva-notify**. `forge` can scaffold a full-stack feature (`forge feature x`) and a vendor adapter
-(`forge adapter sanity --for cms`).
-
-## Contributing to this registry (the hard rule, now enforced)
-
-Any reusable pattern built in any project also lands here. That rule used to be a preference
-because nothing tested it. Now CI does:
+Every build compiles static JSON payloads into [`r/`](r/) (`r/index.json` + `r/<skill>.json`). Host on Vercel or raw GitHub to install without cloning:
 
 ```bash
-node skills/silva-skillsmith/scripts/lint-skill.mjs --all   # drift, YAML, house rules, kit syntax
-node scripts/check-frontmatter.mjs                          # real YAML parser, per SKILL.md
-node scripts/sync-conventions.mjs --check                   # the spice travels
-node scripts/build-registry-json.mjs                        # refresh r/
+node install.mjs add silva-platform --from https://raw.githubusercontent.com/I-N-SILVA/silva-skills/main/r
 ```
 
-`lint --all` **fails** on a skill folder with no registry entry, a registry entry with no folder,
-invalid YAML frontmatter, a description with no trigger phrases, em dashes used as punctuation, or
-a kit script that does not parse.
+## CI Gates
 
-To register a skill that already exists, without overwriting its body:
+Every PR and push to `main` runs [`.github/workflows/lint.yml`](.github/workflows/lint.yml):
 
 ```bash
-node skills/silva-skillsmith/scripts/forge-skill.mjs --entry-only \
-  --name silva-foo --category build --blurb "One dense sentence."
+node skills/silva-skillsmith/scripts/lint-skill.mjs --all   # registry sync, trigger phrases, house rules, JS syntax
+node scripts/check-frontmatter.mjs                          # strict YAML parser check (catches silent npx skips)
+node scripts/sync-conventions.mjs --check                   # guarantees CONVENTIONS.md travels with every skill
+node scripts/build-registry-json.mjs                        # verifies r/ JSON payloads match skills/ on disk
 ```
 
-### Why the frontmatter lint exists
+Third-party vendored references are pinned by commit hash and audited in [`THIRD_PARTY.md`](THIRD_PARTY.md).
 
-`npx skills add` parses frontmatter with a real YAML parser and **silently skips** any SKILL.md
-that throws. An unquoted description containing `": "` reads as a nested mapping and blows up. On
-2026-07-31 that made `silva-cms` and `silva-motion` invisible to every public installer, and
-nothing in the repo noticed. Both gates now catch it.
+## License
 
-## Install over HTTP (no clone, no npx)
-
-The registry publishes a static `r/` endpoint (`node scripts/build-registry-json.mjs`). Host it on
-Vercel, then:
-
-```bash
-node install.mjs add silva-platform --from https://<your-host>/r
-node install.mjs add --profile build --from https://<your-host>/r
-```
-
-`r/index.json` carries the catalogue, profiles, and CONVENTIONS, and each `r/<name>.json` carries
-the skill's files.
-
-## Installed integrations (composed, not duplicated)
-
-These tools are installed system-wide and wired in. The skills above call them.
-
-- **last30days** (Claude plugin) and **agent-reach** (skill) power `silva-radar`.
-- **codebase-memory-mcp** (npm `-g`, registered MCP) powers `silva-arch`. Mission Control indexed.
-- **gitleaks** and **semgrep** (via `uvx`) power `silva-cso`. Neither is required to be
-  preinstalled; the runner degrades to `INCOMPLETE` rather than reporting a false clean.
-- **headroom** (uv tool) is installed but the proxy is NOT wired: turning it on reroutes LLM
-  traffic and needs an API key. Opt-in only.
-
-## Roadmap
-
-- Verify the remaining 19 skills and stamp them. Unverified is currently honest, not finished.
-- Publish the `r/` endpoint to Vercel so HTTP install works without a host of your own.
-- Clear the `silva-android-scaffold` docs backlog (`template/docs/ui-spec.md` carries most of the
-  remaining non-prose em dash glyphs).
+MIT. See [LICENSE](LICENSE) and [THIRD_PARTY.md](THIRD_PARTY.md). Bookmarking for your agent setup? Drop a star at the top right so you can find it when your next build starts.

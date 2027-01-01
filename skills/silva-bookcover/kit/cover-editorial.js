@@ -32,7 +32,7 @@ const FACES = {
 function fontCss() {
   return Object.entries(FACES).map(([name, file]) => {
     const p = path.join(FONTS_DIR, file);
-    if (!fs.existsSync(p)) throw new Error(`Missing font ${file} — expected in assets/fonts/`);
+    if (!fs.existsSync(p)) throw new Error(`Missing font ${file}: expected in assets/fonts/`);
     return `@font-face{font-family:'${name}';font-weight:100 900;font-style:normal;` +
            `src:url('file://${p}') format('truetype');}`;
   }).join('\n');
@@ -50,7 +50,7 @@ const NICHE_FALLBACK = {
   default: { accent: '#C98A52', ink: '#FAF7F0', soft: '#D6CDBF', ground: '#191712' },
 };
 
-// Sample the dominant warm/saturated highlight out of the art — that is the
+// Sample the dominant warm/saturated highlight out of the art: that is the
 // colour the eye already reads as the image's accent.
 function sampleAccent(artPath) {
   const py = `
@@ -156,10 +156,10 @@ function balancedLines(title, maxLines = 3) {
 
 // ---- templates ---------------------------------------------------------
 // One editorial system per niche. Each declares which zone the type occupies so
-// the scrim only darkens where text actually sits — a blanket scrim flattens
+// the scrim only darkens where text actually sits: a blanket scrim flattens
 // the whole image, which is the single most common self-published cover tell.
 const TEMPLATES = {
-  // Classical inscriptional. Cinzel is an OFL revival of Roman capitals — the
+  // Classical inscriptional. Cinzel is an OFL revival of Roman capitals: the
   // free stand-in for Trajan, which the cover briefs ask for by name.
   inscriptional: {
     titleFont: 'Cinzel', titleWeight: 700, caps: true, advance: 0.78,
@@ -204,13 +204,13 @@ const NICHE_TEMPLATE = {
 };
 
 // Niche is a marketing category and does not always match the shelf a book
-// belongs on — "AI Made Simple for Seniors" is filed under ai-tech but wants
+// belongs on: "AI Made Simple for Seniors" is filed under ai-tech but wants
 // the warm template, not a heavy technical grotesque. cover_template wins.
 const templateFor = (meta, override) =>
   override || meta.cover_template || NICHE_TEMPLATE[meta.niche] || 'warm';
 
 // ---- cover copy --------------------------------------------------------
-// The Amazon subtitle is SEO copy — 15-20 words. Printed on a cover it sets
+// The Amazon subtitle is SEO copy: 15-20 words. Printed on a cover it sets
 // tiny and wraps to three unreadable lines. `cover_subtitle` in book.yaml is
 // the short one; fall back to a trimmed clause of the long one.
 function coverSubtitle(meta) {
@@ -248,7 +248,7 @@ function coverHTML(meta, opts = {}) {
   const box = W - pad * 2;
   // With no art there is no picture to leave room for, so the type has to carry
   // the whole canvas. Top-aligning a small block on an empty ground leaves a
-  // dead void down the lower two thirds — the tell of a placeholder cover.
+  // dead void down the lower two thirds: the tell of a placeholder cover.
   const fit = art ? t : { ...t, maxTitle: Math.round(t.maxTitle * 1.42) };
   const { lines, size } = layoutTitle(t.caps ? rawTitle.toUpperCase() : rawTitle, box, fit,
     art ? 3 : 4);
@@ -274,7 +274,7 @@ function coverHTML(meta, opts = {}) {
         rgba(${rgb},.88) 0%, rgba(${rgb},.38) 60%, rgba(${rgb},0) 100%)}`) : '';
 
   // On a light cover the roles swap: ink goes dark, the ground goes cream. The
-  // accent has to come down with it — a sampled highlight gold is chosen to sit
+  // accent has to come down with it: a sampled highlight gold is chosen to sit
   // on black and is close to invisible on cream, so deepen it for the kicker
   // and byline rather than shipping 1.4:1 type.
   const ink = light ? '#231D16' : pal.ink;
@@ -393,7 +393,7 @@ function renderHtml(chrome, htmlPath, outPath, tmpDir) {
 async function renderCover(slug, opts = {}) {
   const meta = loadBook(slug);
   const chrome = findChrome();
-  if (!chrome) throw new Error('No Chrome/Chromium found — set KDP_CHROME to a binary path.');
+  if (!chrome) throw new Error('No Chrome/Chromium found: set KDP_CHROME to a binary path.');
 
   const dir = bookDir(slug);
   // Resolve to null when the path does not exist, so the manifest records what
@@ -426,7 +426,7 @@ im.save(sys.argv[2], quality=94, subsampling=0, dpi=(300, 300))
 `, png, out]);
 
   // A manifest is the only reliable way to know a cover was typeset rather than
-  // being bare art copied into place — no pixel heuristic can prove the absence
+  // being bare art copied into place: no pixel heuristic can prove the absence
   // of a title. cover-check compares it against book.yaml to catch stale covers.
   const tplName = templateFor(meta, opts.variant);
   fs.writeFileSync(path.join(assets, 'cover-manifest.json'), JSON.stringify({

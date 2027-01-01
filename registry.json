@@ -655,18 +655,18 @@
     {
       "name": "silva-li-warmup",
       "category": "growth",
-      "description": "LinkedIn pre-post warm-up: fresh target posts, drafted comments, approval, spaced posting.",
       "pairsWith": [
         "silva-post"
-      ]
+      ],
+      "blurb": "LinkedIn pre-post warm-up: fresh target posts, drafted comments, approval, spaced posting."
     },
     {
       "name": "silva-shop-promo",
       "category": "growth",
-      "description": "Approval-gated free shop promo: product rotation, Facebook group rule checks, per-group drafts, spaced posting, tracker.",
       "pairsWith": [
         "silva-li-warmup"
-      ]
+      ],
+      "blurb": "Approval-gated free shop promo: product rotation, Facebook group rule checks, per-group drafts, spaced posting, tracker."
     },
     {
       "name": "silva-camera-roll",
