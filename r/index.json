@@ -532,7 +532,7 @@
       "category": "ship",
       "blurb": "Accessibility, Core Web Vitals, performance, SEO and best-practice audits and fixes, the way Lighthouse and the Awwwards Developer Award judge a site. Router over 6 vendored parts.",
       "lastVerified": "2026-12-29",
-      "fileCount": 17,
+      "fileCount": 18,
       "url": "r/silva-web-quality.json"
     },
     {
@@ -540,7 +540,7 @@
       "category": "ship",
       "blurb": "Conversion review of a one-page client site beat by beat, enquiry form rules, a word-count script for copy cuts, and schema.org JSON-LD.",
       "lastVerified": "2026-12-29",
-      "fileCount": 8,
+      "fileCount": 9,
       "url": "r/silva-cro.json"
     },
     {
@@ -548,7 +548,7 @@
       "category": "ship",
       "blurb": "Google Business Profile, NAP, citations, reviews and local schema for live client sites.",
       "lastVerified": "2026-12-29",
-      "fileCount": 4,
+      "fileCount": 5,
       "url": "r/silva-local-seo.json"
     },
     {
@@ -556,7 +556,7 @@
       "category": "ship",
       "blurb": "Find and fix janky, interrupted or excessive motion and layout shift on a built site.",
       "lastVerified": "2026-12-29",
-      "fileCount": 12,
+      "fileCount": 13,
       "url": "r/silva-motion-qa.json"
     },
     {
@@ -564,7 +564,7 @@
       "category": "ship",
       "blurb": "Brand identity from brief to handover: workflow, references, logo files, social set and web guide.",
       "lastVerified": "2026-12-31",
-      "fileCount": 5,
+      "fileCount": 6,
       "url": "r/silva-brand-kit.json"
     },
     {
@@ -572,7 +572,7 @@
       "category": "ship",
       "blurb": "A database and private logins for any site or MVP in one command, on Supabase.",
       "lastVerified": "2026-12-31",
-      "fileCount": 5,
+      "fileCount": 6,
       "url": "r/silva-login-panel.json"
     }
   ],
