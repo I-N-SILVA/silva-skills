@@ -2,8 +2,10 @@
 Photo moves: "photo.jpg~in" (default), ~out, ~left, ~right, ~up, ~hold, ~punch (fast zoom that settles).
 Text "anim": "pop" (springs in), "type" (typed out), default is none, which is what most winners use.
 work dir holds sdr/<clip>.mov and ph/<photo>.jpg. Shot = "clip@start", or "photo.jpg" (slow push-in).
+A wide clip is cropped from its middle; "clip@start~x70" moves the crop to 70% across, for a face near the edge.
+"real_sound": true keeps the sound of the clips (YouTube: a voice, a street). Default is silent, the song goes on in Edits.
 Timing copied from measured winners: 0.5s cuts (2M views) or 0.8s cuts (1.3M), about 11s, no fades so it loops."""
-import json,os,shutil,subprocess,sys,tempfile,time
+import json,os,re,shutil,subprocess,sys,tempfile,time
 from concurrent.futures import ThreadPoolExecutor
 CH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 J,W,O=sys.argv[1:4]; W=os.path.abspath(W); os.makedirs(O,exist_ok=True); tmp=W+'/tmp'; os.makedirs(tmp,exist_ok=True)
@@ -34,13 +36,15 @@ def text(t,style,size,top,out,scale=1):
 for r in json.load(open(J)):
     a=['ffmpeg','-y','-v','error']; f=[]; n=0; m=len(r['shots']); lab=''
     for i,s in enumerate(r['shots']):
-        d=s[1] if isinstance(s,list) else r['cut']; nm=s[0] if isinstance(s,list) else s; fr=round(d*30); nm,mv=(nm.split('~')+['in'])[:2]; z,zx,zy=move(mv,fr)
+        d=s[1] if isinstance(s,list) else r['cut']; nm=s[0] if isinstance(s,list) else s; fr=round(d*30); nm,mv=(nm.split('~')+['in'])[:2]; X=re.fullmatch(r'x(\d+)',mv); z,zx,zy=move('in' if X else mv,fr); snd=f'anullsrc=r=48000:cl=stereo,atrim=duration={fr/30}'
         if nm.endswith('.jpg'):
             a+=['-i',f'{W}/ph/{nm}']
             f.append(f"[{i}:v]scale=1620:2880:force_original_aspect_ratio=increase,crop=1620:2880,zoompan=z='{z}':x='{zx}':y='{zy}':d={fr}:s=1080x1920:fps=30,setsar=1,format=yuv420p[v{i}]")
         else:
             c,st=nm.split('@'); a+=['-ss',st,'-t',str(d+.2),'-i',f'{W}/sdr/{c}.mov']
-            f.append(f'[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1,format=yuv420p,trim=end_frame={fr},setpts=PTS-STARTPTS[v{i}]')
+            f.append(f'[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*{int(X[1])/100 if X else .5},fps=30,setsar=1,format=yuv420p,trim=end_frame={fr},setpts=PTS-STARTPTS[v{i}]')
+            snd=f'[{i}:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=duration={fr/30},afade=t=in:d=0.04,afade=t=out:st={fr/30-.04}:d=0.04'
+        if r.get('real_sound'): f.append(f'{snd}[s{i}]')
         lab+=f'[v{i}]'
     f.append(f'{lab}concat=n={m}:v=1:a=0[b0]'); cur='b0'
     if (lk:=r.get('look')) and lk.get('lut'): f.append(f"[b0]split[la][lb];[lb]lut3d=file='{lk['lut']}':interp=tetrahedral[lc];[la][lc]blend=all_mode=normal:all_opacity={lk.get('strength',.5)}[bl]"); cur='bl'
@@ -59,5 +63,5 @@ for r in json.load(open(J)):
         a+=['-i',pic(k)]
         f.append(f"[{cur}][{m+k}:v]overlay=0:0:enable='between(t,{t.get('from',0)},{t.get('to',D)}-0.001)'[o{k}]"); cur=f'o{k}'
     ai=m+len(T); a+=['-ss','0.5','-t',str(D),'-i',f"{W}/sdr/{r['sound']}.mov"] if r.get('sound') else ['-f','lavfi','-t',str(D),'-i','anullsrc=r=48000:cl=stereo']
-    f.append(f'[{ai}:a]aresample=48000,apad,atrim=duration={D}[aa]')
+    f.append(f"{''.join(f'[s{i}]' for i in range(m))}concat=n={m}:v=0:a=1,highpass=f=90,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[aa]" if r.get('real_sound') else f'[{ai}:a]aresample=48000,apad,atrim=duration={D}[aa]')
     subprocess.run(a+['-filter_complex',';'.join(f),'-map',f'[{cur}]','-map','[aa]','-t',str(D),'-c:v','libx264','-crf','17','-preset','medium','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','160k','-map_metadata','-1','-movflags','+faststart',f"{O}/{r['name']}.mp4"],check=True); print(r['name'],round(D,1),'s',m,'shots')

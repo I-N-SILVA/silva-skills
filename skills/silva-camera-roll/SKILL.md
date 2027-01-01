@@ -54,7 +54,8 @@ A spec with `"window": ["2026-12-27", "2026-12-31"]` is posted first inside thos
 ```
 
 - `@3.0` starts a clip at 3 seconds. Without it the clip starts at its best-looking frame.
-- Moves: `~in` (default) `~out ~left ~right ~up ~hold ~punch`, and `~live` plays the motion inside a Live Photo.
+- Moves: `~in` (default) `~out ~left ~right ~up ~hold ~punch`, and `~live` plays the motion inside a Live Photo. On a wide clip `clip@3.0~x70` moves the crop 70% across, for a face near the edge.
+- `"real_sound": true` keeps the clips' own sound (YouTube Shorts with a voice). Leave it out for reels that get a song in Edits.
 - Text styles: `stroke` (default choice), `plain`, `yellow`, `black`. Anim: `pop`, `type`, or none. Leave out `sound` for a silent file.
 - Reel text safe zone: 230 to 1500 from the top. The app covers the rest.
 
